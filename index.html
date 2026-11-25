@@ -885,9 +885,9 @@
       <span style="color: var(--accent); font-size: 11px; font-weight: bold; letter-spacing: 1px;">TCMB ARŞİV</span>
   </a>
   <button type="button" id="bist100Toggle" class="bist100-toggle" onclick="openBist100()" aria-haspopup="dialog">📈 BIST 100</button>
-  <button type="button" id="shiftCalendarToggle" class="bist100-toggle" onclick="openShiftCalendar()">🗓️ Vardiya Takvimi</button>
-  <button type="button" id="musicCenterToggle" class="bist100-toggle music-center-toggle" onclick="openMusicCenter()" aria-haspopup="dialog">🎵 Audius Müzik</button>
-  <a class="bist100-toggle apple-music-toggle" href="https://music.apple.com/tr/new" target="_blank" rel="noopener" title="Apple Music Türkiye'yi aç"> Apple Music</a>
+  <button type="button" id="maktu241Toggle" class="bist100-toggle maktu241-toggle" onclick="openMaktu241()" aria-haspopup="dialog" title="241. madde maktu ceza hesaplayıcısını aç">⚖️ 241</button>
+  <button type="button" id="musicCenterToggle" class="bist100-toggle music-center-toggle" onclick="openMusicCenter()" aria-haspopup="dialog" aria-label="Audius Müzik" title="Audius Müzik">🎵</button>
+  <a class="bist100-toggle apple-music-toggle" href="https://music.apple.com/tr/new" target="_blank" rel="noopener" aria-label="Apple Music" title="Apple Music Türkiye'yi aç"></a>
   <div style="background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0 15px; height: 42px; display: flex; align-items: center; white-space: nowrap;">
       <span id="canli-zaman" style="color: var(--accent); font-size: 13px; font-weight: bold;">Yükleniyor...</span>
   </div>
@@ -897,7 +897,7 @@
       <div class="radio-bar" aria-label="Türk radyoları">
         <div class="radio-title">📻 Türk Radyoları</div>
         <div class="radio-stations">
-          <button type="button" class="radio-station-btn" data-name="Gençlik Radyosu" data-stream="https://genclikradyosu.net/canli.mp3">Gençlik Radyosu</button>
+          <button type="button" class="radio-station-btn" data-name="Balıkesir Üniversitesi Radyosu" data-stream="https://radyopanel.balikesir.edu.tr/8002/stream">Balıkesir Üniversitesi Radyosu</button>
           <button type="button" class="radio-station-btn" data-name="Süper FM" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/SUPER_FM128AAC.aac">Süper FM</button>
           <button type="button" class="radio-station-btn" data-name="JoyTürk" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/JOY_TURK128AAC.aac">JoyTürk</button>
           <button type="button" class="radio-station-btn" data-name="Metro FM" data-stream="https://playerservices.streamtheworld.com/api/livestream-redirect/METRO_FM128AAC.aac">Metro FM</button>
@@ -988,6 +988,7 @@
           <button class="tab-button" data-tab="referanslar">Referans Mesajları</button>
           <button class="tab-button" data-tab="istatistikler">İstatistikler ve Veri Tabanları</button>
           <button class="tab-button" data-tab="arac_kutusu">🧰 Araç Kutusu</button>
+          <button class="tab-button tool241-nav-button" type="button" onclick="openMaktu241()" aria-label="241 Maktu Ceza Hesabı" title="241 Maktu Ceza Hesabı">⚖️ 241</button>
           <button class="tab-button" data-tab="is_takip">📋 İş Takip</button>
           </nav>
 
@@ -1022,7 +1023,7 @@
                 <section class="tab-content" id="arac_kutusu">
           <div class="toolkit-heading">
             <div><span class="toolkit-kicker">GÜNLÜK İŞ AKIŞI</span><h2>🧰 Araç Kutusu</h2><p>Sık kullanılan küçük işlemler tek yerde. Hesaplamalar tarayıcınızda yapılır.</p></div>
-            <div class="toolkit-shortcuts"><button type="button" class="toolkit-button secondary" id="toolOpenNotes">📝 Hızlı Notlar</button><button type="button" class="toolkit-button secondary" id="toolOpenPdf">📄 PDF İşlem Merkezi</button></div>
+            <div class="toolkit-shortcuts"><button type="button" class="toolkit-button secondary" id="toolOpen241" onclick="openMaktu241()">⚖️ 241</button><button type="button" class="toolkit-button secondary" id="toolOpenNotes">📝 Hızlı Notlar</button><button type="button" class="toolkit-button secondary" id="toolOpenPdf">📄 PDF İşlem Merkezi</button></div>
           </div>
           <div class="toolkit-grid">
             <article class="tool-card">
@@ -2829,6 +2830,11 @@
       <iframe id="musicCenterFrame" class="music-center-frame" title="Audius Müzik" loading="lazy"></iframe>
     </div>
 
+    <div id="maktu241Modal" class="maktu241-overlay" role="dialog" aria-modal="true" aria-labelledby="maktu241Title">
+      <div class="maktu241-windowbar"><div><strong id="maktu241Title">⚖️ 241 Maktu Ceza Hesabı</strong><span>4458 sayılı Gümrük Kanunu · 241. madde</span></div><button type="button" class="maktu241-close" onclick="closeMaktu241()" aria-label="241 hesaplayıcısını kapat">×</button></div>
+      <iframe id="maktu241Frame" class="maktu241-frame" title="241 Maktu Ceza Hesabı" loading="lazy"></iframe>
+    </div>
+
     <div id="bist100Modal" class="bist100-overlay" role="dialog" aria-modal="true" aria-labelledby="bist100Title">
       <div class="bist100-panel">
         <div class="bist100-head">
@@ -4502,6 +4508,8 @@
   @media(max-width:650px){.bist100-panel{padding:12px}.bist100-head p{display:none}.bist100-tools{grid-template-columns:1fr 1fr}.bist-symbol-search{grid-column:1/-1}.bist100-widget{min-height:390px}.bist100-note{display:none}.bist-favorites-line{align-items:flex-start}.bist100-toggle{padding:0 12px}}
   .music-center-toggle{margin-left:0;border-color:rgba(169,112,255,.46);background:linear-gradient(135deg,rgba(169,112,255,.16),rgba(0,246,210,.1))}
 .apple-music-toggle{display:inline-flex;align-items:center;justify-content:center;margin-left:0;text-decoration:none;border-color:rgba(250,65,86,.5);color:#ff788b;background:linear-gradient(135deg,rgba(250,65,86,.16),rgba(169,112,255,.09))}.apple-music-toggle:hover{color:#fff;border-color:#fa4156;box-shadow:0 0 22px rgba(250,65,86,.22)}
+  .music-center-toggle,.apple-music-toggle{width:42px;min-width:42px;padding:0;font-size:18px;letter-spacing:0}
+  .maktu241-toggle{border-color:rgba(84,168,255,.48);background:linear-gradient(135deg,rgba(84,168,255,.18),rgba(0,246,210,.08))}
   .music-center-overlay{display:none;position:fixed;inset:0;z-index:30000;background:#050a0f}
   .music-center-overlay.active{display:flex;flex-direction:column;animation:fade .2s ease}
   .music-center-windowbar{height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:space-between;padding:0 14px 0 18px;border-bottom:1px solid rgba(0,246,210,.2);color:#eef8fb;background:linear-gradient(90deg,#0d1d25,#171126)}
@@ -4510,6 +4518,14 @@
   .music-center-frame{width:100%;height:calc(100vh - 52px);border:0;background:#071016}
   body.music-center-open{overflow:hidden}.music-center-overlay.active~.masaustu-ekle-btn,.music-center-overlay.active~.pdf-duzenle-btn{visibility:hidden}
   body[data-theme="light"] .music-center-windowbar{color:#13263b;background:linear-gradient(90deg,#effbfc,#eee8ff)}body[data-theme="light"] .music-center-close{color:#13263b;border-color:rgba(0,70,90,.16);background:#fff9}
+  .maktu241-overlay{display:none;position:fixed;inset:0;z-index:31000;background:#071016}
+  .maktu241-overlay.active{display:flex;flex-direction:column;animation:fade .2s ease}
+  .maktu241-windowbar{height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px 0 18px;border-bottom:1px solid rgba(84,168,255,.28);color:#eef8fb;background:linear-gradient(90deg,#0d1d25,#111b32)}
+  .maktu241-windowbar strong{color:#78b8ff;font-size:14px;letter-spacing:.03em}.maktu241-windowbar span{margin-left:9px;color:#8ea6b2;font-size:10px}
+  .maktu241-close{width:38px;height:38px;border:1px solid rgba(255,255,255,.14);border-radius:11px;color:#eef8fb;background:rgba(255,255,255,.07);font-size:23px;cursor:pointer}
+  .maktu241-frame{width:100%;height:calc(100vh - 52px);border:0;background:#0b1220}
+  body.maktu241-open{overflow:hidden}.maktu241-overlay.active~.masaustu-ekle-btn,.maktu241-overlay.active~.pdf-duzenle-btn{visibility:hidden}
+  body[data-theme="light"] .maktu241-overlay{background:#eef6f9}body[data-theme="light"] .maktu241-windowbar{color:#13263b;background:linear-gradient(90deg,#effbfc,#e9efff)}body[data-theme="light"] .maktu241-close{color:#13263b;border-color:rgba(0,70,90,.16);background:#fff9}
   </style>
   <script>
     let bistWidgetLoaded = false;
@@ -4832,6 +4848,27 @@
   })();
   </script>
   
+
+  <script>
+  (()=>{
+    const modal=document.getElementById('maktu241Modal');
+    const frame=document.getElementById('maktu241Frame');
+    const source='maktu_ceza_karari_tasarim_v5.html';
+    window.openMaktu241=()=>{
+      if(!frame.getAttribute('src')) frame.src=source;
+      modal.classList.add('active');
+      document.body.classList.add('maktu241-open');
+      setTimeout(()=>modal.querySelector('.maktu241-close')?.focus(),40);
+    };
+    window.closeMaktu241=()=>{
+      modal.classList.remove('active');
+      document.body.classList.remove('maktu241-open');
+      document.getElementById('maktu241Toggle')?.focus();
+    };
+    modal.addEventListener('click',event=>{if(event.target===modal)closeMaktu241();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('active'))closeMaktu241();});
+  })();
+  </script>
 
 
 <script id="toolkitScript">
