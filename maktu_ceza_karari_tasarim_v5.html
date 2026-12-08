@@ -117,10 +117,11 @@ details{margin:0}details summary{cursor:pointer;color:var(--ac);font-size:11px;f
         </section>
         <section class="family-fields" data-family="diib" hidden>
           <p class="minihead">DİİB / GKİ işlem süresi</p>
-          <div class="g asim-fields"><div><label for="diibSon">İzin / rejim süresinin bitiş tarihi</label><input type="date" id="diibSon"></div><div><label for="diibStatus">İşlemin durumu</label><select id="diibStatus"><option value="tamamlandi">İşlem tamamlandı</option><option value="acik">İşlem henüz tamamlanmadı</option></select></div><div><label for="diibOlayT" id="diibOlayLabel">İşlemin tamamlandığı tarih</label><input type="date" id="diibOlayT"></div></div>
-          <div class="g asim-fields"><div><label for="diibAsim">Süre sonundan itibaren geçen gün</label><input id="diibAsim" readonly placeholder="Otomatik hesaplanır"></div><div class="result-wide"><label>Takvim ayına göre bent önerisi</label><div class="calc-result" id="diibBand">Tarihler girilince gösterilir</div></div></div>
+          <p class="inline-help">Belgede yazan süre bitiş tarihi, 2016/12 sayılı Tebliğ m.20/3 ve 2013/19 sayılı Genelge uyarınca bitimin rastladığı ayın son gününe taşınarak hesaplanır. Bir aylık ve iki aylık süreler bu hukuki süre sonundan itibaren değerlendirilir.</p>
+          <div class="g asim-fields"><div><label for="diibSon">Belgede yazan izin / rejim süresi bitiş tarihi</label><input type="date" id="diibSon"></div><div><label for="diibStatus">İşlemin durumu</label><select id="diibStatus"><option value="tamamlandi">İşlem tamamlandı</option><option value="acik">İşlem henüz tamamlanmadı</option></select></div><div><label for="diibOlayT" id="diibOlayLabel">İşlemin tamamlandığı tarih</label><input type="date" id="diibOlayT"></div></div>
+          <div class="g asim-fields"><div><label for="diibAsim">Ay sonuna taşınan süre sonundan itibaren geçen gün</label><input id="diibAsim" readonly placeholder="Otomatik hesaplanır"></div><div class="result-wide"><label>Takvim ayına göre bent önerisi</label><div class="calc-result" id="diibBand">Tarihler girilince gösterilir</div></div></div>
           <div class="transit-suggest"><span class="calc-result">Gün farkı metne yazılır; bent aralığı takvim ayına göre eşleştirilir.</span><button type="button" id="applyDiibBand">Önerilen bendi seç</button></div>
-          <p class="calc-caption">İzin belgesindeki yürürlükteki süre sonunu girin; uzatma varsa uzatılmış tarihi kullanın. Gün farkı otomatik hesaplanır.</p>
+          <p class="calc-caption">Belgede yazan bitiş tarihi girilir; sistem bu tarihi ilgili ayın son gününe taşır. 241/3-h için bu tarihten itibaren bir ay, 241/4-h için iki ay esas alınır. Uzatma varsa uzatılmış bitiş tarihini girin.</p>
         </section>
         <section class="family-fields" data-family="transit" hidden>
           <p class="minihead">Transit varış süresi</p>
@@ -202,7 +203,7 @@ var MD={};M.forEach(function(x){var id="241/"+x[0]+(x[1]?"-"+x[1]:"");MD[id]={id
  // ---- Matbu karar metni, olay tipine göre süre hesabı ve ortak dil ----
 var BANDS={"241/3-e":"24 saate kadar","241/4-d":"48 saate kadar","241/5-a":"72 saate kadar","241/6-c":"72 saatten fazla"};
 var VEHICLE_BANDS={"241/3-l":"1 aya kadar","241/4-g":"2 aya kadar","241/5-b":"3 aya kadar"};
-var DIIB_BANDS={"241/3-h":"30 güne kadar süre aşımı","241/4-h":"30 günü aşan süre aşımı"};
+var DIIB_BANDS={"241/3-h":"bir aylık süre içinde tamamlanma","241/4-h":"bir ayı aşan, iki ayı aşmayan sürede tamamlanma"};
 var FAMILY={"238":"vehicle238","241/3-h":"diib","241/4-h":"diib","241/3-e":"transit","241/4-d":"transit","241/5-a":"transit","241/6-c":"transit","241/3-l":"vehicle","241/4-g":"vehicle","241/5-b":"vehicle","241/3-ı":"return","241/6-e":"taahhut","241/6-b":"route"};
 var TEMPLATES={
   general:{ad:"Genel tespit"},diib:{ad:"DİİB / GKİ rejim süresi"},transit:{ad:"Transit varış süresi"},
@@ -217,6 +218,7 @@ function jn(a){a=a.filter(Boolean);return a.length<2?a.join(""):a.slice(0,-1).jo
 function nf(x){return Number(x).toLocaleString("tr-TR",{minimumFractionDigits:2,maximumFractionDigits:2})}
 function dayDiff(start,end){if(!start||!end)return null;var a=start.split("-").map(Number),b=end.split("-").map(Number);return Math.floor((Date.UTC(b[0],b[1]-1,b[2])-Date.UTC(a[0],a[1]-1,a[2]))/86400000)}
 function addCalendarMonths(value,months){if(!value)return "";var p=value.split("-").map(Number),idx=p[0]*12+(p[1]-1)+months,y=Math.floor(idx/12),m=idx%12+1,last=new Date(Date.UTC(y,m,0)).getUTCDate(),d=Math.min(p[2],last);return String(y).padStart(4,"0")+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0")}
+function monthEnd(value){if(!value)return "";var p=value.split("-").map(Number),last=new Date(Date.UTC(p[0],p[1],0)).getUTCDate();return p[0]+"-"+String(p[1]).padStart(2,"0")+"-"+String(last).padStart(2,"0")}
 function dtParts(v){if(!v)return null;var p=v.split("T");if(p.length!==2)return null;var d=p[0].split("-").map(Number),t=p[1].split(":").map(Number);return {ms:Date.UTC(d[0],d[1]-1,d[2],t[0],t[1]||0),date:tr(p[0]),time:String(t[0]).padStart(2,"0")+"."+String(t[1]||0).padStart(2,"0")}}
 function fmtDT(v){var p=dtParts(v);return p?p.date+" tarihinde saat "+p.time:"[tarih ve saat]"}
 function fmtDuration(min){var h=Math.floor(min/60),m=min%60;return (h?h+" saat"+(m?" "+m+" dakika":""):m+" dakika")}
@@ -245,10 +247,10 @@ function fillTemplates(row,selected){var s=row.querySelector(".ps");s.innerHTML=
 function addOffenseRow(id){var r=document.createElement("div");r.className="m mrow";r.innerHTML='<select class="ms" aria-label="Gümrük Kanunu madde/bent"></select><select class="ps" aria-label="Karar metni kalıbı"></select><label class="count-cell">Adet<input class="mc" type="number" min="1" step="1" value="1" aria-label="Bu fiilin adedi" title="Bu fiilin / bentin adedi"></label><button type="button" title="Fiili sil" aria-label="Fiili sil">×</button>';
   var ms=r.querySelector(".ms"),short={
     "241/3-a":"Karara esas belge/bilgiyi yanlış verme","241/3-b":"İlişkili kişi satışını beyan etmeme","241/3-c":"Gemi geliş-gidiş bildirimini süresinde yapmama","241/3-d":"Özet beyanı süresinde vermeme",
-    "241/3-e":"Transit süre aşımı · 24 saate kadar","241/3-f":"Antrepo teknik donanım noksanlığı","241/3-g":"Antrepo eşyasını kayda geçirmeme","241/3-h":"DİİB süre aşımı · 30 güne kadar",
+    "241/3-e":"Transit süre aşımı · 24 saate kadar","241/3-f":"Antrepo teknik donanım noksanlığı","241/3-g":"Antrepo eşyasını kayda geçirmeme","241/3-h":"DİİB süre aşımı · bir ay içinde",
     "241/3-ı":"Geçici çıkış eşyası süre aşımı · geç dönüş","241/3-j":"İhracatta miktar/cins farkı · %10 üzeri","241/3-k":"Serbest bölge kurallarına uymama","241/3-l":"Geçici ithalat süre aşımı · 1 ay","241/3-m":"Geçici ithalat eşyası bildirimsiz çıkış · süresi içinde",
     "241/4-a":"Temsil yetkisiz iş takibi","241/4-b":"İzinsiz yük/yolcu alarak yola devam","241/4-c":"Özet beyana aykırı boşaltma / cins-kap farkı","241/4-d":"Transit süre aşımı · 48 saate kadar",
-    "241/4-e":"Tehlikeli eşyayı genel alanda depolama","241/4-f":"Antrepoda izinsiz elleçleme","241/4-g":"Geçici ithalat süre aşımı · 2 ay","241/4-h":"DİİB süre aşımı · 30 günü aşan",
+    "241/4-e":"Tehlikeli eşyayı genel alanda depolama","241/4-f":"Antrepoda izinsiz elleçleme","241/4-g":"Geçici ithalat süre aşımı · 2 ay","241/4-h":"DİİB süre aşımı · bir ayı aşan, iki aya kadar",
     "241/5-a":"Transit süre aşımı · 72 saate kadar","241/5-b":"Geçici ithalat taşıt süre aşımı · 3 ay",
     "241/6-a":"Gemi rota değiştirme / izinsiz yanaşma","241/6-b":"Güzergâh ihlali · transit","241/6-c":"Transit süre aşımı · 72 saatten fazla",
     "241/6-d":"İstenen/saklanması gereken belgeyi ibraz etmeme","241/6-e":"Taahhütsüz çıkış · yabancı plakalı araç","241/7":"Azami bedellere uymama"
@@ -267,9 +269,9 @@ function vehiclePlateDoc(){return readDocs().find(function(d){return d.type==="A
 function vehicleLabel(d){d=d||vehiclePlateDoc()||vehicleDoc();if(!d)return "[plaka bilgisi] plakalı araç";var plate=String(d.plate||"").trim().replace(/\s*\/\s*/g,"/").toLocaleUpperCase("tr-TR");var plateText=plate.indexOf("/")>=0?plate+" çekici/dorse plakalı ":T(plate)+" plakalı ";return plateText+(d.reg?d.reg+" tescil numaralı ":"")+"araç"}
 function namedDoc(match){return readDocs().find(function(d){return match(d.type)})||null}
 function calcVehicle(){var n=dayDiff($("aracSon").value,$("basvuru").value);$("aracAsim").value=n===null?"":n>0?n+" gün":n===0?"Süre aşımı yok":"Tarihleri kontrol edin";return n}
-function calcDiib(){var end=$("diibSon").value,actual=$("diibStatus").value==="tamamlandi"?$("diibOlayT").value:$("basvuru").value,n=dayDiff(end,actual);$("diibAsim").value=n===null?"":n>0?n+" gün":n===0?"Süre aşımı yok":"Tarihleri kontrol edin";return {days:n,date:actual,complete:$("diibStatus").value==="tamamlandi"}}
+function calcDiib(){var entered=$("diibSon").value,end=monthEnd(entered),actual=$("diibStatus").value==="tamamlandi"?$("diibOlayT").value:$("basvuru").value,n=dayDiff(end,actual);$("diibAsim").value=n===null?"":n>0?n+" gün":n===0?"Süre sonu günü":"Tarihleri kontrol edin";return {days:n,date:actual,complete:$("diibStatus").value==="tamamlandi",enteredEnd:entered,effectiveEnd:end,oneMonthEnd:addCalendarMonths(end,1),twoMonthEnd:addCalendarMonths(end,2)}}
 function vehicleRecommendation(){var end=$("aracSon").value,actual=$("basvuru").value,days=dayDiff(end,actual);if(days===null)return {code:"",days:days,label:"İzin bitişi ve başvuru tarihi girilsin"};if(days<=0)return {code:"",days:days,label:"Pozitif süre aşımı görünmüyor"};var code=actual<=addCalendarMonths(end,1)?"241/3-l":actual<=addCalendarMonths(end,2)?"241/4-g":actual<=addCalendarMonths(end,3)?"241/5-b":"238";return {code:code,days:days,label:code==="238"?days+" gün · 3 takvim ayını aşıyor; GK 238 değerlendirmesi":days+" gün · "+VEHICLE_BANDS[code]+" ("+code+")"}}
-function diibRecommendation(){var d=calcDiib();if(d.days===null)return {code:"",days:null,label:"Süre sonu ve tamamlanma/tespit tarihi girilsin"};if(d.days<=0)return {code:"",days:d.days,label:"Pozitif süre aşımı görünmüyor"};var code=d.days<=30?"241/3-h":"241/4-h";return {code:code,days:d.days,label:d.days+" gün · "+DIIB_BANDS[code]+" ("+code+")"}}
+function diibRecommendation(){var d=calcDiib();if(d.days===null)return {code:"",days:null,label:"Belge bitiş tarihi ve tamamlanma/tespit tarihi girilsin"};if(d.days<=0)return {code:"",days:d.days,label:"Ay sonuna göre pozitif süre aşımı görünmüyor"};var code=d.date<=d.oneMonthEnd?"241/3-h":d.date<=d.twoMonthEnd?"241/4-h":"OUT";var label=code==="OUT"?d.days+" gün · iki aylık süre aşılmış; 241/3-h ve 241/4-h kapsamında değil":d.days+" gün · hukuki süre sonu "+tr(d.effectiveEnd)+" · bir aylık sınır "+tr(d.oneMonthEnd)+" · iki aylık sınır "+tr(d.twoMonthEnd)+" · "+DIIB_BANDS[code]+" ("+code+")";return {code:code,days:d.days,label:label,effectiveEnd:d.effectiveEnd,oneMonthEnd:d.oneMonthEnd,twoMonthEnd:d.twoMonthEnd}}
 function calcReturn(){var n=dayDiff($("geriSon").value,$("geriTarih").value);$("geriAsim").value=n===null?"":n>0?n+" gün":n===0?"Süre aşımı yok":"Tarihleri kontrol edin";return n}
 function calcTransit(){var a=dtParts($("transitSon").value),b=dtParts($("transitVaris").value),btn=$("applyTransitBand");if(!a||!b){$("transitAsim").value="";$("transitCalc").textContent="Öneriyi görmek için iki tarih ve saati girin.";btn.disabled=true;btn.classList.remove("p");return null}var mins=Math.floor((b.ms-a.ms)/60000);if(mins<=0){$("transitAsim").value="Süre aşımı yok";$("transitCalc").textContent="Süre aşımı hesaplanmadı. Tarih ve saatleri kontrol edin.";btn.disabled=true;btn.classList.remove("p");return {mins:mins,code:""}}var code=mins<=1440?"241/3-e":mins<=2880?"241/4-d":mins<=4320?"241/5-a":"241/6-c";var dur=fmtDuration(mins);$("transitAsim").value=dur;$("transitCalc").textContent="Aşım: "+dur+" · Öneri: "+code+" ("+BANDS[code]+")";btn.disabled=false;btn.classList.add("p");return {mins:mins,code:code,duration:dur}}
 function refsOf(kind){var d=readDocs();if(kind==="diib")return d.find(function(x){return x.type.indexOf("Dahilde İşleme")>=0})||null;if(kind==="transit")return d.find(function(x){return x.type.indexOf("Transit")>=0||x.type.indexOf("TIR")>=0})||null;if(kind==="return")return d.find(function(x){return x.type.indexOf("Geçici Giriş-Çıkış")>=0||x.type.indexOf("Serbest Bölge")>=0})||null;return null}
@@ -284,9 +286,10 @@ function specialFact(id,template){
     return giris+vehicleGen+" yurtta kalma süresinin "+($("aracSon").value?tr($("aracSon").value):"[izin bitiş tarihi]")+" tarihinde sona erdiği, bitiş tarihini takip eden üç aylık sürenin "+(threshold?tr(threshold):"[üç aylık süre sonu]")+" tarihinde dolduğu ve taşıtın bu süre içinde yurtdışına çıkarılmadığı veya herhangi bir gümrük idaresine teslim edilmediği, "+($("basvuru").value?tr($("basvuru").value):"[başvuru/tespit tarihi]")+" tarihi itibarıyla yurtta kalma süresinin "+(n>0?n+" gün aşıldığı":"[aşım gün sayısı]")+" tespit edilmiştir.";
   }
   if(template==="diib"){
-    var d=calcDiib(),doc=refsOf("diib"),ref=doc?doc.text+" kapsamında ":"DİİB / GKİ kapsamında ";
-    if(d.complete)return ref+"izin süresinin "+($("diibSon").value?tr($("diibSon").value):"[izin süre sonu]")+" tarihinde sona erdiği, rejim işlemlerinin "+(d.date?tr(d.date):"[tamamlanma tarihi]")+" tarihinde tamamlandığı ve işlemin süre sonundan "+(d.days>0?d.days+" gün sonra":"[geçen gün sayısı] sonra")+" tamamlandığı tespit edilmiştir.";
-    return ref+"izin süresinin "+($("diibSon").value?tr($("diibSon").value):"[izin süre sonu]")+" tarihinde sona erdiği, "+(d.date?tr(d.date):"[tespit tarihi]")+" tarihi itibarıyla rejim işlemlerinin tamamlanmadığı ve sürenin "+(d.days>0?d.days+" gün aşıldığı":"[aşım gün sayısı]")+" tespit edilmiştir.";
+    var d=calcDiib(),doc=refsOf("diib"),ref=doc?doc.text+" kapsamında ":"DİİB / GKİ kapsamında ",entered=d.enteredEnd?tr(d.enteredEnd):"[belgede yazan bitiş tarihi]",legalEnd=d.effectiveEnd?tr(d.effectiveEnd):"[süre bitiminin rastladığı ayın son günü]";
+    var legalBasis="; 2016/12 sayılı Dahilde İşleme Rejimi Tebliği'nin 20 nci maddesinin üçüncü fıkrası ve Gümrükler Genel Müdürlüğünün 2013/19 sayılı Genelgesi uyarınca hukuki süre sonu "+legalEnd+" olarak esas alınmıştır";
+    if(d.complete)return ref+"belgede izin süresinin "+entered+" tarihinde bittiği, sürenin bitiminin rastladığı ayın son günü olan "+legalEnd+" tarihinin hukuki süre sonu kabul edildiği, rejim işlemlerinin "+(d.date?tr(d.date):"[tamamlanma tarihi]")+" tarihinde tamamlandığı ve hukuki süre sonundan "+(d.days>0?d.days+" gün sonra":"[geçen gün sayısı] sonra")+" tamamlandığı tespit edilmiştir"+legalBasis+".";
+    return ref+"belgede izin süresinin "+entered+" tarihinde bittiği, sürenin bitiminin rastladığı ayın son günü olan "+legalEnd+" tarihinin hukuki süre sonu kabul edildiği, "+(d.date?tr(d.date):"[tespit tarihi]")+" tarihi itibarıyla rejim işlemlerinin tamamlanmadığı ve hukuki süre sonundan itibaren "+(d.days>0?d.days+" gün geçtiği":"[geçen gün sayısı]")+" tespit edilmiştir"+legalBasis+".";
   }
   if(template==="transit"){
     var d=calcTransit(),doc=refsOf("transit"),ref=doc?doc.text+" kapsamında ":"Transit refakat belgesi / TIR karnesi kapsamında ";
@@ -315,7 +318,7 @@ function missingTarget(label){
   if(label.indexOf("başvuru/tespit")>=0||label.indexOf("DİİB tespit tarihi")>=0)return $("basvuru");
   if(label.indexOf("tamamlanma tarihi")>=0)return $("diibOlayT");
   if(label.indexOf("DİİB / GKİ belge kaydı")>=0)return $("badd");
-  if(label.indexOf("DİİB / rejim süre sonu")>=0)return $("diibSon");
+  if(label.indexOf("DİİB / rejim süre sonu")>=0||label.indexOf("DİİB belge bitiş tarihi")>=0)return $("diibSon");
   if(label.indexOf("bent")>=0)return $("mrows").querySelector(".ms");
   if(label.indexOf("DİİB")>=0)return $("diibStatus").value==="tamamlandi"?$("diibOlayT"):$("basvuru");
   if(label.indexOf("transit refakat")>=0)return $("badd");
@@ -356,13 +359,14 @@ function getMissing(f,codesNow){
   }
   if(fset.diib){
     if(!refsOf("diib"))miss.push("DİİB / GKİ belge kaydı");
-    if(!$("diibSon").value)miss.push("DİİB / rejim süre sonu");
+    if(!$("diibSon").value)miss.push("DİİB belge bitiş tarihi");
     var dc=calcDiib();
     if(dc.complete&&!$("diibOlayT").value)miss.push("işlemin tamamlanma tarihi");
     if(!dc.complete&&!$("basvuru").value)miss.push("DİİB tespit tarihi");
     if(dc.days!==null&&dc.days<=0)miss.push("pozitif DİİB süre aşımı");
     var dr=diibRecommendation(),dcode=codesNow.find(function(id){return !!DIIB_BANDS[id]});
-    if(dr.code&&dcode!==dr.code)miss.push("hesaplanan DİİB süresiyle uyumlu bent: "+dr.code);
+    if(dr.code==="OUT")miss.push("DİİB işlemi iki aylık süreden sonra tamamlanmış; 241/3-h ve 241/4-h bentleri uygulanamaz");
+    else if(dr.code&&dcode!==dr.code)miss.push("hesaplanan DİİB süresiyle uyumlu bent: "+dr.code);
     if(codesNow.filter(function(id){return !!DIIB_BANDS[id]}).length>1)miss.push("aynı DİİB süre aşımı için tek süre bendi");
   }
   if(fset.transit){
@@ -443,7 +447,10 @@ var LAW241_SECTIONS=[
     ["d",`11 inci madde hükmüne göre yazılı olarak talep edilen bilgi ve belgeler ile 13 üncü madde hükmü uyarınca beş yıl süreyle saklanması gereken belgelerin gümrük kontrolü sırasında ibraz edilmemesi,`],
     ["e",`Geçici ithalat rejimi kapsamında kişisel kullanıma mahsus yabancı plakalı taşıtları Türkiye Gümrük Bölgesine getiren hak sahipleri tarafından gümrük idaresine bilgi verilmeden taşıtsız yurt dışına çıkılması.`]
   ]},
-  {title:"7. Fıkra · İşlem başına sabit ceza",text:`Bu Kanunun 218 inci maddesinin üçüncü fıkrası uyarınca Bakanlıkça belirlenen azami bedellere uyulmaması halinde her bir işlem için beş bin Türk lirası usulsüzlük cezası uygulanır.`}
+  {title:"7. Fıkra · İşlem başına sabit ceza",text:`Bu Kanunun 218 inci maddesinin üçüncü fıkrası uyarınca Bakanlıkça belirlenen azami bedellere uyulmaması halinde her bir işlem için beş bin Türk lirası usulsüzlük cezası uygulanır.`},
+  {title:"DİİB süre sonu · 2016/12 sayılı Tebliğ m.20/3",text:`Sürenin başlangıcı, dahilde işleme izin belgesinin/dahilde işleme izninin tarihidir. Süre sonu ise, belge/izin süresi (ek süre, haklı ve mücbir sebep ile fevkalade hallere ilişkin süreler dahil) bitiminin rastladığı ayın son günüdür.`},
+  {title:"DİİB süre sonu · 2013/19 sayılı Genelge",text:`2- Dahilde İşleme İzin süresinin başlangıcı ve süre sonu: Sürenin başlangıcı, Dahilde İşleme İzninin tarihidir. Süre sonu ise, izin süresi (ek süre, haklı ve mücbir sebep ile fevkalade hallere ilişkin süreler dahil) bitiminin rastladığı ayın son günüdür.`},
+  {title:"DİİB süre aşımı · GK 241/3-h ve 241/4-h",text:`Hesaplamada önce belgede yazan bitiş tarihi, bitimin rastladığı ayın son gününe taşınır. 241/3-h bakımından bu hukuki süre sonunu takip eden bir aylık dönem; 241/4-h bakımından ise iki aylık döneme kadar olan süre esas alınır. Bu nedenle değerlendirme, belgede yazan gün üzerinden doğrudan 30/60 gün sayılarak yapılmaz; takvim ayı sınırları esas alınır.`}
 ];
 function renderLawPanel(){var root=$("lawContent");LAW241_SECTIONS.forEach(function(section){var details=document.createElement("details");details.className="law-section";var summary=document.createElement("summary");summary.textContent=section.title;details.appendChild(summary);if(section.text){var p=document.createElement("p");p.textContent=section.text;details.appendChild(p)}if(section.intro){var p=document.createElement("p");p.textContent=section.intro;details.appendChild(p)}if(section.items){var ul=document.createElement("ul");section.items.forEach(function(item){var li=document.createElement("li"),letter=document.createElement("strong"),body=document.createElement("span");letter.textContent=item[0]+")";body.textContent=item[1];li.append(letter,body);ul.appendChild(li)});details.appendChild(ul)}root.appendChild(details)})}
 renderLawPanel();
