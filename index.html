@@ -165,6 +165,8 @@
     .internship-info p { margin: 0; }
     .tasit-pane { display: none; }
     .tasit-pane.active { display: block; animation: fade .35s ease-in-out; }
+    .tasit-muafiyet-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--accent) 28%,var(--border));border-radius:13px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 9%,var(--card)),var(--card));color:var(--muted);font-size:11px}.tasit-muafiyet-head strong{color:var(--accent);font-size:13px}.tasit-muafiyet-frame{display:block;width:100%;height:calc(100vh - 220px);min-height:720px;border:1px solid var(--border);border-radius:16px;background:var(--panel,#071018);box-shadow:0 12px 34px rgba(0,0,0,.18)}
+    @media(max-width:720px){.tasit-muafiyet-head{align-items:flex-start;flex-direction:column}.tasit-muafiyet-frame{height:calc(100vh - 190px);min-height:620px}}
     .guide-toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 18px; }
     .guide-filter {
       padding: 8px 13px;
@@ -1840,7 +1842,8 @@
           <h2>Taşıt-Yolcu</h2>
           <div class="sub-tabs" aria-label="Taşıt Yolcu alt menüsü">
             <button class="sub-tab-button active" type="button" data-tasit-tab="tasit-sistemler">Sistemler</button>
-            <button class="sub-tab-button" type="button" data-tasit-tab="tasit-rehber">Yolcu Rehberi</button>
+            <button class="sub-tab-button" type="button" data-tasit-tab="tasit-rehber">Taşıt (Yolcu) Rehberi</button>
+            <button class="sub-tab-button" type="button" data-tasit-tab="tasit-muafiyetleri">Yolcu Muafiyetleri</button>
           </div>
           <div class="tasit-pane active" id="tasit-sistemler">
           <div class="search-box">
@@ -2043,6 +2046,10 @@
               </details>
             </div>
             <div class="guide-note">Bu modül, Ticaret Bakanlığı “Yabancı Plakalı Kara Taşıtları İçin Yolcu Rehberi” ile Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği esas alınarak hazırlanmış hızlı erişim özetidir. İşlem tarihinde yürürlükte bulunan güncel mevzuat, talimatlar ve sistem kayıtları esas alınmalıdır.</div>
+          </div>
+          <div class="tasit-pane" id="tasit-muafiyetleri">
+            <div class="tasit-muafiyet-head"><div><strong>Yolcu Muafiyetleri</strong><br>Yolcu işlemleri, eşya muafiyetleri, limitler ve sık sorulan sorular</div><span>Ayrı rehber HTML sayfası</span></div>
+            <iframe class="tasit-muafiyet-frame" id="tasitMuafiyetFrame" src="yolcu_i_lemleri_ve_muafiyetleri_rehberi.html" title="Yolcu İşlemleri ve Gümrük Muafiyetleri Rehberi" loading="lazy"></iframe>
           </div>
         </section>
 
@@ -3203,6 +3210,10 @@
         document.getElementById(btn.dataset.tasitTab).classList.add('active');
       });
     });
+    const tasitMuafiyetFrame = document.getElementById('tasitMuafiyetFrame');
+    const syncTasitMuafiyetTheme = () => tasitMuafiyetFrame?.contentWindow?.postMessage({type:'gumruk-panel-theme', theme:document.body.dataset.theme || 'dark'}, '*');
+    tasitMuafiyetFrame?.addEventListener('load', syncTasitMuafiyetTheme);
+    new MutationObserver(syncTasitMuafiyetTheme).observe(document.body, {attributes:true, attributeFilter:['data-theme']});
 
     const guideSearch = document.getElementById('guideSearch');
     let activeGuideFilter = 'all';
@@ -3393,8 +3404,8 @@
 
         <h4 style="color: var(--text); margin-top: 25px; margin-bottom: 5px;">Kariyer - Gümrük Müşavirliği Hakkı:</h4>
         <ul>
-          <li>Zorunlu hizmet bölgesini tamamlayan Gümrük idaresinde en az 10 yıl çalışmış olup, bunun üç yılını şube müdürü, gümrük müdürü, gümrük muhafaza müdürü, Bölge Müdürlüklerinde bölge müdür yardımcısı görevlerinde geçirenlerden, görevlerinden istifa eden veya emekliye ayrılanlara sınav şartı aranmaksızın Gümrük Müşavirliği verilmesi.</li>
-          <li>Zorunlu hizmet bölgesini tamamlayan Gümrük ve dış ticaret mevzuatının uygulayıcıları arasında yer alan gümrük memurlarının mesleki deneyim ve kazanımlarının değerlendirilmesi amacıyla; 15 yıl görev yapan gümrük memurlarına Gümrük Müşavir Yardımcılığı, 20 yıl görev yapan gümrük memurlarına ise sınavsız Gümrük Müşavirliğinin eğitim, staj ve sınav şartı aranmaksızın verilmesi talep edilmektedir.</li>
+          <li>Gümrük idaresinde en az 10 yıl çalışmış olup, bunun üç yılını şube müdürü, gümrük müdürü, gümrük muhafaza müdürü, Bölge Müdürlüklerinde bölge müdür yardımcısı görevlerinde geçirenlerden, görevlerinden istifa eden veya emekliye ayrılanlara sınav şartı aranmaksızın Gümrük Müşavirliği verilmesi.</li>
+          <li>Gümrük ve dış ticaret mevzuatının uygulayıcıları arasında yer alan gümrük memurlarının mesleki deneyim ve kazanımlarının değerlendirilmesi amacıyla; 15 yıl görev yapan gümrük memurlarına Gümrük Müşavir Yardımcılığı, 25 yıl görev yapan gümrük memurlarına ise sınavsız Gümrük Müşavirliğinin eğitim, staj ve sınav şartı aranmaksızın verilmesi talep edilmektedir.</li>
         </ul>
 
         <h4 style="color: var(--text); margin-top: 25px; margin-bottom: 5px;">Silah Talebi:</h4>
