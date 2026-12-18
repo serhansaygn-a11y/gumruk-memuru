@@ -9,384 +9,461 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
+  --radius:14px;
+  --radius-sm:9px;
+  box-sizing:border-box;
+}
+html[data-theme="dark"]{
   color-scheme:dark;
   --bg:#040711;
   --bg-mesh:
-    radial-gradient(ellipse 80% 50% at 15% -10%, rgba(56,189,248,.14), transparent),
-    radial-gradient(ellipse 60% 45% at 88% 5%, rgba(99,102,241,.12), transparent),
-    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(16,185,129,.07), transparent);
-  --card:rgba(13,20,36,.82);
-  --card-solid:#0d1424;
+    radial-gradient(ellipse 70% 50% at 15% -5%, rgba(56,189,248,.14), transparent),
+    radial-gradient(ellipse 55% 45% at 88% 10%, rgba(99,102,241,.13), transparent),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(16,185,129,.08), transparent);
+  --topbar-bg:rgba(10,16,30,.85);
+  --card:rgba(13,20,36,.8);
   --card-elevated:#141f38;
-  --input-bg:rgba(6,10,20,.85);
+  --input-bg:rgba(6,10,20,.9);
   --tx:#f8fafc;
   --tx-soft:#cbd5e1;
   --mut:#64748b;
-  --bd:rgba(148,163,184,.13);
-  --bd-light:rgba(255,255,255,.07);
+  --bd:rgba(148,163,184,.14);
+  --bd-light:rgba(255,255,255,.08);
   --bd-hover:rgba(56,189,248,.45);
   --ac:#0ea5e9;
-  --ac-2:#3b82f6;
   --ac-light:#38bdf8;
-  --ac-glow:rgba(14,165,233,.24);
-  --soft:rgba(14,165,233,.11);
-  --ok-bg:rgba(16,185,129,.1);
+  --ac-glow:rgba(14,165,233,.26);
+  --soft:rgba(14,165,233,.12);
+  --ok-bg:rgba(16,185,129,.11);
   --ok-tx:#6ee7b7;
-  --ok-bd:rgba(16,185,129,.28);
-  --warn-bg:rgba(245,158,11,.1);
+  --ok-bd:rgba(16,185,129,.3);
+  --warn-bg:rgba(245,158,11,.11);
   --warn-tx:#fcd34d;
-  --warn-bd:rgba(245,158,11,.28);
-  --radius:16px;
-  --radius-sm:10px;
-  box-sizing:border-box;
+  --warn-bd:rgba(245,158,11,.3);
+  --err-bg:rgba(239,68,68,.16);
+  --err-tx:#fca5a5;
+  --err-bd:rgba(239,68,68,.75);
+  --out-bg:rgba(4,7,17,.92);
+  --out-tx:#f1f5f9;
+  --shadow:0 12px 30px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05);
 }
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f1f5f9;
+  --bg-mesh:
+    radial-gradient(ellipse 70% 50% at 15% -5%, rgba(14,165,233,.12), transparent),
+    radial-gradient(ellipse 60% 45% at 88% 8%, rgba(251,191,36,.14), transparent),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(16,185,129,.08), transparent);
+  --topbar-bg:rgba(255,255,255,.88);
+  --card:rgba(255,255,255,.9);
+  --card-elevated:#f8fafc;
+  --input-bg:#ffffff;
+  --tx:#0f172a;
+  --tx-soft:#334155;
+  --mut:#64748b;
+  --bd:rgba(15,23,42,.1);
+  --bd-light:rgba(255,255,255,.95);
+  --bd-hover:rgba(2,132,199,.45);
+  --ac:#0284c7;
+  --ac-light:#0284c7;
+  --ac-glow:rgba(2,132,199,.18);
+  --soft:rgba(2,132,199,.09);
+  --ok-bg:rgba(16,185,129,.1);
+  --ok-tx:#047857;
+  --ok-bd:rgba(16,185,129,.35);
+  --warn-bg:rgba(245,158,11,.12);
+  --warn-tx:#b45309;
+  --warn-bd:rgba(245,158,11,.35);
+  --err-bg:rgba(239,68,68,.1);
+  --err-tx:#b91c1c;
+  --err-bd:rgba(220,38,38,.75);
+  --out-bg:#f8fafc;
+  --out-tx:#0f172a;
+  --shadow:0 10px 26px -12px rgba(15,23,42,.12),inset 0 1px 0 rgba(255,255,255,.9);
+}
+
 *,*:before,*:after{box-sizing:inherit}
-html{scroll-padding-top:20px}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
 body{
   margin:0;
   background-color:var(--bg);
   background-image:var(--bg-mesh);
   background-attachment:fixed;
   color:var(--tx);
-  font:400 13.5px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  font:400 12.5px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
   -webkit-font-smoothing:antialiased;
+  transition:background-color .28s,color .28s;
 }
 
-/* İnce Kaydırma Çubuğu */
-::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar{width:5px;height:5px}
 ::-webkit-scrollbar-track{background:transparent}
-::-webkit-scrollbar-thumb{background:rgba(148,163,184,.22);border-radius:99px}
-::-webkit-scrollbar-thumb:hover{background:rgba(56,189,248,.45)}
+::-webkit-scrollbar-thumb{background:rgba(148,163,184,.28);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--ac-light)}
 
-/* Ultra-Modern Glassmorphism Topbar */
+/* Kompakt Üst Çubuk */
 .topbar{
   position:sticky;top:0;z-index:30;
-  background:rgba(4,7,17,.75);
-  backdrop-filter:blur(20px);
-  -webkit-backdrop-filter:blur(20px);
-  padding:12px max(24px,calc((100vw - 1760px)/2));
-  display:flex;align-items:center;gap:14px;
+  background:var(--topbar-bg);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  padding:8px 16px;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
   border-bottom:1px solid var(--bd);
-  box-shadow:0 8px 32px rgba(0,0,0,.45);
 }
+.brand-wrap{display:flex;align-items:center;gap:10px}
 .brandmark{
-  width:46px;height:46px;border-radius:13px;
-  background:linear-gradient(135deg,#0284c7 0%,#2563eb 55%,#1e1b4b 100%);
-  color:#fff;
-  display:grid;place-items:center;
-  font-family:"JetBrains Mono",monospace;
-  font-weight:700;font-size:13.5px;letter-spacing:-.04em;
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,#0284c7 0%,#2563eb 58%,#1e1b4b 100%);
+  color:#fff;display:grid;place-items:center;
+  font-family:"JetBrains Mono",monospace;font-weight:700;font-size:11px;letter-spacing:-.04em;
   border:1px solid rgba(125,211,252,.4);
-  box-shadow:0 6px 24px rgba(14,165,233,.32),inset 0 1px 0 rgba(255,255,255,.3);
+  box-shadow:0 4px 14px rgba(14,165,233,.3),inset 0 1px 0 rgba(255,255,255,.3);
   flex-shrink:0;
 }
-.brandcopy{min-width:0}
-h1{font-size:17.5px;letter-spacing:-.025em;line-height:1.2;margin:0;font-weight:800;display:flex;align-items:center;gap:9px;color:#fff}
+.topbar-info h1{font-size:15px;margin:0;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
 .badge-v{
-  font-family:"JetBrains Mono",monospace;
-  font-size:10.5px;font-weight:700;
-  background:linear-gradient(90deg,rgba(14,165,233,.2),rgba(99,102,241,.2));
-  color:#7dd3fc;
-  padding:3px 10px;border-radius:99px;
-  border:1px solid rgba(56,189,248,.32);
+  font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;
+  background:var(--soft);color:var(--ac-light);
+  padding:2px 8px;border-radius:99px;border:1px solid rgba(56,189,248,.32);
 }
-.subtitle{font-size:11.5px;color:var(--mut);margin:2px 0 0;font-weight:500}
-.top-actions{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.top-btn{
-  background:rgba(255,255,255,.035);
-  color:var(--tx-soft);
+
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tool-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  height:31px;padding:0 10px;border-radius:8px;
+  background:var(--soft);color:var(--tx-soft);
   border:1px solid var(--bd);
-  padding:7.5px 13px;border-radius:11px;
-  font-size:12px;font-weight:600;cursor:pointer;
-  display:inline-flex;align-items:center;gap:6px;
-  transition:all .2s cubic-bezier(.16,1,.3,1);
+  font-size:11.5px;font-weight:600;cursor:pointer;
+  transition:all .16s;
+  white-space:nowrap;
 }
-.top-btn:hover{background:rgba(56,189,248,.1);border-color:var(--bd-hover);color:#fff;transform:translateY(-1px)}
-.top-btn[aria-expanded="true"],.top-btn[aria-pressed="true"]{
-  background:linear-gradient(135deg,#0ea5e9,#2563eb);
-  color:#fff;border-color:#7dd3fc;
-  box-shadow:0 4px 20px var(--ac-glow);
+.tool-btn:hover{border-color:var(--bd-hover);color:var(--tx);background:rgba(14,165,233,.18)}
+.tool-btn[aria-expanded="true"],.tool-btn[aria-pressed="true"]{
+  border-color:rgba(56,189,248,.5);color:var(--ac-light);background:rgba(14,165,233,.18);
 }
+
+/* Piksel Ay / Güneş Tema Anahtarı */
+.theme-switch{
+  position:relative;width:62px;height:31px;border-radius:9px;
+  border:1px solid var(--bd);padding:2px;cursor:pointer;
+  background:#090d1a;
+  display:flex;align-items:center;
+  transition:background .3s,box-shadow .3s,border-color .3s;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.6);
+  flex-shrink:0;
+}
+html[data-theme="light"] .theme-switch{
+  background:#e2e8f0;
+  box-shadow:inset 0 2px 5px rgba(15,23,42,.12);
+}
+.theme-thumb{
+  width:25px;height:25px;border-radius:7px;
+  display:grid;place-items:center;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s;
+  background:linear-gradient(135deg,#1e293b,#0f172a);
+  box-shadow:0 0 12px rgba(129,140,248,.75),0 0 3px rgba(199,210,254,.9),inset 0 1px 0 rgba(255,255,255,.35);
+}
+html[data-theme="light"] .theme-thumb{
+  transform:translateX(31px);
+  background:linear-gradient(135deg,#ffffff,#fef3c7);
+  box-shadow:0 0 14px rgba(245,158,11,.65),0 0 4px rgba(251,191,36,.9),inset 0 1px 0 #fff;
+}
+.pixel-icon{width:15px;height:15px;display:block}
+.icon-moon{fill:#e2e8f0}
+.icon-sun{fill:#d97706;display:none}
+html[data-theme="light"] .icon-moon{display:none}
+html[data-theme="light"] .icon-sun{display:block}
 
 /* Açılır Paneller */
 .popover-panel{
-  position:absolute;right:max(20px,calc((100vw - 1760px)/2));top:calc(100% + 10px);z-index:40;
-  width:min(780px,calc(100vw - 24px));max-height:min(78vh,720px);overflow:auto;
-  padding:20px;background:rgba(11,17,32,.96);
-  backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-  color:var(--tx);
-  border:1px solid rgba(56,189,248,.25);border-radius:18px;
-  box-shadow:0 28px 65px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08);
-  animation:popIn .18s cubic-bezier(.16,1,.3,1);
+  position:absolute;right:16px;top:calc(100% + 8px);z-index:45;
+  width:min(760px,calc(100vw - 24px));max-height:min(78vh,660px);overflow:auto;
+  padding:16px;background:var(--card-elevated);color:var(--tx);
+  border:1px solid var(--bd-hover);border-radius:14px;
+  box-shadow:0 24px 55px rgba(0,0,0,.48);
+  animation:popIn .16s cubic-bezier(.16,1,.3,1);
 }
-@keyframes popIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
 .popover-panel[hidden]{display:none}
-.rate-history{width:min(480px,calc(100vw - 24px))}
-.popover-panel h2{font-size:15px;margin:0 0 6px;color:#fff;font-weight:700;letter-spacing:-.015em}
-.popover-panel .law-note{font-size:11.5px;color:var(--mut);margin:0 0 12px}
-.law-search{margin-bottom:12px;background:var(--input-bg);border-color:rgba(56,189,248,.25)}
-.rate-history table{width:100%;border-collapse:collapse;font-size:12px;margin-top:12px;font-variant-numeric:tabular-nums}
-.rate-history th,.rate-history td{padding:8px 10px;border-bottom:1px solid var(--bd);text-align:left}
-.rate-history th{color:var(--ac-light);font-weight:700;background:rgba(56,189,248,.06);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+.rate-history{width:min(640px,calc(100vw - 24px))}
+.recent-panel{width:min(540px,calc(100vw - 24px))}
+.popover-panel h2{font-size:14px;margin:0 0 5px;font-weight:700}
+.popover-panel .law-note{font-size:11px;color:var(--mut);margin:0 0 10px}
+.law-search{margin-bottom:10px}
+.mult-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.mult-card{
+  background:var(--input-bg);border:1px solid var(--bd);border-radius:10px;
+  padding:8px 10px;display:flex;flex-direction:column;gap:2px;
+}
+.mult-label{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;color:var(--ac-light)}
+.mult-val{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--tx)}
+.rate-history table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:10px;font-variant-numeric:tabular-nums}
+.rate-history th,.rate-history td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+.rate-history th{color:var(--ac-light);font-weight:700;background:var(--soft);font-size:10.5px;text-transform:uppercase}
+.rate-history tr.active-year td{background:var(--soft);font-weight:700;color:var(--ac-light)}
 .law-section{border-top:1px solid var(--bd)}
-.law-section summary{padding:10px 4px;color:var(--ac-light);font-size:12.5px;font-weight:600;cursor:pointer;transition:color .15s}
-.law-section summary:hover{color:#fff}
-.law-section p{margin:0 0 10px;font-size:12px;line-height:1.6;color:var(--tx-soft)}
-.law-section ul{list-style:none;padding:0;margin:0 0 10px}
-.law-section li{display:grid;grid-template-columns:26px 1fr;gap:6px;padding:5px 0;font-size:12px;line-height:1.55;color:var(--tx-soft)}
+.law-section summary{padding:8px 4px;color:var(--ac-light);font-size:12px;font-weight:600;cursor:pointer}
+.law-section p{margin:0 0 8px;font-size:11.5px;line-height:1.55;color:var(--tx-soft)}
+.law-section ul{list-style:none;padding:0;margin:0 0 8px}
+.law-section li{display:grid;grid-template-columns:24px 1fr;gap:5px;padding:4px 0;font-size:11.5px;line-height:1.5;color:var(--tx-soft)}
 .law-section li strong{color:var(--ac-light);font-family:"JetBrains Mono",monospace}
 
-/* Ana Yerleşim */
-main{max-width:1760px;margin:0 auto;padding:20px 24px 36px}
-.layout{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(550px,1fr);gap:20px;align-items:start}
-.formcol{min-width:0;display:grid;gap:16px}
-.side{position:sticky;top:84px;min-width:0}
+/* Önceki Kararlar Listesi */
+.recent-list{display:grid;gap:6px;margin-top:8px}
+.recent-item{
+  width:100%;text-align:left;padding:9px 11px;border-radius:10px;
+  background:var(--input-bg);border:1px solid var(--bd);color:var(--tx);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.recent-item:hover{border-color:var(--ac-light);background:var(--soft)}
+.recent-main{min-width:0;display:flex;flex-direction:column;gap:2px}
+.recent-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-sub{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"JetBrains Mono",monospace}
+.recent-meta{font-size:10.5px;color:var(--ac-light);font-weight:700;white-space:nowrap;font-family:"JetBrains Mono",monospace}
+.recent-empty{padding:14px;text-align:center;color:var(--mut);font-size:11.5px;border:1px dashed var(--bd);border-radius:10px}
+.recent-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.recent-clear{font-size:10.5px;padding:4px 8px;color:#ef4444;border-color:rgba(239,68,68,.3);background:transparent}
+.recent-clear:hover{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.5)}
 
-/* Şık Glassmorphism Kartlar */
+/* Ana Grid - Tek Ekrana Sığan Kompakt Düzen */
+main{padding:10px 16px 20px;max-width:100%;width:100%;margin:0 auto}
+.layout{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(440px,1fr);gap:12px;align-items:start}
+.formcol{min-width:0;display:grid;gap:10px}
+.side{position:sticky;top:58px;min-width:0}
+
+/* Glassmorphism Kartlar */
 .card{
   background:var(--card);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border:1px solid var(--bd);
-  border-top-color:var(--bd-light);
-  border-radius:var(--radius);
-  padding:20px 22px;
-  box-shadow:0 16px 40px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04);
-  transition:border-color .22s,box-shadow .22s;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--bd);border-top-color:var(--bd-light);
+  border-radius:var(--radius);padding:12px 15px;
+  box-shadow:var(--shadow);
+  transition:border-color .2s,background-color .28s;
 }
-.card:hover{border-color:rgba(56,189,248,.22)}
-.section-head{display:flex;gap:12px;align-items:center;margin:0 0 15px}
+.card:hover{border-color:var(--bd-hover)}
+.section-head{display:flex;gap:9px;align-items:center;margin:0 0 9px}
 .step{
-  flex:0 0 32px;height:32px;border-radius:10px;
-  background:linear-gradient(135deg,rgba(14,165,233,.24),rgba(59,130,246,.08));
-  color:var(--ac-light);
-  font-family:"JetBrains Mono",monospace;
-  font-size:12px;font-weight:700;
+  flex:0 0 26px;height:26px;border-radius:7px;
+  background:var(--soft);color:var(--ac-light);
+  font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;
   display:grid;place-items:center;
   border:1px solid rgba(56,189,248,.35);
-  box-shadow:0 0 16px rgba(14,165,233,.18);
 }
-.section-head h2,.output-head h2{font-size:15px;line-height:1.25;margin:0;color:#fff;font-weight:700;letter-spacing:-.015em}
-.section-head p,.output-head p{font-size:11.5px;color:var(--mut);margin:2px 0 0}
-.minihead{font-size:11px;color:var(--ac-light);font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.section-head h2,.output-head h2{font-size:13.5px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em}
+.section-head p,.output-head p{font-size:11px;color:var(--mut);margin:1px 0 0}
+.minihead{font-size:10.5px;color:var(--ac-light);font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin:0 0 7px;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 
-/* 4'lü Segmentli Muhatap Seçici */
-.segmented-4{
-  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
-  background:var(--input-bg);padding:5px;border-radius:12px;
-  border:1px solid var(--bd);margin-bottom:14px;
+/* 5'li Segmentli Muhatap Seçici */
+.segmented-5{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;
+  background:var(--input-bg);padding:3px;border-radius:10px;
+  border:1px solid var(--bd);margin-bottom:9px;
 }
 .seg-btn{
   border:1px solid transparent;background:transparent;color:var(--mut);
-  border-radius:8px;font-size:11.5px;font-weight:600;padding:8px 6px;
-  cursor:pointer;transition:all .18s cubic-bezier(.16,1,.3,1);
-  display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+  border-radius:7px;font-size:11px;font-weight:600;padding:6px 4px;
+  cursor:pointer;transition:all .16s;
+  display:flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;
 }
-.seg-btn:hover{color:#fff;background:rgba(255,255,255,.04)}
+.seg-btn:hover{color:var(--tx);background:var(--soft)}
 .seg-btn.active{
-  background:linear-gradient(180deg,#182644 0%,#111b33 100%);
-  color:#fff;
-  border-color:rgba(56,189,248,.42);
-  box-shadow:0 4px 12px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.08);
+  background:var(--card-elevated);color:var(--tx);
+  border-color:rgba(56,189,248,.48);
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
 }
-.seg-btn.active .seg-tag{color:var(--ac-light)}
+
+/* Yabancı Taşıyıcı Hızlı Sorgu Çubuğu */
+.lookup-bar{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;padding:7px 10px;
+  border-radius:9px;background:var(--soft);border:1px dashed rgba(56,189,248,.35);
+  align-items:center;justify-content:space-between;
+}
+.lookup-bar span{font-size:11px;color:var(--tx-soft);font-weight:600}
+.lookup-links{display:flex;gap:6px;flex-wrap:wrap}
+.ext-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:4px 9px;border-radius:7px;
+  background:var(--card-elevated);color:var(--ac-light);
+  border:1px solid rgba(56,189,248,.35);
+  font-size:11px;font-weight:700;text-decoration:none;
+  transition:all .15s;
+}
+.ext-btn:hover{background:var(--ac);color:#fff;border-color:var(--ac)}
 
 /* Form Elemanları */
-label{display:block;font-size:11.5px;font-weight:600;color:var(--tx-soft);margin:0 0 5px}
-.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;margin-bottom:12px}
-.g:last-child{margin-bottom:0}
+label{display:block;font-size:11px;font-weight:600;color:var(--tx-soft);margin:0 0 3px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-bottom:8px}
+.g-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;margin-bottom:8px}
+.g:last-child,.g-3:last-child{margin-bottom:0}
 input,select,textarea{
-  width:100%;min-width:0;padding:8px 12px;
+  width:100%;min-width:0;padding:5px 10px;
   border:1px solid var(--bd);border-radius:var(--radius-sm);
   background:var(--input-bg);color:var(--tx);
   font:inherit;outline:none;
-  transition:border-color .18s,box-shadow .18s,background-color .18s;
+  transition:border-color .16s,box-shadow .16s,background-color .2s;
 }
-input,select{height:39px}
-input::placeholder,textarea::placeholder{color:#475569}
-textarea{resize:vertical;line-height:1.68}
-input:hover:not([readonly]),select:hover,textarea:hover{border-color:rgba(148,163,184,.3)}
+input,select{height:33px}
+input::placeholder,textarea::placeholder{color:#64748b;opacity:.75}
+textarea{resize:vertical;line-height:1.58}
 input:focus,select:focus,textarea:focus{
   border-color:var(--ac-light);
-  box-shadow:0 0 0 3px var(--ac-glow);
-  background:#070c18;
+  box-shadow:0 0 0 2px var(--ac-glow);
+}
+input.input-error,input.input-error:focus{
+  border-color:var(--err-bd)!important;
+  background:var(--err-bg)!important;
+  box-shadow:0 0 0 2px rgba(239,68,68,.28)!important;
 }
 input[readonly]{
-  font-family:"JetBrains Mono",monospace;
-  font-size:12px;font-weight:700;color:var(--ac-light);
-  background:rgba(14,165,233,.07);border-color:rgba(56,189,248,.22);
-  cursor:default;
+  font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;
+  color:var(--ac-light);background:var(--soft);border-color:rgba(56,189,248,.25);cursor:default;
 }
 
 /* Dinamik Satırlar */
-.r{display:grid;grid-template-columns:minmax(160px,1.2fr) 140px minmax(150px,1fr) 38px;gap:8px;margin:0 0 8px;align-items:center}
-.vehicle-row{grid-template-columns:minmax(145px,1fr) 140px minmax(110px,.85fr) minmax(150px,1fr) 38px}
-.plate{font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.r{display:grid;grid-template-columns:minmax(140px,1.2fr) 128px minmax(120px,1fr) 33px;gap:6px;margin:0 0 6px;align-items:center}
+.vehicle-row{grid-template-columns:minmax(125px,1fr) 128px minmax(105px,.85fr) minmax(120px,1fr) 33px}
+.plate{font-family:"JetBrains Mono",monospace;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
 .plate[hidden],.ps[hidden]{display:none!important}
-.m{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(155px,.75fr) 72px 38px;gap:8px;margin:0 0 8px;align-items:center}
-.m.single{grid-template-columns:minmax(0,1fr) 72px 38px}
-.m .count-cell{display:flex;flex-direction:column;gap:2px;margin:0;font-size:9.5px;line-height:1;color:var(--mut);text-align:center}
-.m .mc{height:24px;padding:2px 4px;font-family:"JetBrains Mono",monospace;font-size:12px;text-align:center}
-.r input,.r select,.m select{height:38px;padding:6px 10px;font-size:12.5px}
+.m{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(135px,.75fr) 62px 33px;gap:6px;margin:0 0 6px;align-items:center}
+.m.single{grid-template-columns:minmax(0,1fr) 62px 33px}
+.m .count-cell{display:flex;flex-direction:column;gap:1px;margin:0;font-size:9px;line-height:1;color:var(--mut);text-align:center}
+.m .mc{height:22px;padding:1px 3px;font-family:"JetBrains Mono",monospace;font-size:11px;text-align:center}
+.r input,.r select,.m select{height:33px;padding:4px 8px;font-size:12px}
 .r button,.m button{
-  height:38px;width:38px;padding:0;font-size:18px;
-  color:var(--mut);background:rgba(255,255,255,.025);
-  display:grid;place-items:center;border-radius:var(--radius-sm);
+  height:33px;width:33px;padding:0;font-size:16px;
+  color:var(--mut);background:transparent;display:grid;place-items:center;border-radius:var(--radius-sm);
 }
-.r button:hover,.m button:hover{color:#f87171;border-color:rgba(248,113,113,.45);background:rgba(248,113,113,.12)}
+.r button:hover,.m button:hover{color:#ef4444;border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.1)}
 
 button{
-  padding:9px 14px;border:1px solid var(--bd);border-radius:var(--radius-sm);
+  padding:7px 12px;border:1px solid var(--bd);border-radius:var(--radius-sm);
   background:var(--card-elevated);color:var(--tx);
-  font:600 12.5px/1.2 inherit;cursor:pointer;
-  transition:all .18s cubic-bezier(.16,1,.3,1);
+  font:600 11.5px/1.2 inherit;cursor:pointer;
+  transition:all .16s;
 }
-button:hover:not(:disabled){background:#1a2847;border-color:var(--bd-hover)}
+button:hover:not(:disabled){border-color:var(--bd-hover)}
 button:active:not(:disabled){transform:scale(.98)}
-button:disabled{opacity:.36;cursor:not-allowed}
+button:disabled{opacity:.38;cursor:not-allowed}
 button.p{
   background:linear-gradient(135deg,#0ea5e9 0%,#2563eb 100%);
   color:#fff;border-color:#7dd3fc;
-  box-shadow:0 4px 18px rgba(14,165,233,.35),inset 0 1px 0 rgba(255,255,255,.25);
+  box-shadow:0 3px 14px rgba(14,165,233,.32);
 }
-button.p:hover:not(:disabled){filter:brightness(1.08);box-shadow:0 6px 24px rgba(14,165,233,.48)}
+button.p:hover:not(:disabled){filter:brightness(1.07)}
 .addrow{
-  font-size:12px;color:var(--ac-light);
-  border:1px dashed rgba(56,189,248,.35);
-  background:rgba(14,165,233,.04);
-  padding:8px 14px;margin-top:2px;border-radius:10px;
+  font-size:11.5px;color:var(--ac-light);
+  border:1px dashed rgba(56,189,248,.4);background:var(--soft);
+  padding:5px 11px;margin-top:0;border-radius:8px;
 }
-.addrow:hover{background:rgba(14,165,233,.11);border-color:var(--ac-light)}
-
 .scope{
-  display:inline-flex;align-items:center;gap:6px;
-  padding:4.5px 11px;border-radius:99px;
+  display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:99px;
   background:var(--soft);color:var(--ac-light);
-  font-family:"JetBrains Mono",monospace;
-  font-size:10.5px;font-weight:700;white-space:nowrap;
+  font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;white-space:nowrap;
   border:1px solid rgba(56,189,248,.28);
 }
-.scope:before{content:"";width:6px;height:6px;border-radius:50%;background:#38bdf8;box-shadow:0 0 8px #38bdf8}
-.formcap{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}
+.scope:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ac-light);box-shadow:0 0 6px var(--ac-light)}
+.formcap{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
 .formcap .section-head{margin:0}
 
 /* Hesaplama Kutuları */
-.calc-fields{display:grid;gap:12px;margin-top:13px}
-.family-fields{
-  padding:15px 16px;border:1px solid rgba(56,189,248,.22);
-  border-radius:13px;
-  background:linear-gradient(180deg,rgba(14,165,233,.08) 0%,rgba(13,20,36,.6) 100%);
-}
+.calc-fields{display:grid;gap:8px;margin-top:8px}
+.family-fields{padding:10px 12px;border:1px solid rgba(56,189,248,.24);border-radius:10px;background:var(--soft)}
 .family-fields[hidden]{display:none}
 .asim-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
 .event-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 .calc-result{
-  display:flex;align-items:center;min-height:39px;padding:7px 12px;
+  display:flex;align-items:center;min-height:33px;padding:5px 9px;
   border:1px solid var(--bd);border-radius:var(--radius-sm);
-  background:var(--input-bg);color:var(--tx-soft);font-size:12px;font-weight:600;
+  background:var(--input-bg);color:var(--tx-soft);font-size:11px;font-weight:600;
 }
-.transit-suggest{display:flex;align-items:center;gap:8px;margin-top:10px}
+.transit-suggest{display:flex;align-items:center;gap:6px;margin-top:6px}
 .transit-suggest .calc-result{flex:1}
-.transit-suggest button{white-space:nowrap;font-size:11.5px;padding:9px 14px}
+.transit-suggest button{white-space:nowrap;font-size:11px;padding:7px 11px}
 .result-wide{grid-column:span 2}
 
 /* İpuçları */
-.hint,.calc-caption,.inline-help{font-size:11.5px;color:var(--mut);margin:7px 0 0;line-height:1.5}
+.hint,.calc-caption,.inline-help{font-size:11px;color:var(--mut);margin:5px 0 0;line-height:1.4}
 body.hide-hints .hint,
 body.hide-hints .calc-caption,
 body.hide-hints .inline-help,
 body.hide-hints .section-head p,
 body.hide-hints .output-head p{display:none!important}
 
-/* Sağ Çıktı Paneli (Şık Kart) */
-.output-card{
-  padding:20px 22px;
-  border-color:rgba(56,189,248,.24);
-  background:linear-gradient(180deg,rgba(16,25,46,.92) 0%,rgba(10,16,30,.95) 100%);
-}
-.output-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
-.toggles{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+/* Sağ Çıktı Paneli */
+.output-card{padding:12px 15px;border-color:rgba(56,189,248,.26)}
+.output-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.toggles{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
 .ck{
-  display:inline-flex;gap:6px;align-items:center;margin:0;
-  padding:5.5px 10px;border:1px solid var(--bd);border-radius:9px;
-  background:rgba(255,255,255,.025);color:var(--mut);
-  font-size:11px;font-weight:600;cursor:pointer;user-select:none;
-  transition:all .16s;
+  display:inline-flex;gap:5px;align-items:center;margin:0;
+  padding:4px 8px;border:1px solid var(--bd);border-radius:7px;
+  background:transparent;color:var(--mut);
+  font-size:10.5px;font-weight:600;cursor:pointer;user-select:none;transition:all .15s;
 }
-.ck:hover{border-color:rgba(148,163,184,.35);color:var(--tx)}
-.ck:has(input:checked){
-  background:rgba(14,165,233,.14);border-color:rgba(56,189,248,.48);
-  color:#7dd3fc;
-}
-.ck input{width:13px;height:13px;margin:0;accent-color:var(--ac)}
+.ck:has(input:checked){background:var(--soft);border-color:rgba(56,189,248,.48);color:var(--ac-light)}
+.ck input{width:12px;height:12px;margin:0;accent-color:var(--ac)}
 
 .validation{
-  padding:10px 13px;border:1px solid var(--warn-bd);border-radius:11px;
+  padding:7px 10px;border:1px solid var(--warn-bd);border-radius:9px;
   background:var(--warn-bg);color:var(--warn-tx);
-  font-size:11.5px;line-height:1.45;margin:0 0 12px;
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  font-size:11px;line-height:1.35;margin:0 0 8px;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;
 }
 .validation.ok-state{border-color:var(--ok-bd);background:var(--ok-bg);color:var(--ok-tx)}
-.validation button{
-  padding:5px 10px;font-size:11px;
-  background:rgba(245,158,11,.16);color:var(--warn-tx);border-color:var(--warn-bd);
+.validation button{padding:4px 8px;font-size:10.5px;background:rgba(245,158,11,.16);color:var(--warn-tx);border-color:var(--warn-bd)}
+.validation button.btn-red{
+  background:rgba(239,68,68,.2);color:var(--err-tx);border-color:var(--err-bd);font-weight:700;
 }
-.validation button:hover{background:rgba(245,158,11,.28)}
+.validation button.btn-red:hover{background:rgba(239,68,68,.32)}
+
+.dup-warning{
+  padding:7px 10px;border:1px solid var(--err-bd);border-radius:9px;
+  background:var(--err-bg);color:var(--err-tx);
+  font-size:11px;font-weight:600;line-height:1.35;margin:0 0 8px;
+}
 
 #out{
-  display:block;min-height:295px;max-height:52vh;
-  line-height:1.72;font-size:13px;
-  background:rgba(4,7,17,.9);color:#f1f5f9;
-  padding:16px 18px;border-radius:12px;
-  border:1px solid rgba(56,189,248,.18);
-  box-shadow:inset 0 2px 10px rgba(0,0,0,.45);
+  display:block;min-height:220px;max-height:46vh;
+  line-height:1.62;font-size:12.5px;
+  background:var(--out-bg);color:var(--out-tx);
+  padding:12px 14px;border-radius:10px;
+  border:1px solid var(--bd);
   font-family:"Plus Jakarta Sans",system-ui,sans-serif;
 }
 .meta-bar{
   display:flex;justify-content:space-between;align-items:center;
-  font-size:11px;color:var(--mut);margin-top:8px;
-  font-family:"JetBrains Mono",monospace;
+  font-size:10.5px;color:var(--mut);margin-top:5px;font-family:"JetBrains Mono",monospace;
 }
 
-/* Zümrüt-Cam Tutar Özeti Kartı */
 .penalty-banner{
-  padding:14px 16px;border-radius:12px;margin-top:12px;
-  background:linear-gradient(135deg,rgba(16,185,129,.13) 0%,rgba(6,78,59,.26) 100%);
-  border:1px solid var(--ok-bd);color:var(--ok-tx);
-  display:flex;flex-direction:column;gap:7px;
-  font-variant-numeric:tabular-nums;
-  box-shadow:0 6px 20px rgba(6,78,59,.22);
+  padding:10px 12px;border-radius:10px;margin-top:8px;
+  background:var(--ok-bg);border:1px solid var(--ok-bd);color:var(--ok-tx);
+  display:flex;flex-direction:column;gap:5px;font-variant-numeric:tabular-nums;
 }
-.penalty-banner.error{
-  background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn-tx);box-shadow:none;
-}
-.penalty-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px}
-.penalty-detail{font-size:12px;font-weight:500;opacity:.95}
-.penalty-total{font-family:"JetBrains Mono",monospace;font-size:16px;font-weight:700;color:#fff}
+.penalty-banner.error{background:var(--warn-bg);border-color:var(--warn-bd);color:var(--warn-tx)}
+.penalty-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px}
+.penalty-detail{font-size:11.5px;font-weight:500}
+.penalty-total{font-family:"JetBrains Mono",monospace;font-size:14.5px;font-weight:700;color:var(--tx)}
 .penalty-discount{
-  font-size:11.5px;opacity:.92;
-  border-top:1px solid rgba(110,231,183,.18);padding-top:7px;
-  display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;
+  font-size:11px;border-top:1px solid var(--ok-bd);padding-top:5px;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;
 }
 
-.bar{display:grid;grid-template-columns:1.35fr 1fr .85fr .85fr;gap:8px;margin-top:14px}
-.bar button{min-height:41px;font-size:12.5px;padding:8px 10px}
+.bar{display:grid;grid-template-columns:1.3fr 1fr .85fr .85fr;gap:6px;margin-top:9px}
+.bar button{min-height:36px;font-size:11.5px;padding:6px 8px}
 
-details{margin-top:10px;border-top:1px solid var(--bd);padding-top:5px}
-details summary{cursor:pointer;color:var(--ac-light);font-size:12px;font-weight:600;padding:7px 0;user-select:none}
-details summary:hover{color:#fff}
-details .g{margin-top:8px}
+details{margin-top:7px;border-top:1px solid var(--bd);padding-top:3px}
+details summary{cursor:pointer;color:var(--ac-light);font-size:11.5px;font-weight:600;padding:4px 0;user-select:none}
+details .g{margin-top:6px}
 [hidden]{display:none!important}
 
-@media(max-width:1240px){
+@media(max-width:1180px){
   .layout{grid-template-columns:1fr}
   .side{position:static}
 }
-@media(max-width:720px){
-  .segmented-4{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:640px){
-  .g,.asim-fields,.event-fields{grid-template-columns:1fr}
+@media(max-width:760px){
+  .segmented-5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g,.g-3,.asim-fields,.event-fields{grid-template-columns:1fr}
+  .mult-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .result-wide{grid-column:auto}
   .r,.vehicle-row,.m,.m.single{grid-template-columns:1fr}
   .bar{grid-template-columns:1fr 1fr}
@@ -395,9 +472,9 @@ details .g{margin-top:8px}
   body *{visibility:hidden}
   .print-area,.print-area *{visibility:visible!important}
   .print-area{position:absolute;left:0;top:0;width:100%;box-shadow:none;border:0;padding:0;background:white!important}
-  .toggles,.bar,.validation,.meta-bar,.output-head{display:none!important}
-  #out{position:static;min-height:0;max-height:none;border:0;background:white;color:#111;padding:0;font-size:12pt;line-height:1.6;box-shadow:none}
-  .penalty-banner{background:white;color:#111;border:1px solid #999;margin-top:16px;box-shadow:none}
+  .toggles,.bar,.validation,.dup-warning,.meta-bar,.output-head{display:none!important}
+  #out{position:static;min-height:0;max-height:none;border:0;background:white;color:#111;padding:0;font-size:12pt;line-height:1.6}
+  .penalty-banner{background:white;color:#111;border:1px solid #999;margin-top:16px}
   .penalty-total{color:#111}
   .penalty-discount{border-top-color:#ccc}
 }
@@ -406,20 +483,45 @@ details .g{margin-top:8px}
 <body class="hide-hints">
 
 <header class="topbar">
-  <div class="brandmark">332-V</div>
-  <div class="brandcopy">
-    <h1>Matbu Ceza Kararı <span class="badge-v">GK 241 & 238</span></h1>
-    <p class="subtitle">4458 sayılı Gümrük Kanunu · Yerli / Yabancı Muhatap ve Usulsüzlük Karar Sistemi</p>
-  </div>
-  <div class="top-actions">
-    <button type="button" id="hintToggleBtn" class="top-btn" aria-pressed="false" title="Alan açıklamalarını ve mevzuat ipuçlarını göster/gizle">💡 İpuçları</button>
-    <button type="button" id="lawBtn" class="top-btn" aria-expanded="false" aria-controls="lawPanel">📖 241 Maddeleri ▾</button>
-    <button type="button" id="historyBtn" class="top-btn" aria-expanded="false" aria-controls="rateHistory">🧮 241/1 Tutarları ▾</button>
+  <div class="brand-wrap">
+    <div class="brandmark">332-V</div>
+    <div class="topbar-info">
+      <h1>Matbu Ceza Kararı <span class="badge-v">4458 GK</span></h1>
+    </div>
   </div>
 
-  <!-- Yıllık Tutarlar Açılır Paneli -->
-  <section class="popover-panel rate-history" id="rateHistory" aria-label="Yıllara göre 241/1 tutarları" hidden>
-    <h2>Ceza Hesabı · 241/1 Yıllık Tutarları</h2>
+  <div class="top-actions">
+    <button type="button" id="recentBtn" class="tool-btn" aria-expanded="false" aria-controls="recentPanel">🕘 Önceki Kararlar</button>
+    <button type="button" id="lawBtn" class="tool-btn" aria-expanded="false" aria-controls="lawPanel">📖 241 Maddeleri</button>
+    <button type="button" id="historyBtn" class="tool-btn" aria-expanded="false" aria-controls="rateHistory">🧮 241/1 Tutarları</button>
+    <button type="button" id="hintToggleBtn" class="tool-btn" aria-pressed="false">💡 İpuçlarını Göster</button>
+
+    <!-- Piksel Ay / Güneş Tema Anahtarı -->
+    <button type="button" id="themeToggle" class="theme-switch" aria-label="Koyu ve açık tema arasında geçiş yap" title="Tema değiştir (Koyu / Açık)">
+      <span class="theme-thumb">
+        <svg class="pixel-icon icon-moon" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M6 1h3v2H7v2H5v4h2v2h2v2H6v-1H4v-2H3V6h1V4h2V1zm5 1h1v1h-1V2zm2 2h1v1h-1V4zm-1 3h1v1h-1V7z"/>
+        </svg>
+        <svg class="pixel-icon icon-sun" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M7 1h2v2H7V1zm0 12h2v2H7v-2zM1 7h2v2H1V7zm12 0h2v2h-2V7zM3 3h2v2H3V3zm8 8h2v2h-2v-2zm0-8h2v2h-2V3zM3 11h2v2H3v-2zm3-6h4v1h1v4h-1v1H6v-1H5V6h1V5z"/>
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- Önceki Kararlar (Son 20) Açılır Paneli -->
+  <section class="popover-panel recent-panel" id="recentPanel" aria-label="Son 20 karar geçmişi" hidden>
+    <div class="recent-head">
+      <h2>Önceki Kararlar (Son 20)</h2>
+      <button type="button" id="clearRecentBtn" class="recent-clear">Geçmişi temizle</button>
+    </div>
+    <p class="law-note">Kopyaladığınız son 20 karar bu tarayıcıda saklanır. Üzerine tıklayarak tüm bilgileri forma geri yükleyebilirsiniz.</p>
+    <div id="recentList" class="recent-list"></div>
+  </section>
+
+  <!-- Yıllık Tutarlar ve Katları Açılır Paneli -->
+  <section class="popover-panel rate-history" id="rateHistory" aria-label="Yıllara göre 241/1 tutarları ve katları" hidden>
+    <h2>Ceza Hesabı · 241/1 Tutarları ve Katları</h2>
     <div class="g">
       <div>
         <label for="yil">İşlem / Tespit Yılı</label>
@@ -443,17 +545,29 @@ details .g{margin-top:8px}
         <input id="tutar" readonly value="1.494,00">
       </div>
     </div>
-    <table>
-      <thead><tr><th>Yıl</th><th>241/1 Tutarı</th><th>Yıl</th><th>241/1 Tutarı</th></tr></thead>
-      <tbody>
-        <tr><td>2016</td><td>89,00 TL</td><td>2022</td><td>235,00 TL</td></tr>
-        <tr><td>2017</td><td>92,00 TL</td><td>2023</td><td>523,00 TL</td></tr>
-        <tr><td>2018</td><td>105,00 TL</td><td>2024</td><td>828,00 TL</td></tr>
-        <tr><td>2019</td><td>130,00 TL</td><td>2025</td><td>1.191,00 TL</td></tr>
-        <tr><td>2020</td><td>159,00 TL</td><td>2026</td><td>1.494,00 TL</td></tr>
-        <tr><td>2021</td><td>173,00 TL</td><td>2027</td><td>1.909,00 TL</td></tr>
-      </tbody>
-    </table>
+
+    <div class="mult-grid" aria-label="Seçilen yılın 241 katları">
+      <div class="mult-card"><span class="mult-label">241 × 2</span><span class="mult-val" id="m2Val">2.988,00 TL</span></div>
+      <div class="mult-card"><span class="mult-label">241 × 4</span><span class="mult-val" id="m4Val">5.976,00 TL</span></div>
+      <div class="mult-card"><span class="mult-label">241 × 6</span><span class="mult-val" id="m6Val">8.964,00 TL</span></div>
+      <div class="mult-card"><span class="mult-label">241 × 8</span><span class="mult-val" id="m8Val">11.952,00 TL</span></div>
+    </div>
+
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Yıl</th>
+            <th>241/1</th>
+            <th>241 × 2</th>
+            <th>241 × 4</th>
+            <th>241 × 6</th>
+            <th>241 × 8</th>
+          </tr>
+        </thead>
+        <tbody id="rateTableBody"></tbody>
+      </table>
+    </div>
   </section>
 
   <!-- Kanun Metni Açılır Paneli -->
@@ -466,274 +580,290 @@ details .g{margin-top:8px}
 </header>
 
 <main>
-<div class="layout">
-  <section class="formcol" aria-label="Karar bilgileri">
-    <!-- ADIM 01 -->
-    <div class="card">
-      <div class="section-head">
-        <span class="step">01</span>
-        <div>
-          <h2>Muhatap ve Dayanak Bilgileri</h2>
-          <p>Yerli veya yabancı firma/şahıs seçimine göre kimlik ve vergi alanları otomatik uyarlanır.</p>
-        </div>
-      </div>
-
-      <label>Muhatap türü</label>
-      <input type="hidden" id="tip" value="t">
-      <div class="segmented-4" role="group" aria-label="Muhatap türü seçimi">
-        <button type="button" class="seg-btn active" data-tip="t">🏢 Yerli Firma</button>
-        <button type="button" class="seg-btn" data-tip="yf">🌐 Yabancı Firma</button>
-        <button type="button" class="seg-btn" data-tip="s">👤 Yerli Şahıs</button>
-        <button type="button" class="seg-btn" data-tip="ys">🛂 Yabancı Şahıs</button>
-      </div>
-
-      <!-- YERLİ FİRMA -->
-      <div class="g" id="gT">
-        <div><label for="firma">Firma unvanı</label><input id="firma" placeholder="Örn: ABC Dış Ticaret Ltd. Şti."></div>
-        <div><label for="vkn">Vergi kimlik no (VKN)</label><input id="vkn" inputmode="numeric" maxlength="11" placeholder="10 haneli VKN"></div>
-      </div>
-
-      <!-- YABANCI FİRMA (VKN / TC Yazmaz) -->
-      <div class="g" id="gYF" style="display:none">
-        <div><label for="yfFirma">Yabancı firma unvanı</label><input id="yfFirma" placeholder="Örn: TransLogistik GmbH / SC RomTrans SRL"></div>
-        <div><label for="yfUlke">Ülke / Merkez <span style="color:var(--mut)">(isteğe bağlı)</span></label><input id="yfUlke" placeholder="Örn: ALMANYA / BULGARİSTAN"></div>
-        <div style="grid-column:span 2"><label for="yfRegNo">Yabancı vergi / ticaret sicil no <span style="color:var(--mut)">(isteğe bağlı · VKN olarak yazılmaz)</span></label><input id="yfRegNo" placeholder="Varsa firma kayıt / EORI numarası"></div>
-      </div>
-
-      <!-- YERLİ ŞAHIS -->
-      <div class="g" id="gS" style="display:none">
-        <div><label for="ad">Ad Soyad</label><input id="ad" placeholder="Adı Soyadı"></div>
-        <div><label for="tc">T.C. kimlik no</label><input id="tc" inputmode="numeric" maxlength="11" placeholder="11 haneli T.C. Kimlik No"></div>
-        <div style="grid-column:span 2"><label for="pas">Pasaport no <span style="color:var(--mut)">(isteğe bağlı)</span></label><input id="pas" placeholder="Varsa pasaport numarası"></div>
-      </div>
-
-      <!-- YABANCI ŞAHIS (TC Kimlik No Yazmaz) -->
-      <div class="g" id="gYS" style="display:none">
-        <div><label for="ysAd">Ad Soyad</label><input id="ysAd" placeholder="Pasaporttaki Adı Soyadı"></div>
-        <div><label for="ysUyruk">Uyruğu</label><input id="ysUyruk" placeholder="Örn: ROMANYA / GÜRCİSTAN / ALMANYA"></div>
-        <div style="grid-column:span 2"><label for="ysPas">Pasaport / Kimlik belgesi no</label><input id="ysPas" placeholder="Pasaport numarası"></div>
-      </div>
-
-      <div class="g" style="margin-top:10px">
-        <div style="grid-column:span 2">
-          <label for="vekil">Vekil / gümrük müşaviri / temsilci <span style="color:var(--mut)">(isteğe bağlı)</span></label>
-          <input id="vekil" placeholder="Örn: Ahmet Yılmaz">
-        </div>
-      </div>
-
-      <details>
-        <summary>Dayanak ve İdare Bilgileri (İsteğe bağlı)</summary>
-        <div class="g">
-          <div>
-            <label for="idareAdi">Gümrük Müdürlüğü Adı (Hafızada tutulur)</label>
-            <input id="idareAdi" placeholder="Örn: KAYSERİ GÜMRÜK MÜDÜRLÜĞÜ">
-          </div>
-          <div>
-            <label for="dTur">Dayanak belge türü</label>
-            <select id="dTur">
-              <option value="">Re’sen tespit / dayanak yok</option>
-              <option value="dilekçe">Dilekçe</option>
-              <option value="e-dilekçe">e-Dilekçe (Merkezi BİLGE)</option>
-              <option value="müzekkere">Müzekkere</option>
-              <option value="yazı">Yazı</option>
-              <option value="tutanak">Tutanak</option>
-              <option value="rapor">Rapor</option>
-            </select>
-          </div>
-          <div><label for="dKurum">Düzenleyen kurum / birim</label><input id="dKurum" placeholder="Örn: Ticaret Müfettişliği / Gümrük"></div>
-          <div class="g" style="margin:0">
-            <div><label for="dT">Dayanak Tarihi</label><input type="date" id="dT"></div>
-            <div><label for="dN">Dayanak Sayısı</label><input id="dN" placeholder="Sayı / Evrak No"></div>
-          </div>
-        </div>
-      </details>
-    </div>
-
-    <!-- ADIM 02 -->
-    <div class="card">
-      <div class="formcap">
+  <div class="layout">
+    <section class="formcol" aria-label="Karar bilgileri">
+      <!-- ADIM 01 -->
+      <div class="card" id="sec-party">
         <div class="section-head">
-          <span class="step">02</span>
+          <span class="step">01</span>
           <div>
-            <h2>Belge ve Taşıt Kayıtları</h2>
-            <p>Beyanname, DİİB, TRB veya yabancı/yerli araç tescil bilgileri</p>
+            <h2>Muhatap ve Dayanak Bilgileri</h2>
+            <p>Yerli/yabancı firma, şahıs ve uluslararası taşıyıcılar için kimlik/kayıt alanları otomatik uyarlanır.</p>
           </div>
         </div>
-        <span class="scope">GK 241 / 238</span>
-      </div>
-      <div id="brows"></div>
-      <button type="button" class="addrow" id="badd">＋ Yeni belge / araç satırı ekle</button>
-      <p class="hint">Çekici ve dorse plakası için <b>1111/2222</b> biçiminde giriş yapınız. Araç satırında tarih alanı "Yurda giriş tarihi" olarak işlenir.</p>
-    </div>
 
-    <!-- ADIM 03 -->
-    <div class="card">
-      <div class="formcap">
-        <div class="section-head">
-          <span class="step">03</span>
-          <div>
-            <h2>Fiil, Tespit ve Ceza Hesabı</h2>
-            <p>Madde/bent seçimi karar metnini ve tutar hesabını otomatik oluşturur</p>
-          </div>
+        <input type="hidden" id="tip" value="t">
+        <div class="segmented-5" role="group" aria-label="Muhatap türü seçimi">
+          <button type="button" class="seg-btn active" data-tip="t">🏢 Yerli Firma</button>
+          <button type="button" class="seg-btn" data-tip="yf">🌐 Yabancı Firma</button>
+          <button type="button" class="seg-btn" data-tip="s">👤 Yerli Şahıs</button>
+          <button type="button" class="seg-btn" data-tip="ys">🛂 Yabancı Şahıs</button>
+          <button type="button" class="seg-btn" data-tip="yt">🚛 Yabancı Taşıyıcı</button>
         </div>
-        <span class="scope" id="offenseScope">GK 241/3–7</span>
-      </div>
-      <div id="mrows"></div>
-      <button type="button" class="addrow" id="madd">＋ Ayrı fiil / bent ekle</button>
-      <p class="hint">Aynı kararda birden fazla ihlal varsa ayrı satır ekleyip her birinin adedini belirtiniz. (Not: 3-ı geçici çıkış, 3-l geçici ithalat bendidir.)</p>
 
-      <div class="g event-fields" id="eventFields" style="margin-top:13px">
-        <div>
-          <label for="basvuru" id="eventDateLabel">Başvuru / tespit tarihi</label>
-          <input type="date" id="basvuru">
+        <!-- YERLİ FİRMA -->
+        <div class="g" id="gT">
+          <div><label for="firma">Firma unvanı</label><input id="firma" placeholder="Örn: ABC Dış Ticaret Ltd. Şti."></div>
+          <div><label for="vkn">Vergi kimlik no (VKN)</label><input id="vkn" inputmode="numeric" maxlength="10" placeholder="10 haneli VKN"></div>
         </div>
-        <div>
-          <label for="islem">İşlem türü</label>
-          <select id="islem">
-            <option value="">Genel inceleme / tespit</option>
-            <option value="araç terk">Araç terk</option>
-            <option value="araç devir">Araç devir</option>
-            <option value="pasaporttan pasaporta devir">Pasaporttan pasaporta devir</option>
-            <option value="araç geçici bırakma">Araç geçici bırakma</option>
-            <option value="diğer işlem">Diğer işlem</option>
-          </select>
+
+        <!-- YABANCI FİRMA -->
+        <div class="g" id="gYF" style="display:none">
+          <div><label for="yfFirma">Yabancı firma unvanı</label><input id="yfFirma" placeholder="Örn: TransLogistik GmbH"></div>
+          <div><label for="yfUlke">Ülke / Merkez <span style="color:var(--mut)">(isteğe bağlı)</span></label><input id="yfUlke" placeholder="Örn: ALMANYA"></div>
+          <div style="grid-column:span 2"><label for="yfRegNo">Yabancı vergi / ticaret sicil no <span style="color:var(--mut)">(isteğe bağlı · VKN olarak yazılmaz)</span></label><input id="yfRegNo" placeholder="Varsa kayıt / EORI numarası"></div>
         </div>
-      </div>
 
-      <div id="calcFields" class="calc-fields">
-        <!-- ARAÇ SÜRE AŞIMI -->
-        <section class="family-fields" data-family="vehicle" hidden>
-          <p class="minihead">Geçici İthalat · Araç Yurtta Kalış Süresi</p>
-          <div class="g asim-fields">
-            <div><label for="aracSon">İzin verilen sürenin bitiş tarihi</label><input type="date" id="aracSon"></div>
-            <div><label for="aracAsim">Aşım gün sayısı · otomatik</label><input id="aracAsim" readonly placeholder="Otomatik hesaplanır"></div>
-            <div><label>Takvim ayına göre bent önerisi</label><div class="calc-result" id="vehicleBand">Tarihler girilince gösterilir</div></div>
-          </div>
-          <div class="transit-suggest">
-            <span class="calc-result">Araç süre aşımını takvim ayı üzerinden eşleştirir.</span>
-            <button type="button" id="applyVehicleBand">Önerilen bendi seç</button>
-          </div>
-          <p class="calc-caption">Gün hesabı, izin verilen sürenin bitiş tarihi ile başvuru/tespit tarihi arasındaki fark üzerinden yapılır; bent kademesi takvim ayına göre belirlenir.</p>
+        <!-- YERLİ ŞAHIS -->
+        <div class="g" id="gS" style="display:none">
+          <div><label for="ad">Ad Soyad</label><input id="ad" placeholder="Adı Soyadı"></div>
+          <div><label for="tc">T.C. kimlik no</label><input id="tc" inputmode="numeric" maxlength="11" placeholder="11 haneli T.C. Kimlik No"></div>
+          <div style="grid-column:span 2"><label for="pas">Pasaport no <span style="color:var(--mut)">(isteğe bağlı)</span></label><input id="pas" placeholder="Varsa pasaport numarası"></div>
+        </div>
 
-          <div class="vehicle238-fields" id="vehicle238Fields" hidden style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--bd)">
-            <div class="g asim-fields">
-              <div><label for="tasitVergi">Taşıta ait gümrük vergileri toplamı (TL)</label><input type="number" min="0.01" step="0.01" id="tasitVergi" placeholder="Vergi toplamı"></div>
-              <div><label for="arac238Ceza">GK 238 Ceza Tutarı · ¼ Otomatik</label><input id="arac238Ceza" readonly placeholder="Otomatik hesaplanır"></div>
-              <div style="display:flex;align-items:flex-end">
-                <label class="ck" style="width:100%;min-height:39px"><input type="checkbox" id="arac238Kosul">İlk 3 ayda yurt dışı / teslim edilmedi</label>
-              </div>
+        <!-- YABANCI ŞAHIS -->
+        <div class="g" id="gYS" style="display:none">
+          <div><label for="ysAd">Ad Soyad</label><input id="ysAd" placeholder="Pasaporttaki Adı Soyadı"></div>
+          <div><label for="ysUyruk">Uyruğu</label><input id="ysUyruk" placeholder="Örn: ROMANYA / GÜRCİSTAN"></div>
+          <div style="grid-column:span 2"><label for="ysPas">Pasaport / Kimlik belgesi no</label><input id="ysPas" placeholder="Pasaport numarası"></div>
+        </div>
+
+        <!-- YABANCI TAŞIYICI (EORI + ECMT + TIR) -->
+        <div id="gYT" style="display:none">
+          <div class="g">
+            <div><label for="ytFirma">Taşıyıcı firma unvanı</label><input id="ytFirma" placeholder="Örn: Balkan Express Transport SRL"></div>
+            <div><label for="ytUlke">Ülke / Merkez <span style="color:var(--mut)">(isteğe bağlı)</span></label><input id="ytUlke" placeholder="Örn: BULGARİSTAN / ROMANYA"></div>
+          </div>
+          <div class="g-3">
+            <div><label for="ytEori">EORI Numarası</label><input id="ytEori" placeholder="Örn: BG123456789"></div>
+            <div><label for="ytEcmt">ECMT (UBAK) Taşıma No</label><input id="ytEcmt" placeholder="Örn: RO-2026-0412"></div>
+            <div><label for="ytTir">TIR Sistemi Kayıt No</label><input id="ytTir" placeholder="Örn: TR/RO/99812"></div>
+          </div>
+          <div class="lookup-bar">
+            <span>Hızlı doğrulama portalları:</span>
+            <div class="lookup-links">
+              <a href="https://taxation--customs-ec-europa-eu.translate.goog/customs/customs-procedures-import-and-export/customs-operations/economic-operators-registration-and-identification-number-eori_en?_x_tr_sl=en&_x_tr_tl=tr&_x_tr_hl=tr&_x_tr_pto=tc" target="_blank" rel="noopener noreferrer" class="ext-btn">🔎 EORI Sorgula ↗</a>
+              <a href="https://eds.itf-oecd.org/" target="_blank" rel="noopener noreferrer" class="ext-btn">🌐 ECMT Digital System ↗</a>
             </div>
-            <p class="calc-caption">GK 238/1 uyarınca 3 ayı aşan taşıt ihlallerinde gümrük vergilerinin dörtte biri oranında ceza hesaplanır.</p>
           </div>
-        </section>
+        </div>
 
-        <!-- DİİB / GKİ -->
-        <section class="family-fields" data-family="diib" hidden>
-          <p class="minihead">
-            <span>DİİB / GKİ Rejim İşlem Süresi</span>
-            <label class="ck" style="text-transform:none;font-size:10.5px;padding:3px 8px"><input type="checkbox" id="diibMonthEndRule" checked>Ay sonu kuralını uygula (Tebliğ m.20/3)</label>
-          </p>
-          <p class="inline-help">2016/12 sayılı Tebliğ m.20/3 ve 2013/19 sayılı Genelge uyarınca belge süresi bitimin rastladığı ayın son gününe taşınır. Bir ve iki aylık süreler bu hukuki süre sonundan itibaren hesaplanır.</p>
-          <div class="g asim-fields">
-            <div><label for="diibSon">Belgede yazan süre bitiş tarihi</label><input type="date" id="diibSon"></div>
+        <div class="g" style="margin-top:8px">
+          <div style="grid-column:span 2">
+            <label for="vekil">Vekil / gümrük müşaviri / temsilci <span style="color:var(--mut)">(isteğe bağlı)</span></label>
+            <input id="vekil" placeholder="Örn: Ahmet Yılmaz">
+          </div>
+        </div>
+
+        <details>
+          <summary>Dayanak ve İdare Bilgileri (İsteğe bağlı)</summary>
+          <div class="g">
             <div>
-              <label for="diibStatus">Rejim işleminin durumu</label>
-              <select id="diibStatus">
-                <option value="tamamlandi">İşlem tamamlandı (İhracat / SDG)</option>
-                <option value="acik">İşlem henüz tamamlanmadı</option>
+              <label for="idareAdi">Gümrük Müdürlüğü Adı (Hafızada tutulur)</label>
+              <input id="idareAdi" placeholder="Örn: KAYSERİ GÜMRÜK MÜDÜRLÜĞÜ">
+            </div>
+            <div>
+              <label for="dTur">Dayanak belge türü</label>
+              <select id="dTur">
+                <option value="">Re’sen tespit / dayanak yok</option>
+                <option value="dilekçe">Dilekçe</option>
+                <option value="e-dilekçe">e-Dilekçe (Merkezi BİLGE)</option>
+                <option value="müzekkere">Müzekkere</option>
+                <option value="yazı">Yazı</option>
+                <option value="tutanak">Tutanak</option>
+                <option value="rapor">Rapor</option>
               </select>
             </div>
-            <div><label for="diibOlayT" id="diibOlayLabel">İşlemin tamamlandığı tarih</label><input type="date" id="diibOlayT"></div>
-          </div>
-          <div class="g asim-fields">
-            <div><label for="diibAsim">Hukuki süre sonundan geçen gün</label><input id="diibAsim" readonly placeholder="Otomatik hesaplanır"></div>
-            <div class="result-wide"><label>Takvim ayına göre bent önerisi</label><div class="calc-result" id="diibBand">Tarihler girilince gösterilir</div></div>
-          </div>
-          <div class="transit-suggest">
-            <span class="calc-result">Gün farkı metne aktarılır; bent aralığı takvim ayına göre eşleştirilir.</span>
-            <button type="button" id="applyDiibBand">Önerilen bendi seç</button>
-          </div>
-          <p class="calc-caption">İhracat veya Serbest Dolaşıma Giriş Beyannamesi eklendiğinde tamamlanma tarihi beyanname tarihinden otomatik çekilir.</p>
-        </section>
-
-        <!-- TRANSİT -->
-        <section class="family-fields" data-family="transit" hidden>
-          <p class="minihead">Transit Varış Süresi (Saat / Dakika Hesabı)</p>
-          <div class="g asim-fields">
-            <div><label for="transitSon">Verilen varış süresi sonu</label><input type="datetime-local" id="transitSon"></div>
-            <div><label for="transitVaris">Fiilî varış / sunulma zamanı</label><input type="datetime-local" id="transitVaris"></div>
-            <div><label for="transitAsim">Varış süresi aşımı</label><input id="transitAsim" readonly placeholder="Otomatik hesaplanır"></div>
-          </div>
-          <div class="transit-suggest">
-            <span id="transitCalc" class="calc-result">Başlangıç ve fiilî varış tarih/saatlerini girin.</span>
-            <button type="button" id="applyTransitBand" disabled>Bendi uygula</button>
-          </div>
-        </section>
-
-        <!-- GEÇİCİ ÇIKIŞ GERİ GETİRME -->
-        <section class="family-fields" data-family="return" hidden>
-          <p class="minihead">Geçici Çıkarılan Eşyanın Geri Getirilmesi (241/3-ı)</p>
-          <div class="g asim-fields">
-            <div><label for="geriSon">Verilen sürenin bitiş tarihi</label><input type="date" id="geriSon"></div>
-            <div><label for="geriTarih">Eşyanın geri getirildiği tarih</label><input type="date" id="geriTarih"></div>
-            <div><label for="geriAsim">Süre aşımı</label><input id="geriAsim" readonly placeholder="Otomatik hesaplanır"></div>
-          </div>
-        </section>
-
-        <!-- TAAHHÜTSÜZ ÇIKIŞ -->
-        <section class="family-fields" data-family="taahhut" hidden>
-          <p class="minihead">Taşıtsız Yurt Dışına Çıkış (241/6-e)</p>
-          <div class="g">
-            <div><label for="cikisT">Taşıtsız çıkış tarihi</label><input type="date" id="cikisT"></div>
-            <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap">
-              <label class="ck" style="min-height:39px"><input type="checkbox" id="taahhutYok">Taahhütname verilmedi</label>
-              <label class="ck" style="min-height:39px"><input type="checkbox" id="teslimYok">Taşıt idareye teslim edilmedi</label>
+            <div><label for="dKurum">Düzenleyen kurum / birim</label><input id="dKurum" placeholder="Örn: Ticaret Müfettişliği / Gümrük Muhafaza"></div>
+            <div class="g" style="margin:0">
+              <div><label for="dT">Dayanak Tarihi</label><input type="date" id="dT"></div>
+              <div><label for="dN">Dayanak Sayısı</label><input id="dN" placeholder="Sayı / Evrak No"></div>
             </div>
           </div>
-        </section>
+        </details>
       </div>
-    </div>
-  </section>
 
-  <!-- SAĞ PANEL: CANLI ÖNİZLEME -->
-  <aside class="side" aria-label="Karar metni">
-    <div class="card output-card print-area">
-      <div class="output-head">
-        <div>
-          <h2>Karar Metni</h2>
-          <p>Girilen olay ve mevzuat verilerine göre anlık oluşturulur.</p>
+      <!-- ADIM 02 -->
+      <div class="card" id="sec-docs">
+        <div class="formcap">
+          <div class="section-head">
+            <span class="step">02</span>
+            <div>
+              <h2>Belge ve Taşıt Kayıtları</h2>
+              <p>Beyanname, DİİB, TRB veya yabancı/yerli araç tescil bilgileri</p>
+            </div>
+          </div>
+          <span class="scope">GK 241 / 238</span>
         </div>
-        <span class="scope">Canlı önizleme</span>
+        <div id="brows"></div>
+        <button type="button" class="addrow" id="badd">＋ Yeni belge / araç satırı ekle</button>
+        <p class="hint">Çekici ve dorse plakası için <b>1111/2222</b> biçiminde giriş yapınız. Araç satırında tarih alanı "Yurda giriş tarihi" olarak işlenir.</p>
       </div>
 
-      <div class="toggles">
-        <label class="ck"><input type="checkbox" id="ustBaslik">Karar üst başlığı</label>
-        <label class="ck"><input type="checkbox" id="hk">Hüküm metni</label>
-        <label class="ck"><input type="checkbox" id="kt">Katsayı detayı</label>
-        <label class="ck"><input type="checkbox" id="itirazSuresi">İtiraz yolu (GK 242)</label>
-        <label class="ck"><input type="checkbox" id="bh">Tümünü büyük harf yap</label>
-        <label class="ck" title="İşaretlendiğinde metin üzerindeki manuel değişiklikleriniz korunur"><input type="checkbox" id="kilit">Elle düzenlemeyi kilitle</label>
+      <!-- ADIM 03 -->
+      <div class="card" id="sec-calc">
+        <div class="formcap">
+          <div class="section-head">
+            <span class="step">03</span>
+            <div>
+              <h2>Fiil, Tespit ve Ceza Hesabı</h2>
+              <p>Madde/bent seçimi karar metnini ve tutar hesabını otomatik oluşturur</p>
+            </div>
+          </div>
+          <span class="scope" id="offenseScope">GK 241/3–7</span>
+        </div>
+        <div id="mrows"></div>
+        <button type="button" class="addrow" id="madd">＋ Ayrı fiil / bent ekle</button>
+        <p class="hint">Aynı kararda birden fazla ihlal varsa ayrı satır ekleyip her birinin adedini belirtiniz. (Not: 3-ı geçici çıkış, 3-l geçici ithalat bendidir.)</p>
+
+        <div class="g event-fields" id="eventFields" style="margin-top:8px">
+          <div>
+            <label for="basvuru" id="eventDateLabel">Başvuru / tespit tarihi</label>
+            <input type="date" id="basvuru">
+          </div>
+          <div>
+            <label for="islem">İşlem türü</label>
+            <select id="islem">
+              <option value="">Genel inceleme / tespit</option>
+              <option value="araç terk">Araç terk</option>
+              <option value="araç devir">Araç devir</option>
+              <option value="pasaporttan pasaporta devir">Pasaporttan pasaporta devir</option>
+              <option value="araç geçici bırakma">Araç geçici bırakma</option>
+              <option value="diğer işlem">Diğer işlem</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="calcFields" class="calc-fields">
+          <!-- ARAÇ SÜRE AŞIMI -->
+          <section class="family-fields" data-family="vehicle" hidden>
+            <p class="minihead">Geçici İthalat · Araç Yurtta Kalış Süresi</p>
+            <div class="g asim-fields">
+              <div><label for="aracSon">İzin verilen sürenin bitiş tarihi</label><input type="date" id="aracSon"></div>
+              <div><label for="aracAsim">Aşım gün sayısı · otomatik</label><input id="aracAsim" readonly placeholder="Otomatik hesaplanır"></div>
+              <div><label>Takvim ayına göre bent önerisi</label><div class="calc-result" id="vehicleBand">Tarihler girilince gösterilir</div></div>
+            </div>
+            <div class="transit-suggest">
+              <span class="calc-result">Araç süre aşımını takvim ayı üzerinden eşleştirir.</span>
+              <button type="button" id="applyVehicleBand">Önerilen bendi seç</button>
+            </div>
+            <p class="calc-caption">Gün hesabı, izin verilen sürenin bitiş tarihi ile başvuru/tespit tarihi arasındaki fark üzerinden yapılır; bent kademesi takvim ayına göre belirlenir.</p>
+
+            <div class="vehicle238-fields" id="vehicle238Fields" hidden style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd)">
+              <div class="g asim-fields">
+                <div><label for="tasitVergi">Taşıta ait gümrük vergileri toplamı (TL)</label><input type="number" min="0.01" step="0.01" id="tasitVergi" placeholder="Vergi toplamı"></div>
+                <div><label for="arac238Ceza">GK 238 Ceza Tutarı · ¼ Otomatik</label><input id="arac238Ceza" readonly placeholder="Otomatik hesaplanır"></div>
+                <div style="display:flex;align-items:flex-end">
+                  <label class="ck" style="width:100%;min-height:33px"><input type="checkbox" id="arac238Kosul">İlk 3 ayda yurt dışı / teslim edilmedi</label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- DİİB / GKİ -->
+          <section class="family-fields" data-family="diib" hidden>
+            <p class="minihead">
+              <span>DİİB / GKİ Rejim İşlem Süresi</span>
+              <label class="ck" style="text-transform:none;font-size:10px;padding:2px 7px"><input type="checkbox" id="diibMonthEndRule" checked>Ay sonu kuralını uygula (Tebliğ m.20/3)</label>
+            </p>
+            <div class="g asim-fields">
+              <div><label for="diibSon">Belgede yazan süre bitiş tarihi</label><input type="date" id="diibSon"></div>
+              <div>
+                <label for="diibStatus">Rejim işleminin durumu</label>
+                <select id="diibStatus">
+                  <option value="tamamlandi">İşlem tamamlandı (İhracat / SDG)</option>
+                  <option value="acik">İşlem henüz tamamlanmadı</option>
+                </select>
+              </div>
+              <div><label for="diibOlayT" id="diibOlayLabel">İşlemin tamamlandığı tarih</label><input type="date" id="diibOlayT"></div>
+            </div>
+            <div class="g asim-fields">
+              <div><label for="diibAsim">Hukuki süre sonundan geçen gün</label><input id="diibAsim" readonly placeholder="Otomatik hesaplanır"></div>
+              <div class="result-wide"><label>Takvim ayına göre bent önerisi</label><div class="calc-result" id="diibBand">Tarihler girilince gösterilir</div></div>
+            </div>
+            <div class="transit-suggest">
+              <span class="calc-result">Gün farkı metne aktarılır; bent aralığı takvim ayına göre eşleştirilir.</span>
+              <button type="button" id="applyDiibBand">Önerilen bendi seç</button>
+            </div>
+          </section>
+
+          <!-- TRANSİT -->
+          <section class="family-fields" data-family="transit" hidden>
+            <p class="minihead">Transit Varış Süresi (Saat / Dakika Hesabı)</p>
+            <div class="g asim-fields">
+              <div><label for="transitSon">Verilen varış süresi sonu</label><input type="datetime-local" id="transitSon"></div>
+              <div><label for="transitVaris">Fiilî varış / sunulma zamanı</label><input type="datetime-local" id="transitVaris"></div>
+              <div><label for="transitAsim">Varış süresi aşımı</label><input id="transitAsim" readonly placeholder="Otomatik hesaplanır"></div>
+            </div>
+            <div class="transit-suggest">
+              <span id="transitCalc" class="calc-result">Başlangıç ve fiilî varış tarih/saatlerini girin.</span>
+              <button type="button" id="applyTransitBand" disabled>Bendi uygula</button>
+            </div>
+          </section>
+
+          <!-- GEÇİCİ ÇIKIŞ GERİ GETİRME -->
+          <section class="family-fields" data-family="return" hidden>
+            <p class="minihead">Geçici Çıkarılan Eşyanın Geri Getirilmesi (241/3-ı)</p>
+            <div class="g asim-fields">
+              <div><label for="geriSon">Verilen sürenin bitiş tarihi</label><input type="date" id="geriSon"></div>
+              <div><label for="geriTarih">Eşyanın geri getirildiği tarih</label><input type="date" id="geriTarih"></div>
+              <div><label for="geriAsim">Süre aşımı</label><input id="geriAsim" readonly placeholder="Otomatik hesaplanır"></div>
+            </div>
+          </section>
+
+          <!-- TAAHHÜTSÜZ ÇIKIŞ -->
+          <section class="family-fields" data-family="taahhut" hidden>
+            <p class="minihead">Taşıtsız Yurt Dışına Çıkış (241/6-e)</p>
+            <div class="g">
+              <div><label for="cikisT">Taşıtsız çıkış tarihi</label><input type="date" id="cikisT"></div>
+              <div style="display:flex;gap:6px;align-items:flex-end;flex-wrap:wrap">
+                <label class="ck" style="min-height:33px"><input type="checkbox" id="taahhutYok">Taahhütname verilmedi</label>
+                <label class="ck" style="min-height:33px"><input type="checkbox" id="teslimYok">Taşıt idareye teslim edilmedi</label>
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
+    </section>
 
-      <div id="validation" class="validation" role="status" aria-live="polite"></div>
+    <!-- SAĞ PANEL: CANLI ÖNİZLEME -->
+    <aside class="side" aria-label="Karar metni">
+      <div class="card output-card print-area">
+        <div class="output-head">
+          <div>
+            <h2>Karar Metni</h2>
+            <p>Girilen olay ve mevzuat verilerine göre anlık oluşturulur.</p>
+          </div>
+          <span class="scope">Canlı önizleme</span>
+        </div>
 
-      <textarea id="out" rows="15" aria-label="Üretilen ceza kararı metni"></textarea>
-      <div class="meta-bar">
-        <span id="lockHint">● Otomatik senkronizasyon aktif</span>
-        <span id="wordCount">0 kelime · 0 karakter</span>
+        <div class="toggles">
+          <label class="ck"><input type="checkbox" id="hk">Hüküm metni</label>
+          <label class="ck"><input type="checkbox" id="kt">Katsayı detayı</label>
+          <label class="ck"><input type="checkbox" id="bh">Tümünü büyük harf yap</label>
+          <label class="ck"><input type="checkbox" id="kilit">Elle düzenlemeyi kilitle</label>
+        </div>
+
+        <div id="validation" class="validation" role="status" aria-live="polite"></div>
+        <div id="dupWarning" class="dup-warning" role="alert" hidden></div>
+
+        <textarea id="out" rows="13" aria-label="Üretilen ceza kararı metni"></textarea>
+        <div class="meta-bar">
+          <span id="lockHint">● Otomatik senkronizasyon aktif</span>
+          <span id="wordCount">0 kelime · 0 karakter</span>
+        </div>
+
+        <div id="ozet" class="penalty-banner"></div>
+
+        <div class="bar">
+          <button class="p" id="kopyala">📋 Metni Kopyala</button>
+          <button id="kopyalaOzet">📝 Özet Kopyala</button>
+          <button id="yaz">🖨️ Yazdır</button>
+          <button id="temizle">↺ Temizle</button>
+        </div>
       </div>
-
-      <div id="ozet" class="penalty-banner"></div>
-
-      <div class="bar">
-        <button class="p" id="kopyala">📋 Metni Kopyala</button>
-        <button id="kopyalaOzet" title="BİLGE/EBYS açıklama satırı için tek satırlık özet kopyalar">📝 Özet Kopyala</button>
-        <button id="yaz">🖨️ Yazdır</button>
-        <button id="temizle">↺ Temizle</button>
-      </div>
-    </div>
-  </aside>
-</div>
+    </aside>
+  </div>
 </main>
 
 <script>
@@ -774,6 +904,7 @@ var MD={};
 M.forEach(function(x){var id="241/"+x[0]+(x[1]?"-"+x[1]:"");MD[id]={id:id,f:x[0],kat:x[2],h:x[3]}});
 MD["238"]={id:"238",f:"238",kat:null,h:""};
 
+var RATES={"2016":89,"2017":92,"2018":105,"2019":130,"2020":159,"2021":173,"2022":235,"2023":523,"2024":828,"2025":1191,"2026":1494,"2027":1909};
 var BANDS={"241/3-e":"24 saate kadar","241/4-d":"48 saate kadar","241/5-a":"72 saate kadar","241/6-c":"72 saatten fazla"};
 var VEHICLE_BANDS={"241/3-l":"1 aya kadar","241/4-g":"2 aya kadar","241/5-b":"3 aya kadar"};
 var DIIB_BANDS={"241/3-h":"bir aylık süre içinde tamamlanma","241/4-h":"bir ayı aşan, iki ayı aşmayan sürede tamamlanma"};
@@ -802,7 +933,34 @@ function psFor(id){var f=family(id),map={diib:"diib",transit:"transit",vehicle:"
 var TURLER=["İhracat Beyannamesi","Serbest Dolaşıma Giriş Beyannamesi","Antrepo Beyannamesi","Transit Refakat Belgesi (TRB)","TIR Karnesi","Serbest Bölge İşlem Formu (SBİF)","Serbest Bölge Geçici Giriş-Çıkış Formu","SEBİS bildirimi","Dahilde İşleme İzni (Dİİ)","Dahilde İşleme İzin Belgesi (DİİB)","Fatura","Araç","Diğer belge"];
 var DOC_NAMES={"İhracat Beyannamesi":"ihracat beyannamesi","Serbest Dolaşıma Giriş Beyannamesi":"serbest dolaşıma giriş beyannamesi","Antrepo Beyannamesi":"antrepo beyannamesi","Transit Refakat Belgesi (TRB)":"transit refakat belgesi (TRB)","TIR Karnesi":"TIR karnesi","Serbest Bölge İşlem Formu (SBİF)":"serbest bölge işlem formu (SBİF)","Serbest Bölge Geçici Giriş-Çıkış Formu":"serbest bölge geçici giriş-çıkış formu","SEBİS bildirimi":"SEBİS bildirimi","Dahilde İşleme İzni (Dİİ)":"Dahilde İşleme İzni (Dİİ)","Dahilde İşleme İzin Belgesi (DİİB)":"Dahilde İşleme İzin Belgesi (DİİB)","Fatura":"fatura","Diğer belge":"belge"};
 
-// 4'lü Segmentli Muhatap Türü Kontrolü
+// Koyu / Açık Tema Geçişi
+$("themeToggle").onclick=function(){
+  var next=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",next);
+  try{localStorage.setItem("gk332_theme",next)}catch(err){}
+};
+
+// Yıllara göre 241/1 ve Katları Panelini Güncelle
+function updateRatePanel(year){
+  var rate=RATES[year]||1494;
+  $("tutar").value=nf(rate);
+  if($("m2Val"))$("m2Val").textContent=nf(rate*2)+" TL";
+  if($("m4Val"))$("m4Val").textContent=nf(rate*4)+" TL";
+  if($("m6Val"))$("m6Val").textContent=nf(rate*6)+" TL";
+  if($("m8Val"))$("m8Val").textContent=nf(rate*8)+" TL";
+  var body=$("rateTableBody");
+  if(!body)return;
+  body.innerHTML="";
+  Object.keys(RATES).sort(function(a,b){return Number(b)-Number(a)}).forEach(function(y){
+    var r=RATES[y];
+    var trEl=document.createElement("tr");
+    if(y===String(year))trEl.className="active-year";
+    trEl.innerHTML="<td>"+y+"</td><td>"+nf(r)+"</td><td>"+nf(r*2)+"</td><td>"+nf(r*4)+"</td><td>"+nf(r*6)+"</td><td>"+nf(r*8)+"</td>";
+    body.appendChild(trEl);
+  });
+}
+
+// 5'li Segmentli Muhatap Türü Kontrolü
 document.querySelectorAll(".seg-btn").forEach(function(btn){
   btn.onclick=function(){
     document.querySelectorAll(".seg-btn").forEach(function(b){b.classList.remove("active")});
@@ -839,7 +997,7 @@ function readDocs(){
   return out;
 }
 
-function addDocRow(type){
+function addDocRow(type,data){
   var r=document.createElement("div");
   r.className="r brow";
   r.innerHTML='<select class="bt" aria-label="Belge türü"></select><input type="date" class="bd" aria-label="Belge tarihi veya aracın yurda giriş tarihi"><input class="plate" placeholder="Plaka (1111/2222)" aria-label="Araç plakası" hidden><input class="bn" placeholder="Belge sayısı" aria-label="Belge sayısı veya tescil no"><button type="button" title="Satırı sil" aria-label="Satırı sil">×</button>';
@@ -854,6 +1012,12 @@ function addDocRow(type){
     r.querySelector(".bn").placeholder=car?"Tescil no (isteğe bağlı)":"Belge sayısı";
   }
   r.querySelector(".bt").onchange=function(){align();syncDiibSource();uret()};
+  if(data){
+    r.querySelector(".bt").value=data.type||"Transit Refakat Belgesi (TRB)";
+    r.querySelector(".bd").value=data.date||"";
+    r.querySelector(".plate").value=data.plate||"";
+    r.querySelector(".bn").value=data.number||"";
+  }
   align();
   r.querySelector(".plate").addEventListener("blur",function(){
     this.value=this.value.trim().toLocaleUpperCase("tr-TR").replace(/\s*\/\s*/g,"/");
@@ -880,7 +1044,7 @@ function fillTemplates(row,selected){
   row.classList.toggle("single",single);
 }
 
-function addOffenseRow(id){
+function addOffenseRow(id,data){
   var r=document.createElement("div");
   r.className="m mrow";
   r.innerHTML='<select class="ms" aria-label="Gümrük Kanunu madde/bent"></select><select class="ps" aria-label="Karar metni kalıbı"></select><label class="count-cell">Adet<input class="mc" type="number" min="1" step="1" value="1" aria-label="Bu fiilin adedi"></label><button type="button" title="Fiili sil" aria-label="Fiili sil">×</button>';
@@ -900,8 +1064,9 @@ function addOffenseRow(id){
     ms.lastElementChild.title=label;
   });
   opt(ms,"238","238 · Taşıt süresi 3 ayı geçen · gümrük vergilerinin ¼’ü");
-  ms.value=id||"241/3-l";
-  fillTemplates(r);
+  ms.value=(data&&data.id)||id||"241/3-e";
+  fillTemplates(r,data&&data.template);
+  if(data&&data.count)r.querySelector(".mc").value=data.count;
   ms.onchange=function(){fillTemplates(r);uret()};
   r.querySelector(".ps").onchange=uret;
   r.querySelector("button").onclick=function(){if($("mrows").children.length>1){r.remove();uret()}};
@@ -1106,31 +1271,35 @@ function dayanakText(){
   return source+($("dT").value?tr($("dT").value)+" tarihli ":"")+(V("dN")?V("dN")+" sayılı ":"")+(nouns[t]||t);
 }
 
-// 4 Muhatap Türüne Göre Tam Ayrıştırılmış Metin Üretici
+// 5 Muhatap Türüne Göre Tam Ayrıştırılmış Metin Üretici
 function partyText(){
   var tip=$("tip").value;
   var vekilStr=V("vekil")?" (Vekili/Temsilcisi: "+V("vekil")+")":"";
 
   if(tip==="t"){
-    // Yerli Firma -> VKN yazar
     return T(V("firma"))+(V("vkn")?" (VKN: "+V("vkn")+")":"")+vekilStr;
   }
   if(tip==="yf"){
-    // Yabancı Firma -> VKN veya TC kesinlikle yazmaz
     var ulke=V("yfUlke")?V("yfUlke")+" mukimi ":"";
     var reg=V("yfRegNo")?" (Kayıt/Sicil No: "+V("yfRegNo")+")":"";
     return ulke+T(V("yfFirma"))+reg+vekilStr;
   }
   if(tip==="s"){
-    // Yerli Şahıs -> TC Kimlik No yazar
     var s=(V("pas")?V("pas")+" pasaport numaralı ":"")+T(V("ad"));
     if(V("tc"))s+=" (T.C. kimlik no: "+V("tc")+")";
     return s+vekilStr;
   }
   if(tip==="ys"){
-    // Yabancı Şahıs -> TC Kimlik No kesinlikle yazmaz
-    var ys=(V("ysUyruk")?V("ysUyruk")+" uyruklu ":"")+(V("ysPas")?V("ysPas")+" pasaport numaralı ":"")+T(V("ysAd"));
-    return ys+vekilStr;
+    return (V("ysUyruk")?V("ysUyruk")+" uyruklu ":"")+(V("ysPas")?V("ysPas")+" pasaport numaralı ":"")+T(V("ysAd"))+vekilStr;
+  }
+  if(tip==="yt"){
+    var ids=[];
+    if(V("ytEori"))ids.push(V("ytEori")+" EORI numaralı");
+    if(V("ytEcmt"))ids.push(V("ytEcmt")+" ECMT taşıma numaralı");
+    if(V("ytTir"))ids.push(V("ytTir")+" TIR kayıt numaralı");
+    var idPrefix=ids.length?ids.join(", ")+" ":"";
+    var ytUlke=V("ytUlke")?V("ytUlke")+" mukimi ":"";
+    return "yabancı taşıyıcı "+idPrefix+ytUlke+T(V("ytFirma"))+vekilStr;
   }
   return T(V("firma"))+vekilStr;
 }
@@ -1141,16 +1310,20 @@ function partySummaryName(){
   if(tip==="yf")return T(V("yfFirma"));
   if(tip==="s")return T(V("ad"));
   if(tip==="ys")return T(V("ysAd"));
+  if(tip==="yt")return T(V("ytFirma"))+(V("ytEori")?" [EORI:"+V("ytEori")+"]":"");
   return "…";
 }
 
 function missingTarget(label){
+  if(label.indexOf("VKN")>=0)return $("vkn");
+  if(label.indexOf("TCKN")>=0)return $("tc");
   if(label.indexOf("muhatap")>=0){
     var tip=$("tip").value;
     if(tip==="t")return $("firma");
     if(tip==="yf")return $("yfFirma");
     if(tip==="s")return $("ad");
-    return $("ysAd");
+    if(tip==="ys")return $("ysAd");
+    return $("ytFirma");
   }
   if(label.indexOf("plaka")>=0)return document.querySelector(".brow.vehicle-row .plate")||$("badd");
   if(label.indexOf("yurda giriş")>=0)return document.querySelector(".brow.vehicle-row .bd")||$("badd");
@@ -1180,8 +1353,22 @@ function getMissing(f,codesNow){
   });
 
   var tip=$("tip").value;
-  var partyVal=tip==="t"?V("firma"):tip==="yf"?V("yfFirma"):tip==="s"?V("ad"):V("ysAd");
+  var partyVal=tip==="t"?V("firma"):tip==="yf"?V("yfFirma"):tip==="s"?V("ad"):tip==="ys"?V("ysAd"):V("ytFirma");
   if(!partyVal)miss.push("muhatap adı/unvanı");
+
+  // VKN / TCKN Hızlı Hane Kontrolü + Kırmızı Vurgu
+  var vknEl=$("vkn"),tcEl=$("tc");
+  var vknErr=false,tcErr=false;
+  if(tip==="t"){
+    var vknVal=V("vkn");
+    if(vknVal&&!/^\d{10}$/.test(vknVal)){vknErr=true;miss.push("VKN 10 hane olmalı");}
+  }
+  if(tip==="s"){
+    var tcVal=V("tc");
+    if(tcVal&&!/^\d{11}$/.test(tcVal)){tcErr=true;miss.push("TCKN 11 hane olmalı");}
+  }
+  if(vknEl)vknEl.classList.toggle("input-error",vknErr);
+  if(tcEl)tcEl.classList.toggle("input-error",tcErr);
 
   if(fset.vehicle){
     if(!vehicleDoc()||!vehicleDoc().plate)miss.push("araç plakası");
@@ -1253,6 +1440,30 @@ function updateStats(){
   $("wordCount").textContent=words+" kelime · "+txt.length+" karakter";
 }
 
+function checkDuplicateWarning(){
+  var box=$("dupWarning");
+  if(!box)return;
+  var name=partySummaryName();
+  var docs=readDocs();
+  var docNo=docs.map(function(d){return d.number||d.plate}).filter(Boolean)[0]||"";
+  if(!name||name==="…"||!docNo){
+    box.hidden=true;
+    return;
+  }
+  var normName=name.toLocaleLowerCase("tr-TR");
+  var normDoc=docNo.toLocaleLowerCase("tr-TR");
+  var hit=getRecentList().find(function(item){
+    return String(item.name||"").toLocaleLowerCase("tr-TR")===normName &&
+           String(item.docLabel||"").toLocaleLowerCase("tr-TR")===normDoc;
+  });
+  if(hit){
+    box.hidden=false;
+    box.textContent="⚠️ Bu belge numarasıyla ("+docNo+") daha önce kayıt oluşturmuşsunuz ("+(hit.savedAt||"önceki kayıt")+").";
+  }else{
+    box.hidden=true;
+  }
+}
+
 var lastSummaryLine="";
 function uret(){
   $("lockHint").textContent=$("kilit").checked?"🔒 Elle düzenleme kilitli":"● Otomatik senkronizasyon aktif";
@@ -1263,6 +1474,7 @@ function uret(){
   $("gYF").style.display=(tip==="yf")?"":"none";
   $("gS").style.display=(tip==="s")?"":"none";
   $("gYS").style.display=(tip==="ys")?"":"none";
+  $("gYT").style.display=(tip==="yt")?"":"none";
   updateCalcUI();
 
   var f=selectedFamilies(),docs=readDocs();
@@ -1275,8 +1487,8 @@ function uret(){
   if(dy)lead+=", "+dy+" üzerine";
   lead+=" yapılan incelemede";
 
-  var rows=[].slice.call($("mrows").children),ids=[],facts=[],RATES={"2016":89,"2017":92,"2018":105,"2019":130,"2020":159,"2021":173,"2022":235,"2023":523,"2024":828,"2025":1191,"2026":1494,"2027":1909},year=V("yil")||"2026",rate=RATES[year]||1494;
-  $("tutar").value=nf(rate);
+  var rows=[].slice.call($("mrows").children),ids=[],facts=[],year=V("yil")||"2026",rate=RATES[year]||1494;
+  updateRatePanel(year);
   var sum=0,lines=[];
 
   rows.forEach(function(row){
@@ -1301,18 +1513,7 @@ function uret(){
 
   var bodyText=lead+refLine+" 4458 sayılı Gümrük Kanunu’nun "+law+clause+katsayi+" uyarınca"+(ids.length>1?", her bir fiil için ayrı ayrı olmak üzere":"")+" işbu ceza kararı tanzim edilmiştir.";
 
-  var headerBlock="";
-  if($("ustBaslik").checked){
-    var kurumAdi=V("idareAdi")?V("idareAdi").toLocaleUpperCase("tr-TR"):"[…………………………] GÜMRÜK MÜDÜRLÜĞÜ";
-    headerBlock="T.C.\nTİCARET BAKANLIĞI\n"+kurumAdi+"\n\nCEZA KARARI\n\n";
-  }
-
-  var footerBlock="";
-  if($("itirazSuresi").checked){
-    footerBlock="\n\nİşbu kararın tebliğ tarihinden itibaren on beş (15) gün içinde 4458 sayılı Gümrük Kanunu’nun 242 nci maddesi uyarınca Müdürlüğümüz aracılığıyla ilgili Gümrük ve Dış Ticaret Bölge Müdürlüğüne itiraz yolu açıktır.";
-  }
-
-  var finalText=headerBlock+bodyText+footerBlock;
+  var finalText=bodyText;
   if($("bh").checked)finalText=finalText.toLocaleUpperCase("tr-TR");
   $("out").value=finalText;
 
@@ -1334,6 +1535,8 @@ function uret(){
     span.textContent="Eksik / Uyumsuz Bilgiler: "+jn(missing)+".";
     var jump=document.createElement("button");
     jump.type="button";
+    var isIdErr=(missing[0].indexOf("VKN")>=0||missing[0].indexOf("TCKN")>=0);
+    if(isIdErr)jump.classList.add("btn-red");
     jump.textContent="İlk eksik alana git →";
     jump.onclick=function(){focusMissing(missing[0])};
     validation.append(span,jump);
@@ -1341,6 +1544,8 @@ function uret(){
     validation.classList.add("ok-state");
     validation.textContent="✓ Zorunlu alanlar tamam. Mevzuat bendi ve tarih hesabını kontrol ederek kopyalayabilirsiniz.";
   }
+
+  checkDuplicateWarning();
 
   $("kopyala").disabled=missing.length>0;
   $("kopyalaOzet").disabled=missing.length>0;
@@ -1402,12 +1607,146 @@ document.addEventListener("change",function(e){
 });
 
 $("badd").onclick=function(){addDocRow();syncDiibSource();uret()};
-$("madd").onclick=function(){addOffenseRow("241/3-l");uret()};
+$("madd").onclick=function(){addOffenseRow("241/3-e");uret()};
 $("applyTransitBand").onclick=chooseTransitBand;
 $("applyVehicleBand").onclick=chooseVehicleBand;
 $("applyDiibBand").onclick=chooseDiibBand;
 
-// Kanun Metinleri Paneli ve Arama
+// ---- Önceki Kararlar (Son 20) LocalStorage Sistemi ----
+var RECENT_KEY="gk332_recent_v1";
+var RECENT_LIMIT=20;
+function getRecentList(){
+  try{
+    var raw=localStorage.getItem(RECENT_KEY);
+    return raw?JSON.parse(raw):[];
+  }catch(e){return []}
+}
+function saveRecentSnapshot(){
+  var docs=[].slice.call($("brows").children).map(function(r){
+    return {
+      type:r.querySelector(".bt").value,
+      date:r.querySelector(".bd").value,
+      plate:r.querySelector(".plate").value.trim(),
+      number:r.querySelector(".bn").value.trim()
+    };
+  });
+  var offenses=[].slice.call($("mrows").children).map(function(r){
+    return {
+      id:r.querySelector(".ms").value,
+      template:r.querySelector(".ps").value,
+      count:r.querySelector(".mc").value
+    };
+  });
+  var firstDocNo=docs.map(function(d){return d.number||d.plate}).filter(Boolean)[0]||"Belge no yok";
+  var name=partySummaryName();
+  var now=new Date();
+  var stamp=String(now.getDate()).padStart(2,"0")+"."+String(now.getMonth()+1).padStart(2,"0")+" "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+
+  var snap={
+    savedAt:stamp,
+    name:name,
+    docLabel:firstDocNo,
+    tip:$("tip").value,
+    fields:{
+      firma:V("firma"),vkn:V("vkn"),
+      yfFirma:V("yfFirma"),yfUlke:V("yfUlke"),yfRegNo:V("yfRegNo"),
+      ad:V("ad"),tc:V("tc"),pas:V("pas"),
+      ysAd:V("ysAd"),ysUyruk:V("ysUyruk"),ysPas:V("ysPas"),
+      ytFirma:V("ytFirma"),ytUlke:V("ytUlke"),ytEori:V("ytEori"),ytEcmt:V("ytEcmt"),ytTir:V("ytTir"),
+      vekil:V("vekil"),idareAdi:V("idareAdi"),
+      dTur:$("dTur").value,dKurum:V("dKurum"),dT:$("dT").value,dN:V("dN"),
+      basvuru:$("basvuru").value,islem:$("islem").value,
+      aracSon:$("aracSon").value,tasitVergi:$("tasitVergi").value,
+      diibSon:$("diibSon").value,diibStatus:$("diibStatus").value,diibOlayT:$("diibOlayT").value,
+      transitSon:$("transitSon").value,transitVaris:$("transitVaris").value,
+      geriSon:$("geriSon").value,geriTarih:$("geriTarih").value,
+      cikisT:$("cikisT").value,yil:$("yil").value
+    },
+    checks:{
+      arac238Kosul:$("arac238Kosul").checked,
+      diibMonthEndRule:$("diibMonthEndRule").checked,
+      taahhutYok:$("taahhutYok").checked,
+      teslimYok:$("teslimYok").checked,
+      hk:$("hk").checked,
+      kt:$("kt").checked,
+      bh:$("bh").checked
+    },
+    docs:docs,
+    offenses:offenses
+  };
+
+  var list=getRecentList().filter(function(item){
+    return !(item.name===snap.name && item.docLabel===snap.docLabel);
+  });
+  list.unshift(snap);
+  list=list.slice(0,RECENT_LIMIT);
+  try{localStorage.setItem(RECENT_KEY,JSON.stringify(list))}catch(e){}
+  renderRecentList();
+}
+
+function loadSnapshot(snap){
+  if(!snap)return;
+  $("kilit").checked=false;
+  $("tip").value=snap.tip||"t";
+  document.querySelectorAll(".seg-btn").forEach(function(b){
+    b.classList.toggle("active",b.dataset.tip===$("tip").value);
+  });
+  var f=snap.fields||{};
+  Object.keys(f).forEach(function(k){
+    if($(k))$(k).value=f[k];
+  });
+  var c=snap.checks||{};
+  Object.keys(c).forEach(function(k){
+    if($(k))$(k).checked=!!c[k];
+  });
+  $("brows").innerHTML="";
+  if(snap.docs&&snap.docs.length){
+    snap.docs.forEach(function(d){addDocRow(d.type,d)});
+  }else{
+    addDocRow("Transit Refakat Belgesi (TRB)");
+  }
+  $("mrows").innerHTML="";
+  if(snap.offenses&&snap.offenses.length){
+    snap.offenses.forEach(function(o){addOffenseRow(o.id,o)});
+  }else{
+    addOffenseRow("241/3-e");
+  }
+  closePopovers();
+  uret();
+}
+
+function renderRecentList(){
+  var box=$("recentList");
+  if(!box)return;
+  var list=getRecentList();
+  box.innerHTML="";
+  if(!list.length){
+    var empty=document.createElement("div");
+    empty.className="recent-empty";
+    empty.textContent="Henüz kaydedilmiş bir karar yok. Metni kopyaladığınızda otomatik olarak buraya eklenir.";
+    box.appendChild(empty);
+    return;
+  }
+  list.forEach(function(item){
+    var btn=document.createElement("button");
+    btn.type="button";
+    btn.className="recent-item";
+    btn.innerHTML='<span class="recent-main"><span class="recent-name"></span><span class="recent-sub"></span></span><span class="recent-meta"></span>';
+    btn.querySelector(".recent-name").textContent=item.name||"…";
+    btn.querySelector(".recent-sub").textContent="Belge: "+(item.docLabel||"-");
+    btn.querySelector(".recent-meta").textContent=item.savedAt||"";
+    btn.onclick=function(){loadSnapshot(item)};
+    box.appendChild(btn);
+  });
+}
+
+$("clearRecentBtn").onclick=function(){
+  try{localStorage.removeItem(RECENT_KEY)}catch(e){}
+  renderRecentList();
+  checkDuplicateWarning();
+};
+
+// Kanun Metinleri Paneli
 var LAW241_SECTIONS=[
   {title:"1. Fıkra · Genel ceza",text:"Bu Kanunda ayrı bir ceza tayin edilmiş haller saklı kalmak üzere, bu Kanuna (…) aykırı hareket edenlere söz konusu düzenlemelerde açıkça öngörülmüş olması kaydıyla altmış TL usulsüzlük cezası uygulanır."},
   {title:"2. Fıkra · Yıllık artış",text:"1 inci fıkrada belirtilen miktar, her yıl, bir önceki yıla ilişkin olarak 213 sayılı Vergi Usul Kanunu uyarınca belirlenen yeniden değerleme oranında artırılır, bu hesaplamada 1.000.000 TL'sına kadar olan tutarlar dikkate alınmaz."},
@@ -1448,9 +1787,7 @@ var LAW241_SECTIONS=[
     ["d","11 inci madde hükmüne göre yazılı olarak talep edilen bilgi ve belgeler ile 13 üncü madde uyarınca beş yıl süreyle saklanması gereken belgelerin gümrük kontrolü sırasında ibraz edilmemesi,"],
     ["e","Geçici ithalat rejimi kapsamında kişisel kullanıma mahsus yabancı plakalı taşıtları Türkiye Gümrük Bölgesine getiren hak sahipleri tarafından gümrük idaresine bilgi verilmeden taşıtsız yurt dışına çıkılması."]
   ]},
-  {title:"7. Fıkra · İşlem başına sabit ceza",text:"Bu Kanunun 218 inci maddesinin üçüncü fıkrası uyarınca Bakanlıkça belirlenen azami bedellere uyulmaması halinde her bir işlem için beş bin Türk lirası usulsüzlük cezası uygulanır."},
-  {title:"DİİB süre sonu · 2016/12 sayılı Tebliğ m.20/3",text:"Sürenin başlangıcı, dahilde işleme izin belgesinin/dahilde işleme izninin tarihidir. Süre sonu ise, belge/izin süresi (ek süre, haklı ve mücbir sebep ile fevkalade hallere ilişkin süreler dahil) bitiminin rastladığı ayın son günüdür."},
-  {title:"DİİB süre sonu · 2013/19 sayılı Genelge",text:"2- Dahilde İşleme İzin süresinin başlangıcı ve süre sonu: Sürenin başlangıcı, Dahilde İşleme İzninin tarihidir. Süre sonu ise, izin süresi (ek süre, haklı ve mücbir sebep ile fevkalade hallere ilişkin süreler dahil) bitiminin rastladığı ayın son günüdür."}
+  {title:"7. Fıkra · İşlem başına sabit ceza",text:"Bu Kanunun 218 inci maddesinin üçüncü fıkrası uyarınca Bakanlıkça belirlenen azami bedellere uyulmaması halinde her bir işlem için beş bin Türk lirası usulsüzlük cezası uygulanır."}
 ];
 
 function renderLawPanel(){
@@ -1482,33 +1819,36 @@ $("lawSearch").oninput=function(){
       var anyMatch=false;
       items.forEach(function(li){
         var match=li.textContent.toLocaleLowerCase("tr-TR").indexOf(q)>=0;
-        li.hidden=!match;
-        if(match)anyMatch=true;
+        li.hidden=!match;if(match)anyMatch=true;
       });
-      sec.hidden=!anyMatch;
-      sec.open=anyMatch;
+      sec.hidden=!anyMatch;sec.open=anyMatch;
     }else{
       var matchSec=sec.textContent.toLocaleLowerCase("tr-TR").indexOf(q)>=0;
-      sec.hidden=!matchSec;
-      sec.open=matchSec;
+      sec.hidden=!matchSec;sec.open=matchSec;
     }
   });
 };
 
-// Üst Bar Etkileşimleri
+// Popover Kontrolleri
 function closePopovers(){
+  $("recentPanel").hidden=true;$("recentBtn").setAttribute("aria-expanded","false");
   $("rateHistory").hidden=true;$("historyBtn").setAttribute("aria-expanded","false");
   $("lawPanel").hidden=true;$("lawBtn").setAttribute("aria-expanded","false");
 }
+$("recentBtn").onclick=function(e){
+  e.stopPropagation();var open=$("recentPanel").hidden;closePopovers();
+  if(open){renderRecentList();$("recentPanel").hidden=false;$("recentBtn").setAttribute("aria-expanded","true")}
+};
 $("lawBtn").onclick=function(e){
   e.stopPropagation();var open=$("lawPanel").hidden;closePopovers();
   if(open){$("lawPanel").hidden=false;$("lawBtn").setAttribute("aria-expanded","true");$("lawSearch").focus()}
 };
 $("historyBtn").onclick=function(e){
   e.stopPropagation();var open=$("rateHistory").hidden;closePopovers();
-  if(open){$("rateHistory").hidden=false;$("historyBtn").setAttribute("aria-expanded","true")}
+  if(open){updateRatePanel(V("yil")||"2026");$("rateHistory").hidden=false;$("historyBtn").setAttribute("aria-expanded","true")}
 };
 document.addEventListener("click",function(e){
+  if(!$("recentPanel").hidden&&!$("recentPanel").contains(e.target)&&e.target!==$("recentBtn"))closePopovers();
   if(!$("rateHistory").hidden&&!$("rateHistory").contains(e.target)&&e.target!==$("historyBtn"))closePopovers();
   if(!$("lawPanel").hidden&&!$("lawPanel").contains(e.target)&&e.target!==$("lawBtn"))closePopovers();
 });
@@ -1517,10 +1857,12 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")closePopover
 $("hintToggleBtn").onclick=function(){
   var isHidden=document.body.classList.toggle("hide-hints");
   this.setAttribute("aria-pressed",String(!isHidden));
+  this.textContent=isHidden?"💡 İpuçlarını Göster":"💡 İpuçlarını Gizle";
 };
 
-// Kopyala / Özet Kopyala / Yazdır / Temizle
+// Kopyala / Yazdır / Temizle
 function copyText(txt,btn,origLabel){
+  saveRecentSnapshot();
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(txt).then(function(){
       btn.textContent="✓ Kopyalandı";setTimeout(function(){btn.textContent=origLabel},1500);
@@ -1532,7 +1874,7 @@ function copyText(txt,btn,origLabel){
 }
 $("kopyala").onclick=function(){copyText($("out").value,this,"📋 Metni Kopyala")};
 $("kopyalaOzet").onclick=function(){if(lastSummaryLine)copyText(lastSummaryLine,this,"📝 Özet Kopyala")};
-$("yaz").onclick=function(){window.print()};
+$("yaz").onclick=function(){saveRecentSnapshot();window.print()};
 $("temizle").onclick=function(){
   var savedIdare=$("idareAdi").value;
   var savedYil=$("yil").value;
@@ -1546,9 +1888,9 @@ $("temizle").onclick=function(){
   diibOlayTAuto=false;
   while($("brows").children.length>1)$("brows").lastChild.remove();
   while($("mrows").children.length>1)$("mrows").lastChild.remove();
-  $("brows").firstChild.querySelector(".bt").value="Araç";
+  $("brows").firstChild.querySelector(".bt").value="Transit Refakat Belgesi (TRB)";
   $("brows").firstChild.querySelector(".bt").onchange();
-  $("mrows").firstChild.querySelector(".ms").value="241/3-l";
+  $("mrows").firstChild.querySelector(".ms").value="241/3-e";
   $("mrows").firstChild.querySelector(".mc").value="1";
   fillTemplates($("mrows").firstChild);
   uret();
@@ -1558,10 +1900,13 @@ $("temizle").onclick=function(){
 try{
   if(localStorage.getItem("gk332_idare"))$("idareAdi").value=localStorage.getItem("gk332_idare");
   if(localStorage.getItem("gk332_yil"))$("yil").value=localStorage.getItem("gk332_yil");
+  var savedTheme=localStorage.getItem("gk332_theme");
+  if(savedTheme==="light"||savedTheme==="dark")document.documentElement.setAttribute("data-theme",savedTheme);
 }catch(err){}
 
-addDocRow("Araç");
-addOffenseRow("241/3-l");
+addDocRow("Transit Refakat Belgesi (TRB)");
+addOffenseRow("241/3-e");
+renderRecentList();
 uret();
 </script>
 </body>
