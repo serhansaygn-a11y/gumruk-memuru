@@ -2837,8 +2837,7 @@
       <iframe id="musicCenterFrame" class="music-center-frame" title="Audius Müzik" loading="lazy"></iframe>
     </div>
 
-    <div id="maktu241Modal" class="maktu241-overlay" role="dialog" aria-modal="true" aria-labelledby="maktu241Title">
-      <div class="maktu241-windowbar"><div><strong id="maktu241Title">⚖️ 241 Maktu Ceza Hesabı</strong><span>4458 sayılı Gümrük Kanunu · 241. madde</span></div><button type="button" class="maktu241-close" onclick="closeMaktu241()" aria-label="241 hesaplayıcısını kapat">×</button></div>
+    <div id="maktu241Modal" class="maktu241-overlay" role="dialog" aria-modal="true" aria-label="241 Maktu Ceza Hesabı" tabindex="-1">
       <iframe id="maktu241Frame" class="maktu241-frame" title="241 Maktu Ceza Hesabı" loading="lazy"></iframe>
     </div>
 
@@ -4531,12 +4530,9 @@
   body[data-theme="light"] .music-center-windowbar{color:#13263b;background:linear-gradient(90deg,#effbfc,#eee8ff)}body[data-theme="light"] .music-center-close{color:#13263b;border-color:rgba(0,70,90,.16);background:#fff9}
   .maktu241-overlay{display:none;position:fixed;inset:0;z-index:31000;background:#071016}
   .maktu241-overlay.active{display:flex;flex-direction:column;animation:fade .2s ease}
-  .maktu241-windowbar{height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 14px 0 18px;border-bottom:1px solid rgba(84,168,255,.28);color:#eef8fb;background:linear-gradient(90deg,#0d1d25,#111b32)}
-  .maktu241-windowbar strong{color:#78b8ff;font-size:14px;letter-spacing:.03em}.maktu241-windowbar span{margin-left:9px;color:#8ea6b2;font-size:10px}
-  .maktu241-close{width:38px;height:38px;border:1px solid rgba(255,255,255,.14);border-radius:11px;color:#eef8fb;background:rgba(255,255,255,.07);font-size:23px;cursor:pointer}
-  .maktu241-frame{width:100%;height:calc(100vh - 52px);border:0;background:#0b1220}
+  .maktu241-frame{width:100%;height:100vh;border:0;background:#0b1220}
   body.maktu241-open{overflow:hidden}.maktu241-overlay.active~.masaustu-ekle-btn,.maktu241-overlay.active~.pdf-duzenle-btn{visibility:hidden}
-  body[data-theme="light"] .maktu241-overlay{background:#eef6f9}body[data-theme="light"] .maktu241-windowbar{color:#13263b;background:linear-gradient(90deg,#effbfc,#e9efff)}body[data-theme="light"] .maktu241-close{color:#13263b;border-color:rgba(0,70,90,.16);background:#fff9}
+  body[data-theme="light"] .maktu241-overlay{background:#eef6f9}
   </style>
   <script>
     let bistWidgetLoaded = false;
@@ -4869,7 +4865,7 @@
       if(!frame.getAttribute('src')) frame.src=source;
       modal.classList.add('active');
       document.body.classList.add('maktu241-open');
-      setTimeout(()=>modal.querySelector('.maktu241-close')?.focus(),40);
+      setTimeout(()=>modal.focus(),40);
     };
     window.closeMaktu241=()=>{
       modal.classList.remove('active');
@@ -4878,6 +4874,13 @@
     };
     modal.addEventListener('click',event=>{if(event.target===modal)closeMaktu241();});
     document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal.classList.contains('active'))closeMaktu241();});
+    frame.addEventListener('load',()=>{
+      try{
+        frame.contentWindow.addEventListener('keydown',event=>{
+          if(event.key==='Escape'&&modal.classList.contains('active'))closeMaktu241();
+        });
+      }catch(e){}
+    });
   })();
   </script>
 
