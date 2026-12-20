@@ -596,7 +596,7 @@
       display: flex; justify-content: space-between; align-items: center; transition: all 0.2s;
     }
     #transitList li:hover { background: rgba(255,255,255,0.12); }
-    #transitList .code { font-weight: 700; color: var(--accent); min-width: 100px; }
+    #transitList .code { font-weight: 700; color: var(--accent); min-width: 240px; }
     #transitList .description { color: var(--muted); margin-left: 20px; flex-grow: 1; }
     .red-line { background: rgba(255, 0, 0, 0.4); }
     .yellow-line { background: rgba(255, 255, 0, 0.4); color: black; }
@@ -1610,6 +1610,7 @@
             </div>
             <div class="transit-guide-tabs" aria-label="Akıllı rehber konuları">
               <button class="transit-guide-tab active" type="button" data-transit-guide="transit-rejimi">Transit Rejimi</button>
+              <a class="transit-guide-tab" href="Transit Ceza Rehberi.html" target="_blank" rel="noopener" style="text-decoration:none; display:inline-flex; align-items:center;">Transit Ceza Rehberi</a>
               <button class="transit-guide-tab" type="button" data-transit-guide="ncts">NCTS</button>
               <button class="transit-guide-tab" type="button" data-transit-guide="tir">TIR</button>
               <button class="transit-guide-tab" type="button" data-transit-guide="irb">İRB</button>
@@ -1727,6 +1728,20 @@
                 <li><span class="code">IE045 - WRT_NOT</span> <span class="description">Transit Kapandı</span></li>
                 <li class="yellow-line"><span class="code">YEL_LINE</span> <span class="description">Sarı Hat</span></li>
                 <li><span class="code">YGM_NOT</span> <span class="description">YGM Tarafından Aracın Antrepoya Varışı Bildirimi</span></li>
+                <li><span class="code">IE058 - E_TRA_REJ</span> <span class="description">Transit İdaresinden Ret</span></li>
+                <li><span class="code">IE117 - E_TRA_PRE_NOT · C_PRE_NOT_ENS</span> <span class="description">Transit İdaresinde Sunum Bildirimi</span></li>
+                <li><span class="code">IE119 - C_NCF_REJ</span> <span class="description">Sınır Geçiş Reddi</span></li>
+                <li><span class="code">IE927 - C_POS_VAL_ENS</span> <span class="description">ENS Olumlu Doğrulama</span></li>
+                <li><span class="code">IEA13 - E_DEC_AMD · C_DEC_AMD_ENS</span> <span class="description">Birleşik Beyan Değişikliği</span></li>
+                <li><span class="code">IEA15 - E_DEC_DAT · C_DEC_DAT_ENS</span> <span class="description">Birleşik Beyan Verisi</span></li>
+                <li><span class="code">IEA28 - E_MRN_ALL_ENS</span> <span class="description">ENS MRN Tahsisi</span></li>
+                <li><span class="code">IEA29 - E_REL_TRA</span> <span class="description">Birleşik Beyan için Transit Serbest Bırakma</span></li>
+                <li><span class="code">IEA52 - C_OFE_NOT_ENS</span> <span class="description">Giriş İdaresi Bildirimi (ENS)</span></li>
+                <li><span class="code">IEA64 - C_CTR_TRA_ENS · E_CTR_AEO_TRA</span> <span class="description">Transit İdaresine ENS Kontrol Kararı</span></li>
+                <li><span class="code">IEA70 - C_REF_REQ_ENS · E_REF_REQ</span> <span class="description">ENS Yönlendirme Talebi</span></li>
+                <li><span class="code">IEA71 - E_REF_RSP · C_REF_RSP_ENS</span> <span class="description">Yönlendirme Yanıtı</span></li>
+                <li><span class="code">IEA91 - E_ENS_PIN_NOT</span> <span class="description">ENS Bekleyen Bilgi Bildirimi</span></li>
+                <li><span class="code">IEA93 - C_ASS_NOT_ENS</span> <span class="description">ENS Değerlendirme Tamamlandı Bildirimi</span></li>
               </ul>
             </div>
 
@@ -5139,4 +5154,4 @@
 })();
 </script>
 </body>
-</html>
+</html> 
