@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transit Ceza Rehberi (GK 235/5 &amp; 241)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --radius:14px;
+  --radius-sm:9px;
+  box-sizing:border-box;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#040711;
+  --bg-mesh:
+    radial-gradient(ellipse 70% 50% at 15% -5%, rgba(56,189,248,.14), transparent),
+    radial-gradient(ellipse 55% 45% at 88% 10%, rgba(99,102,241,.13), transparent),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(16,185,129,.08), transparent);
+  --topbar-bg:rgba(10,16,30,.85);
+  --card:rgba(13,20,36,.8);
+  --card-elevated:#141f38;
+  --input-bg:rgba(6,10,20,.9);
+  --tx:#f8fafc;
+  --tx-soft:#cbd5e1;
+  --mut:#64748b;
+  --bd:rgba(148,163,184,.14);
+  --bd-light:rgba(255,255,255,.08);
+  --bd-hover:rgba(56,189,248,.45);
+  --ac:#0ea5e9;
+  --ac-light:#38bdf8;
+  --ac-glow:rgba(14,165,233,.26);
+  --soft:rgba(14,165,233,.12);
+  --ok-bg:rgba(16,185,129,.11);
+  --ok-tx:#6ee7b7;
+  --ok-bd:rgba(16,185,129,.3);
+  --warn-bg:rgba(245,158,11,.11);
+  --warn-tx:#fcd34d;
+  --warn-bd:rgba(245,158,11,.3);
+  --err-bg:rgba(239,68,68,.16);
+  --err-tx:#fca5a5;
+  --err-bd:rgba(239,68,68,.75);
+  --shadow:0 12px 30px -12px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.05);
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f1f5f9;
+  --bg-mesh:
+    radial-gradient(ellipse 70% 50% at 15% -5%, rgba(14,165,233,.12), transparent),
+    radial-gradient(ellipse 60% 45% at 88% 8%, rgba(251,191,36,.14), transparent),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(16,185,129,.08), transparent);
+  --topbar-bg:rgba(255,255,255,.88);
+  --card:rgba(255,255,255,.9);
+  --card-elevated:#f8fafc;
+  --input-bg:#ffffff;
+  --tx:#0f172a;
+  --tx-soft:#334155;
+  --mut:#64748b;
+  --bd:rgba(15,23,42,.1);
+  --bd-light:rgba(255,255,255,.95);
+  --bd-hover:rgba(2,132,199,.45);
+  --ac:#0284c7;
+  --ac-light:#0284c7;
+  --ac-glow:rgba(2,132,199,.18);
+  --soft:rgba(2,132,199,.09);
+  --ok-bg:rgba(16,185,129,.1);
+  --ok-tx:#047857;
+  --ok-bd:rgba(16,185,129,.35);
+  --warn-bg:rgba(245,158,11,.12);
+  --warn-tx:#b45309;
+  --warn-bd:rgba(245,158,11,.35);
+  --err-bg:rgba(239,68,68,.1);
+  --err-tx:#b91c1c;
+  --err-bd:rgba(220,38,38,.75);
+  --shadow:0 10px 26px -12px rgba(15,23,42,.12),inset 0 1px 0 rgba(255,255,255,.9);
+}
+
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{
+  margin:0;
+  background-color:var(--bg);
+  background-image:var(--bg-mesh);
+  background-attachment:fixed;
+  color:var(--tx);
+  font:400 12.5px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .28s,color .28s;
+}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(148,163,184,.28);border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--ac-light)}
+
+/* Kompakt Üst Çubuk */
+.topbar{
+  position:sticky;top:0;z-index:30;
+  background:var(--topbar-bg);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  padding:8px 16px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  border-bottom:1px solid var(--bd);
+}
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.brandmark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,#0284c7 0%,#2563eb 58%,#1e1b4b 100%);
+  color:#fff;display:grid;place-items:center;
+  font-family:"JetBrains Mono",monospace;font-weight:700;font-size:11px;letter-spacing:-.04em;
+  border:1px solid rgba(125,211,252,.4);
+  box-shadow:0 4px 14px rgba(14,165,233,.3),inset 0 1px 0 rgba(255,255,255,.3);
+  flex-shrink:0;
+}
+.topbar-info h1{font-size:15px;margin:0;font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:7px}
+.badge-v{
+  font-family:"JetBrains Mono",monospace;font-size:9.5px;font-weight:700;
+  background:var(--soft);color:var(--ac-light);
+  padding:2px 8px;border-radius:99px;border:1px solid rgba(56,189,248,.32);
+}
+
+.top-actions{margin-left:auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.tool-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  height:30px;padding:0 9px;border-radius:8px;
+  background:var(--soft);color:var(--tx-soft);
+  border:1px solid var(--bd);
+  font:600 11px/1 inherit;cursor:pointer;
+  transition:all .16s;
+  white-space:nowrap;
+}
+.tool-btn:hover{border-color:var(--bd-hover);color:var(--tx);background:rgba(14,165,233,.18)}
+.tool-btn.active,.tool-btn[aria-expanded="true"],.tool-btn[aria-pressed="true"]{
+  border-color:rgba(56,189,248,.55);color:var(--ac-light);background:rgba(14,165,233,.2);
+}
+.sep-v{width:1px;height:20px;background:var(--bd);margin:0 2px}
+
+/* Piksel Ay / Güneş Tema Anahtarı */
+.theme-switch{
+  position:relative;width:62px;height:30px;border-radius:9px;
+  border:1px solid var(--bd);padding:2px;cursor:pointer;
+  background:#090d1a;
+  display:flex;align-items:center;
+  transition:background .3s,box-shadow .3s,border-color .3s;
+  box-shadow:inset 0 2px 5px rgba(0,0,0,.6);
+  flex-shrink:0;
+}
+html[data-theme="light"] .theme-switch{
+  background:#e2e8f0;
+  box-shadow:inset 0 2px 5px rgba(15,23,42,.12);
+}
+.theme-thumb{
+  width:24px;height:24px;border-radius:7px;
+  display:grid;place-items:center;
+  transition:transform .3s cubic-bezier(.34,1.56,.64,1),background .3s,box-shadow .3s;
+  background:linear-gradient(135deg,#1e293b,#0f172a);
+  box-shadow:0 0 12px rgba(129,140,248,.75),0 0 3px rgba(199,210,254,.9),inset 0 1px 0 rgba(255,255,255,.35);
+}
+html[data-theme="light"] .theme-thumb{
+  transform:translateX(32px);
+  background:linear-gradient(135deg,#ffffff,#fef3c7);
+  box-shadow:0 0 14px rgba(245,158,11,.65),0 0 4px rgba(251,191,36,.9),inset 0 1px 0 #fff;
+}
+.pixel-icon{width:14px;height:14px;display:block}
+.icon-moon{fill:#e2e8f0}
+.icon-sun{fill:#d97706;display:none}
+html[data-theme="light"] .icon-moon{display:none}
+html[data-theme="light"] .icon-sun{display:block}
+
+/* Açılır Paneller (Popover) */
+.popover-panel{
+  position:absolute;right:16px;top:calc(100% + 8px);z-index:45;
+  width:min(760px,calc(100vw - 24px));max-height:min(78vh,660px);overflow:auto;
+  padding:16px;background:var(--card-elevated);color:var(--tx);
+  border:1px solid var(--bd-hover);border-radius:14px;
+  box-shadow:0 24px 55px rgba(0,0,0,.48);
+  animation:popIn .16s cubic-bezier(.16,1,.3,1);
+}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
+.popover-panel[hidden]{display:none}
+.rate-history{width:min(640px,calc(100vw - 24px))}
+.recent-panel{width:min(540px,calc(100vw - 24px))}
+.popover-panel h2{font-size:14px;margin:0 0 5px;font-weight:700}
+.law-note{font-size:11px;color:var(--mut);margin:0 0 10px}
+.law-search{margin-bottom:10px}
+.mult-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 4px}
+.mult-card{
+  background:var(--input-bg);border:1px solid var(--bd);border-radius:10px;
+  padding:8px 10px;display:flex;flex-direction:column;gap:2px;
+}
+.mult-label{font-family:"JetBrains Mono",monospace;font-size:10.5px;font-weight:700;color:var(--ac-light)}
+.mult-val{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--tx)}
+.rate-history table{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:10px;font-variant-numeric:tabular-nums}
+.rate-history th,.rate-history td{padding:6px 8px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+.rate-history th{color:var(--ac-light);font-weight:700;background:var(--soft);font-size:10.5px;text-transform:uppercase}
+.rate-history tr.active-year td{background:var(--soft);font-weight:700;color:var(--ac-light)}
+.law-section{border-top:1px solid var(--bd)}
+.law-section summary{padding:8px 4px;color:var(--ac-light);font-size:12px;font-weight:600;cursor:pointer}
+.law-section p{margin:0 0 8px;font-size:11.5px;line-height:1.55;color:var(--tx-soft)}
+.law-section ul{list-style:none;padding:0;margin:0 0 8px}
+.law-section li{display:grid;grid-template-columns:28px 1fr;gap:5px;padding:4px 0;font-size:11.5px;line-height:1.5;color:var(--tx-soft)}
+.law-section li strong{color:var(--ac-light);font-family:"JetBrains Mono",monospace}
+
+/* Önceki Kararlar */
+.recent-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.recent-clear{font-size:10.5px;padding:4px 8px;color:#ef4444;border:1px solid rgba(239,68,68,.3);background:transparent;border-radius:7px;cursor:pointer}
+.recent-clear:hover{background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.5)}
+.recent-list{display:grid;gap:6px;margin-top:8px}
+.recent-item{
+  width:100%;text-align:left;padding:9px 11px;border-radius:10px;
+  background:var(--input-bg);border:1px solid var(--bd);color:var(--tx);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;
+  transition:border-color .15s,background .15s;
+}
+.recent-item:hover{border-color:var(--ac-light);background:var(--soft)}
+.recent-main{min-width:0;display:flex;flex-direction:column;gap:2px}
+.recent-name{font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recent-sub{font-size:10.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"JetBrains Mono",monospace}
+.recent-meta{font-size:10.5px;color:var(--ac-light);font-weight:700;white-space:nowrap;font-family:"JetBrains Mono",monospace}
+.recent-empty{padding:14px;text-align:center;color:var(--mut);font-size:11.5px;border:1px dashed var(--bd);border-radius:10px}
+
+/* İpuçlarını Gizle / Göster */
+body.hide-hints .hint,
+body.hide-hints .section-head p,
+body.hide-hints .choice small{display:none!important}
+
+/* Ana Alan - Kompakt Yerleşim */
+main{padding:10px 16px 20px;max-width:100%;width:100%;margin:0 auto}
+.panel{display:none}
+.panel.active{display:block}
+
+.card{
+  background:var(--card);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--bd);border-top-color:var(--bd-light);
+  border-radius:var(--radius);padding:12px 15px;
+  box-shadow:var(--shadow);
+  transition:border-color .2s,background-color .28s;
+}
+.card:hover{border-color:var(--bd-hover)}
+
+.section-head{display:flex;gap:9px;align-items:center;margin:0 0 10px}
+.step{
+  flex:0 0 26px;height:26px;border-radius:7px;
+  background:var(--soft);color:var(--ac-light);
+  font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;
+  display:grid;place-items:center;
+  border:1px solid rgba(56,189,248,.35);
+}
+.section-head h2{font-size:13.5px;line-height:1.2;margin:0;font-weight:700;letter-spacing:-.01em}
+.section-head p{font-size:11px;color:var(--mut);margin:1px 0 0}
+
+.scope{
+  display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:99px;
+  background:var(--soft);color:var(--ac-light);
+  font-family:"JetBrains Mono",monospace;font-size:10px;font-weight:700;white-space:nowrap;
+  border:1px solid rgba(56,189,248,.28);
+}
+.scope.ok{background:var(--ok-bg);color:var(--ok-tx);border-color:var(--ok-bd)}
+.scope.warn{background:var(--warn-bg);color:var(--warn-tx);border-color:var(--warn-bd)}
+.scope.err{background:var(--err-bg);color:var(--err-tx);border-color:var(--err-bd)}
+.scope:before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor}
+
+/* 1. Teşhis Motoru */
+.engine-grid{
+  display:grid;
+  grid-template-columns:minmax(320px,380px) minmax(0,1fr);
+  gap:12px;align-items:start;
+}
+.q-block{
+  margin-bottom:9px;padding-bottom:9px;
+  border-bottom:1px dashed var(--bd);
+}
+.q-block:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+.q-label{
+  display:block;font-size:10.5px;font-weight:700;
+  color:var(--ac-light);text-transform:uppercase;letter-spacing:.03em;margin-bottom:5px;
+}
+.seg-list{display:flex;flex-direction:column;gap:4px}
+.seg-row{display:flex;flex-wrap:wrap;gap:4px}
+.choice{
+  flex:1 1 auto;
+  border:1px solid var(--bd);
+  background:var(--input-bg);color:var(--tx-soft);
+  font:600 11.5px/1.25 inherit;
+  padding:6px 9px;border-radius:8px;
+  text-align:left;cursor:pointer;
+  transition:all .15s;
+}
+.choice:hover{border-color:var(--bd-hover);color:var(--tx);background:var(--soft)}
+.choice.selected{
+  background:var(--card-elevated);color:var(--tx);
+  border-color:rgba(56,189,248,.55);
+  box-shadow:0 2px 8px rgba(0,0,0,.22);
+}
+.choice small{display:block;font-size:10px;color:var(--mut);font-weight:400;margin-top:1px}
+
+.result-card{position:sticky;top:58px;border-color:rgba(56,189,248,.26)}
+.result-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;
+  padding-bottom:9px;margin-bottom:10px;border-bottom:1px solid var(--bd);
+}
+.result-head h2{font-size:14.5px;margin:0;font-weight:800;letter-spacing:-.01em}
+.result-sub{font-size:11px;color:var(--mut);margin-top:2px;font-family:"JetBrains Mono",monospace}
+
+.step-box{
+  padding:9px 11px;border-radius:9px;margin-bottom:8px;
+  background:var(--input-bg);border:1px solid var(--bd);
+  border-left:3px solid var(--ac-light);
+  font-size:12px;line-height:1.45;color:var(--tx-soft);
+}
+.step-box.ok{background:var(--ok-bg);border-color:var(--ok-bd);border-left-color:var(--ok-tx);color:var(--ok-tx)}
+.step-box.warn{background:var(--warn-bg);border-color:var(--warn-bd);border-left-color:var(--warn-tx);color:var(--warn-tx)}
+.step-box.err{background:var(--err-bg);border-color:var(--err-bd);border-left-color:var(--err-tx);color:var(--err-tx)}
+.step-box b.tag{
+  display:block;font-size:10px;font-family:"JetBrains Mono",monospace;
+  text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px;opacity:.9;
+}
+
+.legal-bar{
+  margin-top:10px;padding-top:9px;border-top:1px dashed var(--bd);
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+  font-family:"JetBrains Mono",monospace;font-size:10.5px;color:var(--mut);
+}
+.action-pair{display:flex;gap:6px;flex-wrap:wrap}
+button.p{
+  background:linear-gradient(135deg,#0ea5e9 0%,#2563eb 100%);
+  color:#fff;border:1px solid #7dd3fc;
+  padding:6px 12px;border-radius:8px;font:600 11.5px/1.2 inherit;cursor:pointer;
+  box-shadow:0 3px 14px rgba(14,165,233,.3);
+}
+button.p:hover{filter:brightness(1.07)}
+button.sec{
+  background:var(--soft);color:var(--ac-light);
+  border:1px solid rgba(56,189,248,.35);
+  padding:6px 11px;border-radius:8px;font:600 11.5px/1.2 inherit;cursor:pointer;
+}
+button.sec:hover{background:rgba(14,165,233,.22)}
+
+/* 2. Rejim Matrisi */
+.regime-bar{
+  display:inline-grid;grid-template-columns:1fr 1fr;gap:4px;
+  background:var(--input-bg);padding:3px;border-radius:10px;
+  border:1px solid var(--bd);margin-bottom:10px;
+}
+.reg-btn{
+  border:1px solid transparent;background:transparent;color:var(--mut);
+  border-radius:7px;font:600 11.5px/1 inherit;padding:7px 14px;cursor:pointer;
+  transition:all .16s;white-space:nowrap;
+}
+.reg-btn:hover{color:var(--tx);background:var(--soft)}
+.reg-btn.active{
+  background:var(--card-elevated);color:var(--tx);
+  border-color:rgba(56,189,248,.48);
+  box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+.matrix-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch;
+}
+.m-card{display:flex;flex-direction:column;gap:8px}
+.m-head{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding-bottom:7px;border-bottom:1px solid var(--bd);
+}
+.m-head h3{margin:0;font-size:13.5px;font-weight:700}
+.m-list{margin:0;padding-left:16px;font-size:12px;line-height:1.5;color:var(--tx-soft);display:flex;flex-direction:column;gap:6px}
+.m-note{
+  margin-top:auto;padding:7px 10px;border-radius:8px;
+  background:var(--soft);border:1px dashed rgba(56,189,248,.32);
+  font-size:11px;color:var(--tx-soft);
+}
+
+/* 3. Cezalar ve Hesap */
+.calc-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px;
+}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;margin-bottom:8px}
+.field{margin-bottom:9px}
+.field:last-child{margin-bottom:0}
+label{display:block;font-size:11px;font-weight:600;color:var(--tx-soft);margin:0 0 3px}
+input,select{
+  width:100%;height:33px;padding:5px 10px;
+  border:1px solid var(--bd);border-radius:var(--radius-sm);
+  background:var(--input-bg);color:var(--tx);
+  font:inherit;outline:none;transition:border-color .16s,box-shadow .16s;
+}
+input[readonly]{
+  font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;
+  color:var(--ac-light);background:var(--soft);border-color:rgba(56,189,248,.25);
+}
+input:focus,select:focus{border-color:var(--ac-light);box-shadow:0 0 0 2px var(--ac-glow)}
+.hint{font-size:10.5px;color:var(--mut);margin-top:3px;display:block}
+
+.summary-table{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums}
+.summary-table td{padding:7px 0;border-bottom:1px dashed var(--bd);color:var(--tx-soft)}
+.summary-table td:last-child{text-align:right;font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--tx)}
+.summary-table tr.grand td{border-bottom:none;padding-top:10px;font-size:14px;color:var(--ac-light)}
+.summary-table tr.grand td:last-child{color:var(--ac-light)}
+
+.ref-table{width:100%;border-collapse:collapse;font-size:12px}
+.ref-table th{
+  padding:7px 10px;border-bottom:1px solid var(--bd);text-align:left;
+  color:var(--ac-light);font-weight:700;background:var(--soft);font-size:10.5px;text-transform:uppercase;
+}
+.ref-table td{padding:8px 10px;border-bottom:1px solid var(--bd);vertical-align:top;color:var(--tx-soft)}
+.ref-table tr:last-child td{border-bottom:none}
+.ref-table td:first-child{font-family:"JetBrains Mono",monospace;font-weight:700;color:var(--ac-light);white-space:nowrap}
+
+[hidden]{display:none!important}
+@media(max-width:980px){
+  .engine-grid,.matrix-grid,.calc-grid,.g{grid-template-columns:1fr}
+  .mult-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .result-card{position:static}
+}
+</style>
+</head>
+<body class="hide-hints">
+
+<header class="topbar">
+  <div class="brand-wrap">
+    <div class="brandmark">TR-C</div>
+    <div class="topbar-info">
+      <h1>Transit Ceza Rehberi <span class="badge-v">GK 235 · 241</span></h1>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <button type="button" class="tool-btn active" data-tab="sorgu">🧭 Teşhis</button>
+    <button type="button" class="tool-btn" data-tab="rejim">📑 Rejim Matrisi</button>
+    <button type="button" class="tool-btn" data-tab="ceza">⚖️ Hesaplama</button>
+    <span class="sep-v" aria-hidden="true"></span>
+    <button type="button" id="recentBtn" class="tool-btn" aria-expanded="false" aria-controls="recentPanel">🕘 Önceki Kararlar</button>
+    <button type="button" id="law235Btn" class="tool-btn" aria-expanded="false" aria-controls="law235Panel">📖 GK 235 Maddeleri</button>
+    <button type="button" id="historyBtn" class="tool-btn" aria-expanded="false" aria-controls="rateHistory">🧮 241/1 Tutarları</button>
+    <button type="button" id="hintToggleBtn" class="tool-btn" aria-pressed="false">💡 İpuçlarını Göster</button>
+
+    <!-- Tema Anahtarı -->
+    <button type="button" id="themeToggle" class="theme-switch" aria-label="Koyu ve açık tema arasında geçiş yap" title="Tema değiştir">
+      <span class="theme-thumb">
+        <svg class="pixel-icon icon-moon" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M6 1h3v2H7v2H5v4h2v2h2v2H6v-1H4v-2H3V6h1V4h2V1zm5 1h1v1h-1V2zm2 2h1v1h-1V4zm-1 3h1v1h-1V7z"/>
+        </svg>
+        <svg class="pixel-icon icon-sun" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M7 1h2v2H7V1zm0 12h2v2H7v-2zM1 7h2v2H1V7zm12 0h2v2h-2V7zM3 3h2v2H3V3zm8 8h2v2h-2v-2zm0-8h2v2h-2V3zM3 11h2v2H3v-2zm3-6h4v1h1v4h-1v1H6v-1H5V6h1V5z"/>
+        </svg>
+      </span>
+    </button>
+  </div>
+
+  <!-- Önceki Kararlar (Son 20) Paneli -->
+  <section class="popover-panel recent-panel" id="recentPanel" aria-label="Kaydedilen son 20 işlem" hidden>
+    <div class="recent-head">
+      <h2>Önceki Kararlar (Son 20)</h2>
+      <button type="button" id="clearRecentBtn" class="recent-clear">Geçmişi Temizle</button>
+    </div>
+    <p class="law-note">Kaydettiğiniz son 20 transit teşhisi ve hesaplaması bu tarayıcıda tutulur. Tıklayarak geri yükleyebilirsiniz.</p>
+    <div id="recentList" class="recent-list"></div>
+  </section>
+
+  <!-- 4458 s. Gümrük Kanunu 235. Madde Paneli -->
+  <section class="popover-panel" id="law235Panel" aria-label="Gümrük Kanunu 235. madde" hidden>
+    <h2>4458 Sayılı Gümrük Kanunu · 235. Madde</h2>
+    <p class="law-note">Anahtar kelime yazarak fıkra ve bentler içinde anlık filtreleme yapabilirsiniz.</p>
+    <input type="search" id="law235Search" class="law-search" placeholder="235. madde metninde ara (örn: transit, eksik, fazla, mühür, lisans, tasfiye)...">
+    <div id="law235Content"></div>
+  </section>
+
+  <!-- Yıllık 241/1 Tutarları ve Katları Paneli -->
+  <section class="popover-panel rate-history" id="rateHistory" aria-label="Yıllara göre 241/1 tutarları ve katları" hidden>
+    <h2>241/1 Usulsüzlük Tutarları ve Katları</h2>
+    <div class="g">
+      <div>
+        <label for="yil">İşlem / Tespit Yılı</label>
+        <select id="yil">
+          <option value="2027">2027</option>
+          <option value="2026" selected>2026</option>
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+          <option value="2021">2021</option>
+          <option value="2020">2020</option>
+          <option value="2019">2019</option>
+          <option value="2018">2018</option>
+          <option value="2017">2017</option>
+          <option value="2016">2016</option>
+        </select>
+      </div>
+      <div>
+        <label for="tutar">Seçili Yıl 241/1 Tutarı (TL)</label>
+        <input id="tutar" readonly value="1.494,00">
+      </div>
+    </div>
+
+    <div class="mult-grid">
+      <div class="mult-card"><span class="mult-label">241 × 2</span><span class="mult-val" id="m2Val">2.988,00 TL</span></div>
+      <div class="mult-card"><span class="mult-label">241 × 4</span><span class="mult-val" id="m4Val">5.976,00 TL</span></div>
+      <div class="mult-card"><span class="mult-label">241 × 6</span><span class="mult-val" id="m6Val">8.964,00 TL</span></div>
+      <div class="mult-card"><span class="mult-label">241 × 8</span><span class="mult-val" id="m8Val">11.952,00 TL</span></div>
+    </div>
+
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>Yıl</th><th>241/1</th><th>241 × 2</th><th>241 × 4</th><th>241 × 6</th><th>241 × 8</th></tr>
+        </thead>
+        <tbody id="rateTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+</header>
+
+<main>
+  <!-- 1. TEŞHİS MOTORU -->
+  <section class="panel active" id="tab-sorgu">
+    <div class="engine-grid">
+      <div class="card">
+        <div class="section-head">
+          <span class="step">01</span>
+          <div>
+            <h2>Olay ve Tespit Seçimi</h2>
+            <p>Kriterleri işaretlediğinizde uygulanacak işlem ve ceza anlık belirlenir.</p>
+          </div>
+        </div>
+        <div id="qSidebar"></div>
+      </div>
+
+      <div class="card result-card" id="qResult"></div>
+    </div>
+  </section>
+
+  <!-- 2. REJİM MATRİSİ -->
+  <section class="panel" id="tab-rejim">
+    <div class="regime-bar" role="tablist">
+      <button type="button" class="reg-btn active" data-reg="ortak">Ortak Transit (T1 / T2 · GY 240)</button>
+      <button type="button" class="reg-btn" data-reg="ulusal">Ulusal Transit (TR · GY 239)</button>
+    </div>
+    <div class="matrix-grid" id="matrixGrid"></div>
+  </section>
+
+  <!-- 3. CEZALAR VE HESAP -->
+  <section class="panel" id="tab-ceza">
+    <div class="calc-grid">
+      <div class="card">
+        <div class="section-head">
+          <span class="step">01</span>
+          <div>
+            <h2>Ceza Hesaplama</h2>
+            <p>Madde seçimi ve tutar girişiyle toplam tahsilat hesaplanır.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="calcType">Uygulanacak Madde</label>
+          <select id="calcType">
+            <option value="235c">GK 235/5-c · Eksik Eşya (Vergi + 2 Kat Ceza)</option>
+            <option value="235d">GK 235/5-d · Fazla / Beyan Harici Eşya (Vergi Kadar + Tasfiye)</option>
+            <option value="235a">GK 235/5-a · Belirgin Farklı Cins (Vergi Farkı, 2 Kat)</option>
+            <option value="235b">GK 235/5-b · Belirgin Farklı Cins (İzin/Lisans, Güm. Değ. 2 Kat)</option>
+            <option value="241">GK 241/1 · Usulsüzlük Cezası</option>
+          </select>
+        </div>
+        <div class="field" id="wrapTax">
+          <label for="inpTax">Eşyanın Gümrük Vergileri (TL)</label>
+          <input id="inpTax" inputmode="decimal" placeholder="Örn: 150.000">
+          <span class="hint">Eksik, fazla veya farklı çıkan eşyaya ait vergi tutarı.</span>
+        </div>
+        <div class="field" id="wrapVal" hidden>
+          <label for="inpVal">Gümrüklenmiş Değer (TL)</label>
+          <input id="inpVal" inputmode="decimal" placeholder="Örn: 850.000">
+        </div>
+        <div class="field" id="wrapFire">
+          <label for="inpFire">Ek-11 / Fire Sınırını Aşan Kısım (%) — İsteğe Bağlı</label>
+          <input id="inpFire" inputmode="decimal" placeholder="Boş bırakılırsa %100 esas alınır">
+          <span class="hint">Doğal fire oranını aşan miktarın toplam farka oranını girin (GY 241/1).</span>
+        </div>
+        <div class="field" id="wrapYear" hidden>
+          <label for="inpYear">Fiil Yılı</label>
+          <select id="inpYear">
+            <option value="2026" selected>2026 (1.494,00 TL)</option>
+            <option value="2027">2027 (1.909,00 TL)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <span class="step">02</span>
+          <div>
+            <h2>Hesaplama Dökümü</h2>
+            <p>Ön inceleme amaçlıdır; kesin tutar için tahakkuk kaydı esas alınır.</p>
+          </div>
+        </div>
+        <table class="summary-table" id="calcOutput"></table>
+        <div class="step-box warn" id="calcNote" style="margin-top:10px;display:none"></div>
+      </div>
+    </div>
+
+    <div class="card" style="overflow-x:auto;padding:12px 15px">
+      <div class="section-head" style="margin-bottom:8px">
+        <span class="step">03</span>
+        <div>
+          <h2>Transit Yaptırımları Referans Tablosu</h2>
+        </div>
+      </div>
+      <table class="ref-table">
+        <thead>
+          <tr><th>Madde</th><th>Tespit Durumu</th><th>Yaptırım</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GK 235/5-a</td><td>Giriş idaresinde belirgin farklı cins; vergileri beyan edilenden yüksek.</td><td>Farklı çıkan eşyanın gümrük vergilerinin <b>2 katı</b> idari para cezası.</td></tr>
+          <tr><td>GK 235/5-b</td><td>Giriş idaresinde belirgin farklı cins; ithali izin, lisans veya uygunluk belgesine tabi.</td><td>Farklı çıkan eşyanın gümrüklenmiş değerinin <b>2 katı</b> idari para cezası.</td></tr>
+          <tr><td>GK 235/5-c</td><td>Eksik eşya (ulusal transitte ispat edilemezse; ortak transitte mühür bozuk/sökülmüşse).</td><td>Eksik eşyanın gümrük vergilerinin tahsili + <b>2 katı</b> idari para cezası.</td></tr>
+          <tr><td>GK 235/5-d</td><td>Fazla veya beyan harici eşya (28+28 gün içinde ispat edilemezse).</td><td>Fazla eşyanın gümrük vergileri kadar ceza + eşyanın <b>tasfiyesi</b> (GK 177–180).</td></tr>
+          <tr><td>GY 241/3-a</td><td>Mühür sağlam, miktar doğru, 6'lı tarife pozisyonu aynı ancak tanım farklı.</td><td>GK 241/1 usulsüzlük cezası: <b>1.494,00 TL</b> (2026) · <b>1.909,00 TL</b> (2027).</td></tr>
+          <tr><td>GY 242/1</td><td>Serbest dolaşımdaki ihraç eşyasında miktar veya cins aykırılığı.</td><td>GK 241/1 usulsüzlük cezası: <b>1.494,00 TL</b> (2026) · <b>1.909,00 TL</b> (2027).</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const nf = x => Number(x).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const fmtTL = n => nf(n) + ' TL';
+  const parseNum = v => {
+    v = String(v || '').trim().replace(/\s/g, '');
+    if (!v) return NaN;
+    if (v.includes(',')) v = v.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, '');
+    return parseFloat(v);
+  };
+
+  const RATES = { '2016': 89, '2017': 92, '2018': 105, '2019': 130, '2020': 159, '2021': 173, '2022': 235, '2023': 523, '2024': 828, '2025': 1191, '2026': 1494, '2027': 1909 };
+
+  // Tema Yönetimi
+  try {
+    const saved = localStorage.getItem('gk332_theme');
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  } catch (e) {}
+
+  $('#themeToggle').addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('gk332_theme', next); } catch (e) {}
+  });
+
+  // İpuçlarını Göster / Gizle
+  $('#hintToggleBtn').addEventListener('click', function () {
+    const isHidden = document.body.classList.toggle('hide-hints');
+    this.setAttribute('aria-pressed', String(!isHidden));
+    this.textContent = isHidden ? '💡 İpuçlarını Göster' : '💡 İpuçlarını Gizle';
+  });
+
+  // Popover Yönetimi
+  function closePopovers() {
+    ['recentPanel', 'law235Panel', 'rateHistory'].forEach(id => $('#' + id).hidden = true);
+    ['recentBtn', 'law235Btn', 'historyBtn'].forEach(id => $('#' + id).setAttribute('aria-expanded', 'false'));
+  }
+  function bindPopover(btnId, panelId, onOpen) {
+    $('#' + btnId).addEventListener('click', e => {
+      e.stopPropagation();
+      const willOpen = $('#' + panelId).hidden;
+      closePopovers();
+      if (willOpen) {
+        if (onOpen) onOpen();
+        $('#' + panelId).hidden = false;
+        $('#' + btnId).setAttribute('aria-expanded', 'true');
+      }
+    });
+  }
+  bindPopover('recentBtn', 'recentPanel', renderRecentList);
+  bindPopover('law235Btn', 'law235Panel', () => $('#law235Search').focus());
+  bindPopover('historyBtn', 'rateHistory', () => updateRatePanel($('#yil').value || '2026'));
+
+  document.addEventListener('click', e => {
+    if (!$('#recentPanel').hidden && !$('#recentPanel').contains(e.target) && e.target !== $('#recentBtn')) closePopovers();
+    if (!$('#law235Panel').hidden && !$('#law235Panel').contains(e.target) && e.target !== $('#law235Btn')) closePopovers();
+    if (!$('#rateHistory').hidden && !$('#rateHistory').contains(e.target) && e.target !== $('#historyBtn')) closePopovers();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopovers(); });
+
+  // Yıllık 241/1 Tutarları Paneli
+  function updateRatePanel(year) {
+    const rate = RATES[year] || 1494;
+    $('#tutar').value = nf(rate);
+    $('#m2Val').textContent = fmtTL(rate * 2);
+    $('#m4Val').textContent = fmtTL(rate * 4);
+    $('#m6Val').textContent = fmtTL(rate * 6);
+    $('#m8Val').textContent = fmtTL(rate * 8);
+    const body = $('#rateTableBody');
+    body.innerHTML = '';
+    Object.keys(RATES).sort((a, b) => Number(b) - Number(a)).forEach(y => {
+      const r = RATES[y];
+      const tr = document.createElement('tr');
+      if (y === String(year)) tr.className = 'active-year';
+      tr.innerHTML = `<td>${y}</td><td>${nf(r)}</td><td>${nf(r * 2)}</td><td>${nf(r * 4)}</td><td>${nf(r * 6)}</td><td>${nf(r * 8)}</td>`;
+      body.appendChild(tr);
+    });
+  }
+  $('#yil').addEventListener('change', e => updateRatePanel(e.target.value));
+
+  // GK 235. Madde İçeriği ve Arama
+  const LAW235_SECTIONS = [
+    {
+      title: '1. Fıkra · Serbest dolaşıma girişte yasak / izin / standart aykırılığı',
+      intro: 'Serbest dolaşıma giriş rejimine tabi tutulan eşyaya ilişkin olarak yapılan beyan ile muayene ve denetleme veya teslimden sonra kontrol sonucunda;',
+      items: [
+        ['a', 'İthalinin genel düzenleyici idari işlemlerle yasaklanmış olduğunun tespiti halinde, eşyanın gümrük vergilerinin alınmasının yanı sıra, gümrüklenmiş değerinin dört katı idari para cezası verilir.'],
+        ['b', 'Yasak eşyanın ihracı halinde de benzer şekilde gümrüklenmiş değerinin dört katı idari para cezası uygulanır.'],
+        ['c', 'İthalinin lisansa, şarta, izne, kısıntıya veya belli kuruluşların vereceği uygunluk/yeterlilik belgesine tabi olduğu halde bu belge alınmaksızın veya beyan edilmeksizin getirildiği tespit edilirse, eşyanın gümrük vergilerinin yanı sıra gümrüklenmiş değerinin iki katı idari para cezası verilir.'],
+        ['d', 'İlgili kurumların vereceği uygunluk veya yeterlilik belgesine tabi olduğu tespit edilen eşyanın, belgenin ibraz edilememesi halinde idari para cezası ve iade/tasfiye hükümleri uygulanır.']
+      ]
+    },
+    {
+      title: '2. Fıkra · İhracat rejiminde yasak ve izne tabi eşya',
+      text: 'İhracat rejimine tabi tutulan eşyadan, ihracı yasaklanmış eşya için gümrüklenmiş değerinin iki katı; ihracı lisansa, şarta, izne veya belli kuruluşların vereceği uygunluk belgesine tabi olan eşya için gümrüklenmiş değerinin yarısı kadar idari para cezası uygulanır.'
+    },
+    {
+      title: '3. Fıkra · Yasak eşyanın mülkiyetinin kamuya geçirilmesi ve yurt dışı edilmesi',
+      text: 'Birinci fıkranın (a) bendinde belirtilen yasak eşya, yükümlü tarafından otuz gün içinde mahrecine iade veya üçüncü bir ülkeye transit edilir; edilmemesi halinde gümrüğe terk edilmiş sayılarak tasfiye edilir.'
+    },
+    {
+      title: '4. Fıkra · Transit rejiminde yasak eşya',
+      text: 'Türkiye Gümrük Bölgesine getirilen ve transit rejimine tabi tutulan eşyanın ithal veya ihracının yasaklanmış olması halinde de birinci fıkra hükümleri çerçevesinde işlem yapılır.'
+    },
+    {
+      title: '5. Fıkra · Transit rejiminde aykırılık, eksik, fazla ve beyan harici eşya',
+      intro: 'Türkiye Gümrük Bölgesine getirilen ve transit rejimine tabi tutulan eşyaya ilişkin olarak yapılan beyan ile muayene ve denetleme veya kontrol sonucunda;',
+      items: [
+        ['a', 'Giriş gümrük idaresinde yapılan kontrolde, beyan edilenden belirgin şekilde farklı cinste eşya olduğu ve bu eşyanın gümrük vergilerinin beyan edilen eşyanınkinden yüksek olduğu tespit edilirse, farklı çıkan eşyanın gümrük vergilerinin iki katı idari para cezası verilir.'],
+        ['b', 'Giriş gümrük idaresinde yapılan kontrolde, beyan edilenden belirgin şekilde farklı cinste eşya olduğu ve ithalinin lisansa, şarta, izne, kısıntıya veya uygunluk/yeterlilik belgesine tabi olduğu tespit edilirse, farklı çıkan eşyanın gümrüklenmiş değerinin iki katı idari para cezası verilir.'],
+        ['c', 'Eşyanın varış gümrük idaresine noksan getirilmesi veya kontrol sonucunda eksik çıkması halinde, eksik eşyanın gümrük vergilerinin tahsilinin yanı sıra bu vergilerin iki katı idari para cezası uygulanır.'],
+        ['d', 'Eşyanın beyan edilenden fazla çıkması veya beyan harici eşya tespit edilmesi halinde, fazla eşyanın gümrük vergileri kadar idari para cezası uygulanır ve eşya 177 ilâ 180 inci madde hükümlerine göre tasfiyeye tabi tutulur.']
+      ]
+    },
+    {
+      title: '6. Fıkra · Serbest bölgelere ilişkin yaptırımlar',
+      text: 'Birinci ve ikinci fıkralarda belirtilen fiillerin serbest bölgelerde işlenmesi halinde de ilgili fıkralar uyarınca ceza uygulanır.'
+    }
+  ];
+
+  function renderLaw235() {
+    const root = $('#law235Content');
+    LAW235_SECTIONS.forEach(sec => {
+      const det = document.createElement('details');
+      det.className = 'law-section';
+      if (sec.title.startsWith('5.')) det.open = true;
+      const sum = document.createElement('summary');
+      sum.textContent = sec.title;
+      det.appendChild(sum);
+      if (sec.text) { const p = document.createElement('p'); p.textContent = sec.text; det.appendChild(p); }
+      if (sec.intro) { const p = document.createElement('p'); p.textContent = sec.intro; det.appendChild(p); }
+      if (sec.items) {
+        const ul = document.createElement('ul');
+        sec.items.forEach(it => {
+          const li = document.createElement('li');
+          li.innerHTML = `<strong>${it[0]})</strong><span>${it[1]}</span>`;
+          ul.appendChild(li);
+        });
+        det.appendChild(ul);
+      }
+      root.appendChild(det);
+    });
+  }
+  renderLaw235();
+
+  $('#law235Search').addEventListener('input', function () {
+    const q = this.value.trim().toLocaleLowerCase('tr-TR');
+    document.querySelectorAll('#law235Content .law-section').forEach(sec => {
+      if (!q) {
+        sec.hidden = false;
+        sec.querySelectorAll('li').forEach(li => li.hidden = false);
+        return;
+      }
+      const items = sec.querySelectorAll('li');
+      if (items.length) {
+        let hit = false;
+        items.forEach(li => {
+          const m = li.textContent.toLocaleLowerCase('tr-TR').includes(q);
+          li.hidden = !m;
+          if (m) hit = true;
+        });
+        sec.hidden = !hit;
+        sec.open = hit;
+      } else {
+        const m = sec.textContent.toLocaleLowerCase('tr-TR').includes(q);
+        sec.hidden = !m;
+        sec.open = m;
+      }
+    });
+  });
+
+  // Önceki Kararlar (Son 20) LocalStorage
+  const RECENT_KEY = 'trc_recent_v1';
+  function getRecent() {
+    try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); } catch (e) { return []; }
+  }
+  function saveCurrentDecision(title, badge) {
+    const now = new Date();
+    const stamp = `${String(now.getDate()).padStart(2, '0')}.${String(now.getMonth() + 1).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    const snap = { title, badge, stamp, state: { ...state } };
+    const list = [snap, ...getRecent().filter(x => !(x.title === title && x.badge === badge))].slice(0, 20);
+    try { localStorage.setItem(RECENT_KEY, JSON.stringify(list)); } catch (e) {}
+    renderRecentList();
+  }
+  function renderRecentList() {
+    const box = $('#recentList');
+    const list = getRecent();
+    box.innerHTML = '';
+    if (!list.length) {
+      box.innerHTML = '<div class="recent-empty">Henüz kaydedilmiş bir teşhis yok. Sonuç ekranındaki "Geçmişe Kaydet" butonunu kullanabilirsiniz.</div>';
+      return;
+    }
+    list.forEach(item => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'recent-item';
+      btn.innerHTML = `<span class="recent-main"><span class="recent-name">${item.title}</span><span class="recent-sub">${item.badge}</span></span><span class="recent-meta">${item.stamp}</span>`;
+      btn.onclick = () => {
+        Object.assign(state, item.state);
+        renderSidebar();
+        renderResult();
+        closePopovers();
+        switchTab('sorgu');
+      };
+      box.appendChild(btn);
+    });
+  }
+  $('#clearRecentBtn').addEventListener('click', () => {
+    try { localStorage.removeItem(RECENT_KEY); } catch (e) {}
+    renderRecentList();
+  });
+
+  // Sekme Geçişi
+  function switchTab(name) {
+    document.querySelectorAll('.tool-btn[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + name));
+  }
+  document.querySelectorAll('.tool-btn[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  // 1. TEŞHİS MOTORU
+  const state = {
+    bulgu: 'eksik', farkTip: 'harici', rejim: 'ortak',
+    yer: 'varis', muhur: 'saglam', fire: 'hayir', belge: 'hayir', tur: 'vergi'
+  };
+  const D = () => state.bulgu === 'farkli' ? state.farkTip : state.bulgu;
+
+  function renderSidebar() {
+    const d = D();
+    const showRejim = d !== 'ihrac';
+    const showYer = ['eksik', 'fazla', 'harici'].includes(d);
+    const showMuhur = !['ihrac', 'belirgin'].includes(d);
+    const showFire = ['eksik', 'fazla'].includes(d) && state.muhur === 'saglam';
+    const showBelge = ['fazla', 'harici'].includes(d) && state.muhur === 'saglam' && state.fire !== 'evet' && state.yer !== 'cikis' && !(state.rejim === 'ortak' && state.yer === 'transit');
+    const showTur = d === 'belirgin';
+
+    if (state.rejim === 'ulusal' && state.yer === 'transit') state.yer = 'varis';
+    if (state.rejim === 'ortak' && state.yer === 'cikis') state.yer = 'varis';
+
+    const btn = (k, v, title, sub = '') =>
+      `<button type="button" class="choice ${state[k] === v ? 'selected' : ''}" data-k="${k}" data-v="${v}">${title}${sub ? `<small>${sub}</small>` : ''}</button>`;
+
+    let html = `<div class="q-block"><span class="q-label">Tespit Edilen Durum</span><div class="seg-list">
+      ${btn('bulgu', 'eksik', 'Eksik Eşya', 'Beyandaki cinste, miktar az')}
+      ${btn('bulgu', 'fazla', 'Fazla Eşya', 'Beyandaki cinste, miktar çok')}
+      ${btn('bulgu', 'farkli', 'Farklı / Beyan Harici Eşya', 'Cins veya tanım beyandan farklı')}
+    </div></div>`;
+
+    if (state.bulgu === 'farkli') {
+      html += `<div class="q-block"><span class="q-label">Farklılık Türü</span><div class="seg-list">
+        ${btn('farkTip', 'tanim', 'Tanım Farklı (6\'lı Pozisyon Aynı)', 'Miktar farkı yok')}
+        ${btn('farkTip', 'harici', 'Beyan Harici Eşya', '6\'lı pozisyonu beyandan farklı')}
+        ${btn('farkTip', 'belirgin', 'Belirgin Farklı Cins', 'Giriş idaresinde tahlilsiz tespit')}
+        ${btn('farkTip', 'ihrac', 'Serbest Dolaşımdaki İhraç Eşyası', 'Miktar veya cins aykırılığı')}
+      </div></div>`;
+    }
+    if (showRejim) html += `<div class="q-block"><span class="q-label">Transit Rejimi</span><div class="seg-row">${btn('rejim', 'ortak', 'Ortak (T1/T2)')}${btn('rejim', 'ulusal', 'Ulusal (TR)')}</div></div>`;
+    if (showYer) html += `<div class="q-block"><span class="q-label">Tespit Yeri</span><div class="seg-row">${btn('yer', 'varis', 'Varış')}${state.rejim === 'ortak' ? btn('yer', 'transit', 'Transit İd.') : btn('yer', 'cikis', 'Çıkış İd.')}${btn('yer', 'yol', 'Yol Denetimi')}</div></div>`;
+    if (showMuhur) html += `<div class="q-block"><span class="q-label">Mühür ve Kaçakçılık</span><div class="seg-row">${btn('muhur', 'saglam', 'Mühür Sağlam')}${btn('muhur', 'bozuk', 'Bozuk / Şüphe')}</div></div>`;
+    if (showFire) html += `<div class="q-block"><span class="q-label">Ek-11 / Dökme Fire Sınırı</span><div class="seg-row">${btn('fire', 'evet', 'Oran İçinde')}${btn('fire', 'hayir', 'Aşıyor / Yok')}</div></div>`;
+    if (showBelge) html += `<div class="q-block"><span class="q-label">Fatura / Ticari Belgede Var mı?</span><div class="seg-row">${btn('belge', 'evet', 'Evet, Var')}${btn('belge', 'hayir', 'Hayır')}</div></div>`;
+    if (showTur) html += `<div class="q-block"><span class="q-label">Aykırılık Türü</span><div class="seg-list">${btn('tur', 'vergi', 'Vergileri Beyandan Yüksek (235/5-a)')}${btn('tur', 'izin', 'İzin / Lisansa Tabi (235/5-b)')}</div></div>`;
+
+    $('#qSidebar').innerHTML = html;
+  }
+
+  function renderResult() {
+    const d = D();
+    const { rejim, yer, muhur, fire, belge, tur } = state;
+    const rejText = rejim === 'ortak' ? 'Ortak Transit' : 'Ulusal Transit';
+    const yerText = { varis: 'Varış İdaresi', transit: 'Transit İdaresi', cikis: 'Çıkış İdaresi', yol: 'Yol Denetimi' }[yer];
+
+    let title = '', pill = ['', 'İŞLEM'], steps = [], refs = [], calcTarget = null;
+
+    if (d === 'ihrac') {
+      title = 'Serbest Dolaşımdaki İhraç Eşyasında Aykırılık';
+      pill = ['err', 'GK 241/1']; refs = ['GY 242/1']; calcTarget = '241';
+      steps.push(['err', 'Yaptırım', 'Miktar ya da cins bakımından aykırı çıkan ihraç eşyası için, sonradan ihraç edilsin ya da edilmesin GK 241/1 usulsüzlük cezası uygulanır.']);
+    } else if (d === 'belirgin') {
+      title = 'Belirgin Şekilde Farklı Cinste Eşya';
+      pill = ['err', tur === 'vergi' ? 'GK 235/5-a' : 'GK 235/5-b']; refs = ['GY 243/1', 'GK 235/5'];
+      calcTarget = tur === 'vergi' ? '235a' : '235b';
+      steps.push(['', 'Tespit Kapsamı', 'Yalnızca Giriş Gümrük İdaresinde ve tahlil/teknik inceleme gerekmeksizin yapılan tespitlerde uygulanır.']);
+      steps.push(['err', 'Ceza ve Sevk', tur === 'vergi'
+        ? 'Farklı çıkan eşyanın gümrük vergilerinin 2 katı idari para cezası uygulanır, ardından sevkine izin verilir.'
+        : 'Gümrüklenmiş değerin 2 katı idari para cezası uygulanır, ardından sevkine izin verilir.']);
+    } else if (muhur === 'bozuk') {
+      title = 'Mühür Bozuk / Sökülmüş veya Kaçakçılık Şüphesi';
+      pill = ['err', rejim === 'ortak' && d === 'eksik' ? 'GK 235/5-c' : '5607 / GK'];
+      refs = rejim === 'ortak' && d === 'eksik' ? ['GY 240/1-b', 'GY 241/2'] : ['GY 241/2', 'GY 241/3'];
+      if (rejim === 'ortak' && d === 'eksik') {
+        calcTarget = '235c';
+        steps.push(['err', 'Ortak Transitte Eksiklik', 'Orijinal mühür sağlam değilse veya eşyanın değiştirildiği kanaati varsa tahsilat başlatılır ve vergilerin 2 katı (GK 235/5-c) ceza uygulanır.']);
+      }
+      steps.push(['warn', 'Değerlendirme Notu', 'Mühür bozuksa veya kaçakçılık tespiti varsa GY 241/3 kolaylıkları uygulanmaz; fiil 5607 sayılı Kanun kapsamındaysa adli işlem de yürütülür.']);
+    } else if (d === 'tanim') {
+      title = 'Tanım Farklı, 6\'lı Tarife Pozisyonu Aynı';
+      pill = ['warn', 'GK 241/1']; refs = ['GY 241/3-a']; calcTarget = '241';
+      steps.push(['warn', 'Yaptırım', 'Eksiklik veya fazlalık yoksa ve 6\'lı tarife alt pozisyonu aynıysa yalnızca GK 241/1 usulsüzlük cezası uygulanır.']);
+      steps.push(['', 'Hukuki Hatırlatma', 'AYM\'nin 26.03.2026 tarihli (E.2025/269, K.2026/72) iptal kararı nedeniyle yönetmelik kaynaklı 241/1 cezalarında idare görüşünü teyit edin.']);
+    } else if ((d === 'eksik' || d === 'fazla') && fire === 'evet') {
+      title = (d === 'eksik' ? 'Eksiklik' : 'Fazlalık') + ' Doğal Fire Oranı İçinde';
+      pill = ['ok', 'CEZA YOK']; refs = ['GY 241/1', 'Ek-11'];
+      steps.push(['ok', 'Sonuç', 'Fark Ek-11 veya dökme eşya fire oranları içindeyse takibat yapılmaz; işlem varış idaresinin tespit ettiği miktar üzerinden sonuçlandırılır.']);
+    } else if (d === 'eksik') {
+      if (rejim === 'ortak' && yer === 'transit') {
+        title = 'Ortak Transit — Transit İdaresinde Eksiklik';
+        pill = ['ok', 'CEZA YOK']; refs = ['GY 240/3'];
+        steps.push(['', 'İşlem', 'Hareket idaresine uyuşmazlık bildirilir; mevcut eşya ulusal transit beyanı (TR) ile varış idaresine sevk edilir. GK 235/5-c uygulanmaz.']);
+      } else if (rejim === 'ortak') {
+        title = 'Ortak Transit — Eksik Eşya (Mühür Sağlam)';
+        pill = ['ok', 'CEZA YOK']; refs = yer === 'yol' ? ['GY 240/1-a', 'GY 241/4'] : ['GY 240/1-a'];
+        steps.push(['', 'İşlem', 'Eksik miktar üzerinden transit işlemi sonlandırılır ve hareket idaresine "çözümü beklenmeyen" uyuşmazlık bildirilir.']);
+      } else if (yer === 'cikis') {
+        title = 'Ulusal Transit — Çıkış İdaresinde Eksiklik';
+        pill = ['err', 'GK 235/5-c']; refs = ['GY 239/1-c']; calcTarget = '235c';
+        steps.push(['err', 'İşlem', 'Eksik eşyanın vergileri ve vergilerin 2 katı ceza tahsil edilir; ardından aracın çıkışına izin verilir.']);
+      } else {
+        title = 'Ulusal Transit — Eksik Eşya';
+        pill = ['err', 'GK 235/5-c']; refs = yer === 'yol' ? ['GY 239/1-a', 'GY 239/1-b', 'GY 241/4'] : ['GY 239/1-a', 'GY 239/1-b'];
+        calcTarget = '235c';
+        steps.push(['', 'İspat Süresi (28 + 28 Gün)', 'Eksikliğin çıkış yerindeki eksik yüklemeden veya yanlış beyandan kaynaklandığı 28 gün içinde hareket idaresine ispat edilirse ceza uygulanmaz.']);
+        steps.push(['err', 'İspat Edilemezse', 'Vergiler tahsil edilir ve vergilerin 2 katı (GK 235/5-c) idari para cezası uygulanır.']);
+        steps.push(['ok', '3 Gün İçinde Ödeme Kolaylığı', 'Kontrol sonucu girilmeden varış bildiriminden sonraki 3 gün içinde vergi ve ceza ödenirse uyuşmazlık beklenmeden rejim ibra edilir.']);
+      }
+    } else if (d === 'fazla' || d === 'harici') {
+      const isHarici = d === 'harici';
+      if (rejim === 'ortak' && yer === 'transit') {
+        title = 'Ortak Transit — Transit İdaresinde ' + (isHarici ? 'Beyan Harici Eşya' : 'Fazlalık');
+        pill = ['ok', 'CEZA YOK']; refs = ['GY 240/3'];
+        steps.push(['', 'İşlem', 'İlgilisi isterse fazla eşya ulusal transit beyanı (TR) ile varış idaresine sevk edilir. GK 235/5-d uygulanmaz. Belirgin farklı cins varsa GY 243 değerlendirilir.']);
+      } else if (yer === 'cikis') {
+        title = 'Ulusal Transit — Çıkış İdaresinde ' + (isHarici ? 'Beyan Harici Eşya' : 'Fazlalık');
+        pill = isHarici ? ['err', 'GK 235/5-d'] : ['ok', 'CEZA YOK']; refs = ['GY 239/2-b'];
+        if (isHarici) {
+          calcTarget = '235d';
+          steps.push(['', 'Çıkış Engeli', 'Beyan edilen eşya çıkar; beyan harici eşyanın çıkışına izin verilmez. 28 (+28) gün içinde ispat edilmezse GK 235/5-d uygulanır.']);
+        } else {
+          steps.push(['ok', 'Sonuç', 'Fazla eşya beyandakiyle aynıysa sisteme ve refakat belgesine kaydedilerek çıkışa izin verilir.']);
+        }
+      } else {
+        title = `${rejText} — ${isHarici ? 'Beyan Harici Eşya' : 'Fazla Eşya'}`;
+        refs = (isHarici ? ['GY 241/3-b'] : []).concat(rejim === 'ortak' ? ['GY 240/2', 'GY 239/2-a'] : ['GY 239/2-a']);
+        if (yer === 'yol') refs.push('GY 241/4');
+        steps.push(['', 'Geçici Depolama / Antrepo', 'Fazla veya beyan harici eşya geçici depolama yerine ya da antrepoya alınır; diğer eşyanın işlemleri devam edebilir.']);
+        if (belge === 'evet') {
+          pill = ['ok', 'CEZA YOK'];
+          steps.push(['ok', 'Belgeden Anlaşılıyor', 'Fazlalığın yanlış beyandan kaynaklandığı fatura ve ticari belgelerden anlaşıldığı için ispat süresi beklenmeden rejim beyanına izin verilir.']);
+        } else {
+          pill = ['err', 'GK 235/5-d']; calcTarget = '235d';
+          steps.push(['ok', '28 (+28) Gün İçinde İspat', 'Süresinde ispat edilirse fazla eşya için rejim beyanına izin verilir.']);
+          steps.push(['err', 'İspat Edilemezse', 'Fazla eşyanın vergileri kadar ceza (GK 235/5-d) uygulanır ve eşya GK 177–180 uyarınca tasfiyeye tabi tutulur.']);
+        }
+      }
+    }
+
+    const body = steps.map(([cls, tag, text]) => `<div class="step-box ${cls}"><b class="tag">${tag}</b>${text}</div>`).join('');
+    $('#qResult').innerHTML = `
+      <div class="result-head">
+        <div>
+          <h2>${title}</h2>
+          <div class="result-sub">${d === 'ihrac' || d === 'belirgin' ? rejText : `${rejText} · ${yerText}`}</div>
+        </div>
+        <span class="scope ${pill[0]}">${pill[1]}</span>
+      </div>
+      ${body}
+      <div class="legal-bar">
+        <span>Dayanak: ${refs.join(' · ')}</span>
+        <div class="action-pair">
+          <button type="button" class="sec" id="saveDecisionBtn">💾 Geçmişe Kaydet</button>
+          ${calcTarget ? `<button type="button" class="p" id="jumpCalc" data-target="${calcTarget}">Hesaplayıcıya Gönder →</button>` : ''}
+        </div>
+      </div>`;
+
+    $('#saveDecisionBtn').addEventListener('click', function () {
+      saveCurrentDecision(title, pill[1]);
+      this.textContent = '✓ Kaydedildi';
+      setTimeout(() => this.textContent = '💾 Geçmişe Kaydet', 1300);
+    });
+    const jc = $('#jumpCalc');
+    if (jc) jc.addEventListener('click', () => { $('#calcType').value = jc.dataset.target; runCalc(); switchTab('ceza'); });
+  }
+
+  $('#qSidebar').addEventListener('click', e => {
+    const b = e.target.closest('.choice'); if (!b) return;
+    state[b.dataset.k] = b.dataset.v; renderSidebar(); renderResult();
+  });
+
+  // 2. REJİM MATRİSİ
+  const MATRIX = {
+    ortak: [
+      { title: 'Eksik Çıkarsa', ref: 'GY 240/1',
+        items: [
+          '<b>Mühür sağlamsa:</b> Eksik miktar üzerinden işlem sonlandırılır, hareket idaresine "çözümü beklenmeyen" uyuşmazlık bildirilir. Ceza yoktur.',
+          '<b>Mühür bozuk / sökülmüşse:</b> Tahsilat başlatılır ve <b>GK 235/5-c</b> (vergiler + 2 kat ceza) uygulanır.'
+        ],
+        note: 'Transit idaresinde tespit: mevcut eşya TR beyanıyla varışa gider; ceza uygulanmaz (GY 240/3).' },
+      { title: 'Fazla Çıkarsa', ref: 'GY 240/2 · 239/2',
+        items: [
+          'Fazla eşya geçici depolamaya veya antrepoya alınır.',
+          'Fatura ve ticari belgelerden anlaşılırsa doğrudan beyana izin verilir.',
+          'Anlaşılmazsa 28 (+28) gün ispat süresi verilir; ispat yoksa <b>GK 235/5-d</b> (vergiler kadar ceza + tasfiye).'
+        ],
+        note: 'Transit idaresinde tespit: istenirse TR beyanıyla varışa sevk edilir; ceza uygulanmaz (GY 240/3).' },
+      { title: 'Beyan Harici Eşya', ref: 'GY 241/3-b',
+        items: [
+          '<b>Varış ve yol boyu denetimde:</b> 6\'lı pozisyonu farklı eşya fazlalık gibi işlem görür (GY 239/2).',
+          '<b>Transit idaresinde:</b> TR beyanıyla sevk (GY 240/3); belirgin farklı cinsse GY 243 değerlendirilir.'
+        ],
+        note: 'Şart: Mühürler sağlam olmalı ve kaçakçılık şüphesi bulunmamalıdır (GY 241/2–3).' }
+    ],
+    ulusal: [
+      { title: 'Eksik Çıkarsa', ref: 'GY 239/1',
+        items: [
+          'Varış idaresi eksik miktarı hareket idaresine uyuşmazlık olarak bildirir.',
+          '28 (+28) gün içinde eksik yükleme veya yanlış beyan ispat edilirse rejim ibra edilir.',
+          'İspat edilemezse vergiler tahsil edilir + <b>GK 235/5-c</b> (2 kat ceza).'
+        ],
+        note: '3 gün içinde ödeme: Kontrol sonucu girilmeden ödenirse uyuşmazlık beklenmeden ibra edilir (GY 239/1-b).' },
+      { title: 'Fazla Çıkarsa', ref: 'GY 239/2',
+        items: [
+          'Fazla eşya geçici depolamaya veya antrepoya alınır.',
+          'Belgelerden yanlış beyan anlaşılırsa ispat beklenmeden beyana izin verilir.',
+          'Aksi halde 28 (+28) gün ispat; ispat yoksa <b>GK 235/5-d</b> (vergiler kadar ceza + tasfiye).'
+        ],
+        note: 'Çıkış idaresinde aynı cins fazlalık sisteme kaydedilerek çıkarılır (GY 239/2-b).' },
+      { title: 'Beyan Harici Eşya', ref: 'GY 241/3-b · 239/2-b',
+        items: [
+          '<b>Varış ve yol denetimde:</b> Fazlalık hükümleri uygulanır (GY 239/2).',
+          '<b>Çıkış idaresinde:</b> Beyan edilen çıkar, harici eşya alıkonur; 28 (+28) gün ispat yoksa <b>GK 235/5-d</b>.'
+        ],
+        note: 'Mühür sağlam ve kaçakçılık şüphesi yoksa uygulanır (GY 241/2–3).' }
+    ]
+  };
+
+  function renderMatrix(reg) {
+    $('#matrixGrid').innerHTML = MATRIX[reg].map(m => `
+      <div class="card m-card">
+        <div class="m-head"><h3>${m.title}</h3><span class="scope">${m.ref}</span></div>
+        <ul class="m-list">${m.items.map(i => `<li>${i}</li>`).join('')}</ul>
+        <div class="m-note">${m.note}</div>
+      </div>`).join('');
+  }
+  document.querySelectorAll('.reg-btn').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.reg-btn').forEach(x => x.classList.toggle('active', x === b));
+    renderMatrix(b.dataset.reg);
+  }));
+
+  // 3. CEZA HESAPLAYICI
+  function runCalc() {
+    const t = $('#calcType').value;
+    const tax = parseNum($('#inpTax').value), val = parseNum($('#inpVal').value);
+    const fire = parseNum($('#inpFire').value), yr = $('#inpYear').value;
+
+    $('#wrapTax').hidden = (t === '235b' || t === '241');
+    $('#wrapVal').hidden = (t !== '235b');
+    $('#wrapYear').hidden = (t !== '241');
+    $('#wrapFire').hidden = !(t === '235c' || t === '235d');
+
+    const ratio = isNaN(fire) ? 1 : Math.min(Math.max(fire, 0), 100) / 100;
+    const rows = []; let note = '';
+
+    if (t === '241') {
+      const amt = RATES[yr] || 1494;
+      rows.push(['Usulsüzlük Cezası (GK 241/1)', fmtTL(amt)]);
+      rows.push(['Toplam Ödenecek Ceza', fmtTL(amt), true]);
+    } else if (t === '235b') {
+      if (isNaN(val)) rows.push(['Gümrüklenmiş değeri girin', '—']);
+      else { rows.push(['Gümrüklenmiş Değer', fmtTL(val)], ['İdari Para Cezası (2 Kat)', fmtTL(val * 2), true]); }
+    } else if (isNaN(tax)) {
+      rows.push(['Gümrük vergileri tutarını girin', '—']);
+    } else {
+      const base = (t === '235c' || t === '235d') ? tax * ratio : tax;
+      rows.push(['Esas Alınan Vergi Matrahı', fmtTL(base)]);
+      const mult = (t === '235d') ? 1 : 2;
+      rows.push([mult === 1 ? 'İdari Para Cezası (1 Kat)' : 'İdari Para Cezası (2 Kat)', fmtTL(base * mult)]);
+      if (t === '235c') {
+        rows.push(['Tahsil Edilecek Toplam (Vergi + Ceza)', fmtTL(base * 3), true]);
+        note = 'GK 235/5-c uyarınca eksik eşyanın vergileri ayrıca tahsil edilir.';
+      } else if (t === '235d') {
+        rows.push(['Toplam Ceza', fmtTL(base), true]);
+        note = 'GK 235/5-d uyarınca fazla eşya GK 177–180 hükümlerine göre tasfiyeye tabi tutulur.';
+      } else {
+        rows.push(['Toplam Ceza', fmtTL(base * 2), true]);
+      }
+    }
+
+    $('#calcOutput').innerHTML = rows.map(r => `<tr${r[2] ? ' class="grand"' : ''}><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+    const noteEl = $('#calcNote');
+    if (note) { noteEl.style.display = 'block'; noteEl.innerHTML = `<b class="tag">Tahakkuk Notu</b>${note}`; }
+    else noteEl.style.display = 'none';
+  }
+  ['calcType', 'inpTax', 'inpVal', 'inpFire', 'inpYear'].forEach(id => $('#' + id).addEventListener('input', runCalc));
+
+  updateRatePanel('2026');
+  renderRecentList();
+  renderSidebar();
+  renderResult();
+  renderMatrix('ortak');
+  runCalc();
+})();
+</script>
+</body>
+</html>
