@@ -1,0 +1,141 @@
+<!-- ============================================================
+   ulastirma  sayfasi
+   Bu dosya yalnizca icerigi icerir; index.html penceresine yukler.
+   Direkt acarsan stil uygulanmayabilir - index.html ile kullanin.
+   ============================================================ -->
+
+          <h2>Ulaştırma</h2>
+          <div class="tabs">
+            <button class="tab-btn active" onclick="openTab('sorgulamalar')">Sorgulamalar</button>
+            <button class="tab-btn" onclick="openTab('cezalar')">Cezalar</button>
+            <button class="tab-btn" onclick="openTab('boyut_agirlik')">Araçların Boyutları ve Ağırlıkları</button> 
+          </div>
+
+          <div id="sorgulamalar" class="tab-content active">
+            <div class="search-box">
+              <input type="text" id="sorguSearch" placeholder="Araç, yetki belgesi, lisans ara...">
+            </div>
+            <div class="link-grid-vertical">
+              <a href="https://www.turkiye.gov.tr/ulastirma-ticari-arac-sorgulama" target="_blank" class="link-card-vertical">
+                <h3>Araç Yetki Belgesi Sorgulama</h3>
+                <p>Ticari araç yetki belgesi sorgulama (e-Devlet)</p>
+                <div class="url">https://www.turkiye.gov.tr/ulastirma-ticari-arac-sorgulama</div>
+              </a>
+              <a href="http://portaleski.gumruk.gov.tr/UNET/Default.aspx" target="_blank" class="link-card-vertical">
+                <h3>Araç Yetki Belgesi Sorgulama (Bakanlık Sistemi)</h3>
+                <p>Bakanlık sistemi çökmüş</p>
+                <div class="url">http://portaleski.gumruk.gov.tr/UNET/Default.aspx</div>
+              </a>
+              <a href="https://www.turkiye.gov.tr/belge-dogrulama" target="_blank" class="link-card-vertical">
+                <h3>Özel Yük Taşıma Belgesi Sorgulama</h3>
+                <p>Özel yük taşıma izin belgesi doğrulama</p>
+                <div class="url">https://www.turkiye.gov.tr/belge-dogrulama</div>
+              </a>
+              <a href="https://online.gtb.gov.tr/MuhafazaEntegrasyon/" target="_blank" class="link-card-vertical">
+                <h3>T.C./Vergi No Araç Sorgulama</h3>
+                <p>Gümrük entegrasyon sistemi üzerinden araç sorgulama</p>
+                <div class="url">https://online.gtb.gov.tr/MuhafazaEntegrasyon/</div>
+              </a>
+              <a href="https://eds.itf-oecd.org/" target="_blank" class="link-card-vertical">
+                <h3>ECMT (Ubak) Memur Sorgulama Ekranı</h3>
+                <p>ECMT çok taraflı taşıma lisansları</p>
+                <div class="url">https://eds.itf-oecd.org/</div>
+              </a>
+              <a href="https://countrylicences.itf-oecd.org/edi/report-license" target="_blank" class="link-card-vertical">
+                <h3>Ubak Sorgulama</h3>
+                <p>Uluslararası taşımacılık lisansları (ITF-OECD)</p>
+                <div class="url">https://countrylicences.itf-oecd.org/edi/report-license</div>
+              </a>
+            </div>
+          </div>
+
+          <div id="cezalar" class="tab-content">
+            <div class="search-box">
+              <input type="text" id="cezaSearch" placeholder="Bent, kabahat, ceza miktarı ara...">
+            </div>
+            <div class="ceza-info">
+              <p><strong>4925 sayılı Karayolu Taşıma Kanunu (KTK), 655 sayılı KHK ve ilgili Yönetmeliklere göre</strong> Gümrük Memurları, Muhafaza ve Muayene Memurları ile Amirlerinin ceza kesme yetkisi ve uyguladıkları idari para cezaları tablosu aşağıdadır.</p>
+              <p>Bu yetki, <strong>KTK'nın 27. maddesi</strong> ve <strong>655 sayılı Ulaştırma ve Altyapı Alanına İlişkin Bazı Düzenlemeler Hakkında KHK'nın 28. maddesi</strong> ile belirlenmiştir. Gümrük teşkilatı, özellikle sınır kapılarındaki (kara, deniz, hava, demiryolu) uluslararası taşımacılık denetiminde önemli rol oynar.</p>
+              <p>Aşağıdaki tablo, gümrük idarelerince en sık kesilen ve <strong>KTK 26. maddesinde yer alan idari para cezalarının özetini</strong> içermektedir.</p>
+              <p class="text-warning"><strong>NOT:</strong> Ceza miktarları her yıl yeniden değerleme oranı ile güncellenir. Güncel kesin tutarlar için <strong>Ticaret Bakanlığı</strong> ve <strong>Ulaştırma ve Altyapı Bakanlığı</strong> duyurularını kontrol ediniz.</p>
+            </div>
+            <table id="cezaTable">
+              <thead>
+                <tr>
+                  <th>Bent</th>
+                  <th>Kabahat</th>
+                  <th>Ceza Miktarı (Türk Lirası)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="bent">a</td><td>Yetki belgesi almadan veya kapsam dışı faaliyet.</td><td>17.000 TL - 170.000 TL</td></tr>
+                <tr><td class="bent">a</td><td>Yetki belgesi olduğu halde taşıtını belgeye kaydettirmeden kullanma.</td><td>8.500 TL - 85.000 TL</td></tr>
+                <tr><td class="bent">b</td><td>5. maddenin 5. fıkrasına aykırı davranan taşımacılar.</td><td>8.500 TL - 85.000 TL</td></tr>
+                <tr><td class="bent">c</td><td>Taşıma hizmetini yapmaktan kaçınma (5/6. fıkra aykırılığı).</td><td>8.500 TL - 85.000 TL</td></tr>
+                <tr><td class="bent">ç</td><td>Bir taşımacının diğerinin taşıma faaliyetini engellemesi (5/7. fıkra aykırılığı).</td><td>25.000 TL - 250.000 TL</td></tr>
+                <tr><td class="bent">d</td><td>6. maddenin 1. fıkrasına aykırı davranma.</td><td>8.500 TL - 85.000 TL</td></tr>
+                <tr><td class="bent">d</td><td>6. maddenin 3. ve 4. fıkralarına aykırı davranma.</td><td>5.000 TL - 50.000 TL</td></tr>
+                <tr><td class="bent">e</td><td>7. maddenin 1. fıkrasına aykırı davranan yolcu taşımacıları.</td><td>17.000 TL - 170.000 TL</td></tr>
+                <tr><td class="bent">e</td><td>7. maddenin 2. fıkrasına aykırı davranan taşımacılar.</td><td>8.500 TL - 85.000 TL</td></tr>
+                <tr><td class="bent">e</td><td>7. maddenin 6. fıkrasına aykırı davranan taşımacılar.</td><td>5.000 TL - 50.000 TL</td></tr>
+                <tr><td class="bent">f</td><td>10. maddeye aykırı davranan acente ve taşıma işleri komisyoncuları.</td><td>25.000 TL - 250.000 TL</td></tr>
+                <tr><td class="bent">g</td><td>Ücret ve zaman tarifesi düzenlememe veya tarifeye uymama (11. madde).</td><td>8.500 TL - 85.000 TL</td></tr>
+                <tr><td class="bent">ğ</td><td>Değişik ücret ve zaman tarifeleri uygulama (11. madde).</td><td>8.500 TL - 85.000 TL</td></tr>
+                <tr><td class="bent">h</td><td>Ücret ve zaman tarifelerini görülebilecek şekilde bulundurmama (11. madde).</td><td>3.500 TL - 35.000 TL</td></tr>
+                <tr><td class="bent">ı</td><td>Yabancı plakalı taşıtların kural dışı taşıma yapmaları (4 alt bent dahil).</td><td>5.000 TL - 500.000 TL</td></tr>
+                <tr><td class="bent">i</td><td>14. maddeye aykırı davranma.</td><td>8.500 TL - 85.000 TL</td></tr>
+                <tr><td class="bent">j</td><td>Terminal/ara duraktan yolcu indirip bindirme (32. madde).</td><td>5.000 TL - 50.000 TL</td></tr>
+                <tr><td class="bent">k</td><td>Mesleki yeterlilik belgesi olmadan faaliyet gösteren işletmeciler (5. madde).</td><td>8.500 TL - 85.000 TL</td></tr>
+                <tr><td class="bent">l</td><td>Belgesiz taşıt kullanan şoförler (5. madde).</td><td>3.500 TL - 35.000 TL</td></tr>
+                <tr><td class="bent">l</td><td>Belgesiz şoför çalıştıran işletmeciler (5. madde).</td><td>8.500 TL - 85.000 TL</td></tr>
+                <tr><td class="bent">m</td><td>Denetim için gereken bilgi/belgeleri ibraz etmeme (27. madde).</td><td>3.000 TL - 30.000 TL</td></tr>
+              </tbody>
+            </table>
+            <div class="ceza-info" style="margin-top: 20px;">
+              <p><strong>Uygulamaya Dair Önemli Hükümler</strong></p>
+              <p>· <strong>Tekrar Cezası Sınırlaması (48 Saat / 3 Ay):</strong> (a), (b), (f), (h) ve (l) bentlerine göre ceza verilenler hakkında 48 saat geçmeden; (k) bendine göre ceza verilenler hakkında 3 ay geçmeden aynı kabahat için tekrar ceza verilmez.</p>
+              <p>· <strong>Mükerrerlik Artırımı:</strong> (b), (c), (ç), (f), (g), (h) ve (k) bentlerinde belirtilen fiillerin, aynı takvim yılı içinde üçüncü ve müteakip tekrarında ceza bir kat artırılarak verilir.</p>
+              <p>· <strong>Yabancı Plakalı Taşıtlar:</strong> Cezalar, tebligat şartı aranmaksızın sürücü bilgilendirilerek tahsil edilir ve ceza ödenmeden taşıtın ülkeyi terk etmesine izin verilmez.</p>
+            </div>
+          </div>
+          
+          <div id="boyut_agirlik" class="tab-content">
+            <h3>Araçların Boyutları ve Ağırlıkları</h3>
+            <p>
+              Gümrükler Genel Müdürlüğü’nün **2012/04 sayılı Genelgesinin 17. maddesine istinaden** Karayolları Trafik Yönetmeliği’nin **128. Maddesi** Karayollarında seyreden araçların yüklü ve yüksüz olarak uyacakları boyutların ve bu araçların karayolu yapısına zarar vermeden güvenle seyredebilecekleri ağırlıkların aşağıda belirtilen şartlara uygun olduğunun **denetlenmesi zorunludur.**
+            </p>
+            <table style="width: 100%; margin-top: 20px; margin-bottom: 20px;">
+              <thead>
+                <tr>
+                  <th style="width: 70%; background-color: rgba(0, 246, 210, 0.1);">Araç Tipi ve Durumu</th>
+                  <th style="width: 15%; background-color: rgba(0, 246, 210, 0.1);">Toplam Ağırlık (Ton)</th>
+                  <th style="width: 15%; background-color: rgba(0, 246, 210, 0.1);">(%5 Toleranslı Maksimum Kg)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>İki dingilli motorlu araçlar ve römorklarda</td><td>18 ton</td><td>18900</td></tr>
+                <tr>
+                  <td>Üç dingilli motorlu araçlarda (<small>Tahrikli dingilin, çift lastikle ve havalı süspansiyon sistemi ile veya 97/27/AT Yönetmeliğinde tanımlandığı gibi eşdeğer kabul edilen bir süspansiyon sistemi ile donatılmış olduğu veya her bir tahrikli dingilin çift lastikli olduğu ve her bir dingilin azami ağırlığının 9,5 tonu aşmadığı durumlarda 26 tondur.*</small>)</td>
+                  <td>25 ton<br/>(26 ton*)</td>
+                  <td>26250<br/>(27300)</td>
+                </tr>
+                <tr><td>Üç dingilli yarı römorklu araçlarla mafsallı otobüslerde</td><td>28 ton</td><td>29400</td></tr>
+                <tr><td>Dört dingilli motorlu araçlarda</td><td>32 ton</td><td>33600</td></tr>
+                <tr><td>Dört dingilli römorklu ve yarı römorklu araçlarda</td><td>36 ton</td><td>37800</td></tr>
+                <tr><td>Dört dingilli yarı römorklu araçlarda yarı römork dingil grubu ağırlığı 20 ton olan araçlarda</td><td>38 ton</td><td>39900</td></tr>
+                <tr><td>Beş veya daha çok dingilli yarı römorklu veya römorklu katarlarda</td><td>40 ton</td><td>42000</td></tr>
+                <tr><td>40 ft. boyutunda ISO Konteyner taşıyan iki veya üç dingilli yarı-römorka sahip üç dingilli motorlu araçlarda</td><td>44 ton</td><td>46200</td></tr>
+              </tbody>
+            </table>
+            <div class="link-grid" style="margin-top: 0;">
+              <a class="link-card" href="https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/main/t%C4%B1r%20i%C5%9Flemleri%20seri%20no%201%20EK-1.pdf" target="_blank" download>
+                <div>
+                  <h3>Tır İşlemleri Seri No 1 EK-1.pdf</h3>
+                  <p>TIR Karnesi EK-1 Aç (PDF)</p>
+                </div>
+              </a>
+            </div>
+            
+          </div>
+          
+        <

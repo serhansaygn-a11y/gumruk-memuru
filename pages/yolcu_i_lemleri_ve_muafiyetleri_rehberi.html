@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yolcu Muafiyetleri · Taşıt-Yolcu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* Utilitarian · Technical reference guide · Compact answer-first hero · Logical legislation -> Ek-9(A) -> Ek-9(B) -> Tax -> Rules -> 21 FAQ · Plus Jakarta Sans + JetBrains Mono · Crisp white #FFFFFF + slate #F4F6F8 + navy #0D1B2A band + cobalt #1E3A8A · 0px radius · Inline 430€/150€/54.258 TL metrics · Full-bleed dark summary band · Vertical bar SVG chart */
+
+  :root {
+    --paper: #071018;
+    --surface: #0d1722;
+    --band-bg: #101c2b;
+    --band-ink: #eef8fb;
+    --band-mute: #9fb0c2;
+    --ink: #eef8fb;
+    --ink2: #d7e4ea;
+    --mute: #91a1b8;
+    --hair: rgba(255,255,255,.14);
+    --accent: #00f6d2;
+    --accent-text: #00dbc4;
+    --accent-2: #f5b942;
+    --accent-2-text: #f7c95d;
+    --pad-x: clamp(16px, 4vw, 52px);
+  }
+
+  html[data-theme="light"] {
+    --paper: #eaf7fa;
+    --surface: #f5fbfc;
+    --band-bg: #0f5963;
+    --band-ink: #f7ffff;
+    --band-mute: #c9e5e7;
+    --ink: #123047;
+    --ink2: #29475b;
+    --mute: #607c88;
+    --hair: rgba(15,118,110,.18);
+    --accent: #008f8a;
+    --accent-text: #0f766e;
+    --accent-2: #b45309;
+    --accent-2-text: #92400e;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    padding: 68px var(--pad-x) 92px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+    background: radial-gradient(circle at 10% 0%, rgba(0,246,210,.08), transparent 30%), var(--paper);
+    min-height: 100vh;
+  }
+
+  .panel-strip {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 26px;
+    padding: 11px 14px;
+    border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--hair));
+    border-radius: 13px;
+    color: var(--mute);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
+    box-shadow: 0 10px 28px rgba(0,0,0,.16);
+    font-size: 11px;
+  }
+
+  .panel-strip strong { color: var(--accent); font-size: 13px; }
+
+  .panel-strip a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .panel-strip a:hover { text-decoration: underline; }
+
+  @media screen and (max-width: 560px) {
+    .panel-strip { align-items: flex-start; flex-direction: column; }
+  }
+
+  header, main {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  h1, h2, h3 {
+    margin: 0;
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: pretty;
+  }
+
+  h1 {
+    grid-column: 1 / -1;
+    font-size: clamp(36px, 4.5vw, 52px);
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+  }
+
+  h2 {
+    font-size: clamp(24px, 2.6vw, 32px);
+    line-height: 1.2;
+    margin-bottom: 16px;
+  }
+
+  h3 {
+    font-size: 18px;
+    line-height: 1.35;
+    margin-bottom: 8px;
+    color: var(--accent-text);
+  }
+
+  p {
+    margin: 0 0 16px;
+    color: var(--ink2);
+    max-width: 68ch;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  .deck {
+    grid-column: 1 / 10;
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--mute);
+    margin-top: 16px;
+    margin-bottom: 28px;
+    max-width: 68ch;
+  }
+
+  .hero-metrics {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+    padding: 20px 0;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--hair);
+  }
+
+  .metric-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: 600;
+    color: var(--accent-text);
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .metric-lbl {
+    font-size: 14px;
+    color: var(--mute);
+    margin-top: 6px;
+    line-height: 1.4;
+  }
+
+  .sec {
+    grid-column: 1 / -1;
+    margin-top: 64px;
+    padding-top: 28px;
+    border-top: 1px solid var(--hair);
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+
+  .sec-head {
+    grid-column: 1 / -1;
+    margin-bottom: 20px;
+  }
+
+  .split-left {
+    grid-column: 1 / 5;
+  }
+
+  .split-right {
+    grid-column: 5 / -1;
+  }
+
+  .full-span {
+    grid-column: 1 / -1;
+  }
+
+  .col-2 {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 36px;
+  }
+
+  .col-3 {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 28px;
+  }
+
+  .col-item {
+    border-top: 1px solid var(--hair);
+    padding-top: 14px;
+  }
+
+  ul, ol {
+    margin: 0 0 16px;
+    padding-left: 20px;
+    color: var(--ink2);
+    max-width: 68ch;
+  }
+
+  li {
+    margin-bottom: 8px;
+  }
+
+  li:last-child {
+    margin-bottom: 0;
+  }
+
+  strong {
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .mono-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--accent-text);
+    white-space: nowrap;
+  }
+
+  .table-wrap {
+    grid-column: 1 / -1;
+    overflow: visible;
+    margin-top: 8px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+    color: var(--mute);
+    padding: 10px 12px;
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--hair);
+    color: var(--ink2);
+    vertical-align: top;
+  }
+
+  td.num, th.num {
+    font-family: 'JetBrains Mono', monospace;
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--accent-text);
+  }
+
+  .band {
+    grid-column: 1 / -1;
+    margin-top: 64px;
+    margin-inline: calc(-1 * var(--pad-x));
+    padding: 44px var(--pad-x);
+    background: var(--band-bg);
+    color: var(--band-ink);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .band h2, .band h3, .band strong {
+    color: var(--band-ink);
+  }
+
+  .band p, .band li {
+    color: var(--band-mute);
+  }
+
+  .band-grid {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px 32px;
+    margin-top: 12px;
+  }
+
+  .band-item {
+    border-top: 1px solid #334155;
+    padding-top: 14px;
+  }
+
+  figure {
+    grid-column: 1 / -1;
+    margin: 24px 0 8px;
+  }
+
+  .fig-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  figcaption {
+    font-size: 13px;
+    color: var(--mute);
+    margin-top: 10px;
+  }
+
+  .bar-group {
+    transition: opacity 0.15s ease;
+  }
+
+  svg:hover .bar-group:not(:hover) {
+    opacity: 0.55;
+  }
+
+  .faq-list {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 36px;
+    counter-reset: faq;
+  }
+
+  .faq-item {
+    border-top: 1px solid var(--hair);
+    padding-top: 14px;
+    break-inside: avoid;
+  }
+
+  .faq-q {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .faq-a {
+    font-size: 15px;
+    color: var(--ink2);
+    line-height: 1.55;
+  }
+
+  .pull-quote {
+    grid-column: 1 / 11;
+    border-left: 3px solid var(--accent);
+    padding-left: 20px;
+    margin: 16px 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  @media screen and (max-width: 900px) {
+    .hero-metrics, .col-3, .band-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .split-left, .split-right, .deck {
+      grid-column: 1 / -1;
+    }
+    .col-2, .faq-list {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media screen and (max-width: 720px) {
+    .hero-metrics, .col-3, .band-grid {
+      grid-template-columns: 1fr;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+  }
+
+  @media print {
+    @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+    :root { --pad-x: 4mm; }
+    html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+    *:not(.img-wrap) { overflow: visible !important; }
+    * { white-space: normal !important; }
+    section, .sec, .sec-s { margin-top: 32px !important; }
+    table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+    thead { display: table-header-group; }
+    tfoot { display: table-row-group; }
+    th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+    img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+    pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+    tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+    h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+    p { orphans: 3; widows: 3; }
+    main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+    .band-grid, .faq-list, .col-2, .col-3, .hero-metrics { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="panel-strip">
+  <strong>🚗 Taşıt-Yolcu · Yolcu Muafiyetleri</strong>
+  <span>Yolcu işlemleri ve gümrük muafiyetleri rehberi</span>
+  <a href="index.html" target="_top" rel="noopener">← Panele Dön</a>
+</div>
+
+<header>
+  <h1>Yolcu İşlemleri ve Gümrük Muafiyetleri Rehberi</h1>
+  <p class="deck">
+    4458 sayılı Gümrük Kanunu (m. 167 ve 235/3), 2009/15481 sayılı Karar (m. 58–64 ve Ek-9), 2011/39, 2014/2, 2020/7 sayılı Genelgeler ve Gümrüksüz Satış Mağazaları Yönetmeliği (m. 11–12) çerçevesinde yolcu beraberi kişisel eşya, hediyelik eşya, tek ve maktu vergi oranları ile 21 sıkça sorulan soru. Hazırlayan: Sevda BİLGİLİ, Muayene Memuru.
+  </p>
+
+  <div class="hero-metrics">
+    <div>
+      <div class="metric-val">430 Avro</div>
+      <div class="metric-lbl">Genel yolcu beraberi hediyelik eşya muafiyet limiti</div>
+    </div>
+    <div>
+      <div class="metric-val">150 Avro</div>
+      <div class="metric-lbl">15 yaşından küçük yolcular için hediyelik eşya limiti</div>
+    </div>
+    <div>
+      <div class="metric-val">54.258 TL</div>
+      <div class="metric-lbl">2026 yılı itibarıyla telefon kullanım izin harcı (3 yılda 1 adet)</div>
+    </div>
+    <div>
+      <div class="metric-val">1.500 Avro</div>
+      <div class="metric-lbl">Tek ve maktu vergi (%30 / %60) için üst kıymet sınırı</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="sec">
+    <div class="split-left">
+      <h2>Yolcu Tanımı, Kapsamı ve Yolcu Sayılmayanlar</h2>
+      <p>Artan uluslararası seyahatlerle birlikte gümrük birimlerinin denetim sorumluluğu ve yolcuların hak ile yükümlülüklerinin doğru uygulanması büyük önem taşımaktadır.</p>
+    </div>
+    <div class="split-right">
+      <ul>
+        <li><strong>Yolcu:</strong> Ticaret, memuriyet, tahsil, ziyaret, tedavi veya turizm gibi amaçlarla kara, demir, deniz veya hava yoluyla Türkiye Gümrük Bölgesine kısa veya uzun süreli gelen yabancı ülkede oturan Türkler ve yabancılar ile yabancı ülkeden kesin veya geçici dönen ya da yurt dışına giden Türkiye'de oturan Türkler ve yabancılardır.</li>
+        <li><strong>Yolcu beraberi eşya:</strong> Yolcunun beraberinde getirdiği, ticari miktar ve mahiyet arz etmeyen eşyadır.</li>
+        <li><strong>Kişisel eşya:</strong> Gerçek kişinin kendi kullanımına mahsus, gayri ticari nitelikteki eşyayı ifade eder. Ek-9 liste kapsamındaki kişisel eşya kıymetine bakılmaksızın belirtilen miktarla sınırlı olarak muafen getirilebilir.</li>
+        <li><strong>Yurt dışında kalış süresi:</strong> Muafiyet uygulanması için gelinen ülkede geçirilen süreye ilişkin bir sınır bulunmamaktadır; ancak kara hudut kapısından giriş yapan yolcular muafiyetten ayda en fazla <span class="mono-val">10 defa</span> yararlanabilir.</li>
+        <li><strong>Yolcu sayılmayanlar:</strong> Nakil vasıtaları sürücüleri ve hizmetlileri yolcu sayılmaz ve yolcu beraberi eşya muafiyetinden yararlandırılmaz. Ancak girişte sınır kapısı mağazalarından <strong>1 karton</strong> sigara, en fazla <strong>1 litrelik 1 adet</strong> alkollü içki, en fazla <strong>120 ml'lik 1 adet</strong> parfüm, <strong>1 adet</strong> kozmetik ürün ve en fazla <strong>1 kg</strong> çikolata veya şekerden mamul yiyecek satın alabilirler (kara hudut kapısından çıkış yapanlar dönüşte ayda en fazla <span class="mono-val">10 defa</span>).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Ek-9 (A) Bölümü: Yalnızca Yolcu Beraberinde Getirilebilen Tüketim Maddeleri</h2>
+      <p>Tütün ve alkollü ürünler, kozmetik ve gıda ürünleri yalnızca yolcu beraberinde olmak kaydıyla gümrük vergilerinden muaftır. 18 yaşın altındaki yolcular tütün ve alkollü ürün muafiyetinden yararlanamaz.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Kategori</th>
+            <th>Eşya Türü</th>
+            <th class="num">Muafiyet Miktarı</th>
+            <th>Özel Koşul ve Açıklama</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tütün</td>
+            <td>Sigaralar</td>
+            <td class="num">600 adet</td>
+            <td>400 adet + 2011/39 sayılı Genelge ile 200 adet ilave</td>
+          </tr>
+          <tr>
+            <td>Tütün</td>
+            <td>Sigarillolar</td>
+            <td class="num">100 adet</td>
+            <td>Her biri 3 gramdan ağır olmayan purolar</td>
+          </tr>
+          <tr>
+            <td>Tütün</td>
+            <td>Puro</td>
+            <td class="num">50 adet</td>
+            <td>18 yaş üstü yolcular için geçerlidir</td>
+          </tr>
+          <tr>
+            <td>Tütün</td>
+            <td>Kıyılmış tütün / Pipo tütünü</td>
+            <td class="num">250 gr + 250 gr</td>
+            <td>Kıyılmış tütün 200 yaprak sigara kağıdı ile birlikte</td>
+          </tr>
+          <tr>
+            <td>E-Sigara</td>
+            <td>Isıtılan tütün veya likit/cihaz</td>
+            <td class="num">200 ad. / 30 ml / 3 ad.</td>
+            <td>Kullanılmakta olan 1 elektronik cihaza; 200 ısıtılan tütün veya 30 ml kartuş/solüsyon veya 3 tek kullanımlık e-sigara</td>
+          </tr>
+          <tr>
+            <td>Alkol</td>
+            <td>Alkol derecesi %22 üzeri içkiler</td>
+            <td class="num">1 litre</td>
+            <td>En fazla 3 litre toplam alkollü ürün sınırına tabidir</td>
+          </tr>
+          <tr>
+            <td>Alkol</td>
+            <td>Alkol derecesi %22 ve altı içkiler</td>
+            <td class="num">2 litre</td>
+            <td>18 yaş altı yolcular yararlanamaz</td>
+          </tr>
+          <tr>
+            <td>Kozmetik</td>
+            <td>Kolonya, parfüm, lavanta, esans, losyon</td>
+            <td class="num">600 ml</td>
+            <td>Ek olarak 5 adet cilt bakım ürünü ve makyaj malzemesi</td>
+          </tr>
+          <tr>
+            <td>Gıda</td>
+            <td>Çay, hazır kahve, kahve, çikolata, şekerleme</td>
+            <td class="num">1 kg x 5 (5 kg)</td>
+            <td>2011/39 Genelge ile çikolata ve şekerleme hakkının tamamı (2 kg) sadece birisi için kullanılabilir</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Ek-9 (B) Bölümü: Gelişten 1 Ay Önce veya 3 Ay Sonra da Getirilebilen Eşya</h2>
+      <p>Listenin (B) bölümünde yer alan kişisel eşya yolcu beraberinde ya da yolcunun gelişinden <strong>1 ay önce veya 3 ay sonra</strong> getirilebilir. Mücbir sebep ve beklenmeyen hal durumunda Gümrük ve Dış Ticaret Bölge Müdürlüğünce bir defaya mahsus en fazla <strong>6 aya kadar</strong> süre uzatımı yapılabilir. Kargo/posta yoluyla gelen bu eşyada 30 kg ağırlık veya kıymet limiti bulunmaz ve vergi alınmaz (pasaport ile gümrüğe veya yetkili hızlı kargo firmasına başvuru gerekir).</p>
+    </div>
+
+    <div class="col-3">
+      <div class="col-item">
+        <h3>a) Giyim ve Yolculuk Eşyası</h3>
+        <ul>
+          <li>Yolcunun giyinip kuşanmasına mahsus eşya.</li>
+          <li>Yolcunun yaşantısına mahsus eşya ile seyahat eşyası.</li>
+        </ul>
+      </div>
+
+      <div class="col-item">
+        <h3>b) Elektronik ve Dijital Eşya</h3>
+        <ul>
+          <li>LCD/plazma ayrımı olmaksızın 1 adet renkli TV (55 ekran ve daha düşük).</li>
+          <li>1 video kamera (10 boş kaset ile) ve 1 fotoğraf makinesi (hafıza kartı veya 5 film ile).</li>
+          <li>1 GPS yön bulma cihazı; 1 dizüstü bilgisayar veya PC, aksam ve parçaları (flash bellek, harici disk dahil).</li>
+          <li>1 radyo veya radyo-teyp; 1 ses/görüntü kaydedici-oynatıcı ve toplam en fazla 10 plak, teyp kaseti, CD, VCD, DVD.</li>
+          <li>1 kasetli/oyun kartlı elektronik oyun aleti.</li>
+          <li>TV, müzik, video özellikli olanlar dahil GSM-Cep telefonu (kimlik numarasına kayıtlı hatlarla 3 takvim yılında 1 adet).</li>
+        </ul>
+      </div>
+
+      <div class="col-item">
+        <h3>c) Müzik Aletleri</h3>
+        <ul>
+          <li>Elde taşınabilir müzik aletlerinden birer adet olmak üzere en çok <span class="mono-val">3 adet</span>.</li>
+        </ul>
+        <h3 style="margin-top: 20px;">e) Mutfak Eşyası</h3>
+        <ul>
+          <li>Yolculuk esnasında kullanılacak mutfak aletleri ile birer adet olmak üzere küçük ev aletleri.</li>
+        </ul>
+      </div>
+
+      <div class="col-item">
+        <h3>ç) Spor ve Oyun Aletleri</h3>
+        <ul>
+          <li>1 kamp çadırı, 1 dalgıç takımı, 1 motorsuz şişirme bot, 1 yelken tertibatlı sörf, 1 çift yüzme paleti.</li>
+          <li>Golf malzemesi (golf arabası hariç).</li>
+          <li>Tek başına kullanabileceği birer adet diğer spor alet ve giysileri (paraşüt ve kayak takımı dahil; <strong>deniz motosikleti ve motorlu deniz kızağı hariç</strong>).</li>
+        </ul>
+      </div>
+
+      <div class="col-item">
+        <h3>d) Sağlık Cihazları</h3>
+        <ul>
+          <li>Hasta yolcuya ait yatak.</li>
+          <li>Maluller için hareket ettirici tertibatı bulunan motorlu veya motorsuz koltuk.</li>
+          <li>Şahsi tedavide kullanılan ilaçlar (sağlık raporu veya reçete ibrazıyla kalış süresine uygun makul miktar).</li>
+          <li>Kişinin kullanımına mahsus tıbbi cihazlar, gaz maskesi, koruyucu elbise.</li>
+        </ul>
+      </div>
+
+      <div class="col-item">
+        <h3>f) Diğer Kişisel Eşyalar</h3>
+        <ul>
+          <li>Hac ve umreden gelenlerin beraberinde veya posta/kargoyla getirdiği Bakanlık ve Diyanet'in belirlediği miktarda hurma ve zemzem suyu.</li>
+          <li>Çocuk yolcuya mahsus 1 çocuk arabası ve oyuncaklar; 1 ütü; 1 bisiklet.</li>
+          <li>Gece görüş dürbün/gözlük ve keskin nişancı dürbünleri hariç 1 el dürbünü.</li>
+          <li>Araçla yolculukta araca ve sürücüye mahsus akü şarj cihazı, akülü süpürge, akülü buzluk vb.; kişisel kitap ve basılı yayınlar.</li>
+          <li>Yolcu beraberinde toplam 2 adet kedi, köpek, kuş veya 10 akvaryum balığı (veteriner sağlık raporu, orijin/aşı belgesi, kimlik/eşgal belgesi ve veteriner kontrolü şartıyla).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Hediyelik Eşya Muafiyeti ve Tek-Maktu Vergi Oranları</h2>
+      <p>Transit yolcular hariç, gayri ticari nitelikte kişisel kullanım veya hediye amaçlı eşyada genel muafiyet <strong>430 Avro</strong> (15 yaşından küçükler için <strong>150 Avro</strong>) olarak uygulanır. Kıymeti bu sınırları aşan ancak <strong>1.500 Avro'yu geçmeyen</strong> eşyada muafiyet tutarı düşüldükten sonra kalan kısma tek ve maktu vergi uygulanır; 1.500 Avro'yu aşan eşyada ise yürürlükteki ithalat vergisi oranları geçerlidir.</p>
+    </div>
+
+    <figure>
+      <div class="fig-title">ÖTV (IV) sayılı liste kapsamındaki eşyada tek ve maktu vergi oranı %80'e ulaşır</div>
+      <svg viewBox="0 0 680 390" width="100%" role="img" aria-label="Tek ve Maktu Vergi Oranları Grafiği">
+        <line x1="90" y1="310" x2="640" y2="310" stroke="#CBD5E1" stroke-width="1"/>
+        <line x1="90" y1="245" x2="640" y2="245" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="90" y1="180" x2="640" y2="180" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="90" y1="115" x2="640" y2="115" stroke="#E2E8F0" stroke-width="1"/>
+        <line x1="90" y1="50" x2="640" y2="50" stroke="#E2E8F0" stroke-width="1"/>
+
+        <text x="76" y="315" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">0%</text>
+        <text x="76" y="250" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">20%</text>
+        <text x="76" y="185" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">40%</text>
+        <text x="76" y="120" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">60%</text>
+        <text x="76" y="55" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="13" fill="#475569">80%</text>
+
+        <g class="bar-group">
+          <title>AB ülkelerinden doğrudan gelen eşya: %30</title>
+          <rect x="130" y="212.5" width="84" height="97.5" fill="#1D4ED8"/>
+          <text x="172" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="#1E3A8A">%30</text>
+          <text x="172" y="336" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#1E293B">AB Ülkeleri</text>
+        </g>
+
+        <g class="bar-group">
+          <title>AB ülkeleri + 4760 sayılı ÖTV (IV) liste: %50</title>
+          <rect x="265" y="147.5" width="84" height="162.5" fill="#1E40AF"/>
+          <text x="307" y="135" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="#1E3A8A">%50</text>
+          <text x="307" y="336" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#1E293B">AB + ÖTV (IV)</text>
+        </g>
+
+        <g class="bar-group">
+          <title>Diğer ülkelerden gelen eşya: %60</title>
+          <rect x="400" y="115" width="84" height="195" fill="#B45309"/>
+          <text x="442" y="102" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="#78350F">%60</text>
+          <text x="442" y="336" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Diğer Ülkeler</text>
+        </g>
+
+        <g class="bar-group">
+          <title>Diğer ülkeler + 4760 sayılı ÖTV (IV) liste: %80</title>
+          <rect x="535" y="50" width="84" height="260" fill="#92400E"/>
+          <text x="577" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600" fill="#78350F">%80</text>
+          <text x="577" y="336" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="600" fill="#1E293B">Diğer + ÖTV (IV)</text>
+        </g>
+      </svg>
+      <figcaption>4458 sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında 2009/15481 sayılı Karar m. 62–63 (430/150 Avro muafiyet tutarı düşüldükten sonra kalan kısım üzerinden).</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Özel Düzenlemeler, Denetim Usulleri ve Yaptırımlar</h2>
+      <p>Cep telefonu harcı, TRT bandrolü, gıda yasakları, gümrüksüz satış mağazaları, yeşil/kırmızı hat denetimleri ve aykırı beyan yaptırımları.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Konu</th>
+            <th>Geçerli Kural ve Limit</th>
+            <th>Özel Şart veya Yaptırım</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cep Telefonu</strong></td>
+            <td class="num">3 yılda 1 adet</td>
+            <td>Kimlik numarasına kayıtlı hatlarla vergiden muaftır. 2026 yılı itibarıyla <strong>54.258 TL</strong> kullanım izin harcı BTK/GSM kaydından önce vergi dairesi veya yetkili bankaya ödenir. 430 Avro limiti dahilinde veya posta ile getirilemez; getirilse dahi teslim edilmez.</td>
+          </tr>
+          <tr>
+            <td><strong>TRT Bandrol Ücreti</strong></td>
+            <td class="num">1 defaya mahsus</td>
+            <td>Ticari ithalat maksadı dışında getirilen elektronik cihazlardan cihaz türüne ve TV ekran boyutuna göre tahsil edilir.</td>
+          </tr>
+          <tr>
+            <td><strong>Gıda Ürünleri (Hediyelik)</strong></td>
+            <td class="num">5 kg / 3 kg / 1 kg</td>
+            <td>Fenni kutulu su/hayvansal ürün, konserve, pastırma/sucuk 5 kg; taze/kuru meyve-sebze 3 kg; diğer bitkisel 1 kg. 2012/11 Tebliğ gereği <strong>et ve süt ürünlerinin kişisel sevkiyatı yasaktır</strong>. İnanç gereği özel gıdaya turizm kuruluşu belgesi ve taahhüdüyle izin verilir.</td>
+          </tr>
+          <tr>
+            <td><strong>Kıymet Tespiti</strong></td>
+            <td class="num">Fatura / Fiş</td>
+            <td>İbraz edilen fatura, satış fişi veya ödeme belgesine göre; belge yoksa veya kıymet düşük bulunursa gümrük idaresince belirlenir.</td>
+          </tr>
+          <tr>
+            <td><strong>Gümrüksüz Mağazalar</strong></td>
+            <td class="num">m. 58 ve 59</td>
+            <td>Yolcu beraberinde getirilen eşyanın aynısı sınır kapısı mağazalarından alınamaz. 430/150 Avro üzeri 1.500 Avro altı eşyada muafiyet düşülüp tek ve maktu vergiyle giriş yapılabilir.</td>
+          </tr>
+          <tr>
+            <td><strong>Avlanma Silahları</strong></td>
+            <td class="num">Geçici giriş</td>
+            <td>Geçici avcılık belgeli turistler veya Gençlik ve Spor Bakanlığı atıcılık yarışmasına katılan yabancılar yönetmelikteki miktarda yivli/yivsiz av tüfeği, nişan silahı, aksam ve mermiyi gümrüğe beyan ve emniyet izniyle sokabilir.</td>
+          </tr>
+          <tr>
+            <td><strong>Yeşil ve Kırmızı Hat</strong></td>
+            <td class="num">Hat denetimi</td>
+            <td>Gümrüğe tabi eşyası olup yeşil hattan girişe teşebbüs edenler hakkında idari/adli takibat yapılır; hat olmayan yerlerde sözlü beyana davet edilir.</td>
+          </tr>
+          <tr>
+            <td><strong>Yolcu Eşyası Ambarı</strong></td>
+            <td class="num">3 ay bekleme</td>
+            <td>Ambara alınan eşya 3 ay bekleyebilir; süresi dolanlar GK m. 178 uyarınca tasfiye edilir. Muafiyet fazlası e-sigara çıkışta alınmak üzere ambara konur, süresinde alınmazsa imha edilir.</td>
+          </tr>
+          <tr>
+            <td><strong>Aykırı Beyan &amp; Fikri Haklar</strong></td>
+            <td class="num">2 kat vergi</td>
+            <td>Beyana aykırı çıkan veya başkasının eşyasını kendi eşyası gibi gösterenlerden gümrük vergileri 2 kat alınır, ödenmezse terk sayılır. Ticari/yasak eşyada Kaçakçılık Kanunu m. 6/4 uyarınca m. 3 uygulanır. Kişisel ve muaf hediyelik eşyaya fikri-sınai haklar uygulanmaz.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="full-span">
+      <h2>Sıkça Sorulan Sorular Özet Kontrol Noktaları</h2>
+      <div class="band-grid">
+        <div class="band-item">
+          <h3>Posta / Kargo ile Telefon</h3>
+          <p>Cep telefonu yalnızca yolcu beraberinde Ek-9 kişisel eşya olarak getirilebilir; 430 Avro limiti dahilinde veya posta/kargo yoluyla kesinlikle teslim edilmez.</p>
+        </div>
+        <div class="band-item">
+          <h3>Et ve Süt Ürünleri</h3>
+          <p>2012/11 sayılı Tebliğ uyarınca et ve süt ürünlerinin kişisel sevkiyat olarak Türkiye'ye getirilmesi veya gönderilmesi mümkün değildir.</p>
+        </div>
+        <div class="band-item">
+          <h3>1 Ay Önce / 3 Ay Sonra Kargo</h3>
+          <p>Ek-9 (B) kişisel eşyanın yolcu gelişinden 1 ay önce veya 3 ay sonra kargoyla gelmesinde 30 kg veya kıymet limiti yoktur ve vergi tahsil edilmez.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sec-head">
+      <h2>Sıkça Sorulan Sorular (21 Soru ve Cevap)</h2>
+      <p>Yolcu işlemleri ve muafiyetleri hakkında uygulamada en sık karşılaşılan 21 soru ve mevzuata dayalı yanıtları.</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">1. Kanuni dayanak nedir?</div>
+        <div class="faq-a">4458 sayılı Gümrük Kanununun 167 nci maddesi, 2009/15481 sayılı Bakanlar Kurulu Kararı eki "4458 sayılı Gümrük Kanununun Bazı Maddelerinin Uygulanması Hakkında Karar" ve 06/07/2011 tarihli 2011/39 sayılı Genelge.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">2. Yolcu kimdir?</div>
+        <div class="faq-a">Ticaret, memuriyet, tahsil, ziyaret, tedavi veya turizm amaçlarıyla kısa veya uzun süreli kalmak üzere karayolu, demiryolu, deniz veya havayollarından biriyle Türkiye Gümrük Bölgesine gelen yabancı ülkede oturan Türkler ve yabancılar ile gittikleri yabancı ülkeden kesin veya geçici dönen veya aynı amaç ve yollarla yurt dışına giden Türkiye'de oturan Türkler ve yabancılardır.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">3. Kimler yolcu sayılmaz?</div>
+        <div class="faq-a">Nakil vasıtaları sürücüleri ve hizmetlileri yolcu sayılmazlar ve yolcu beraberi eşya muafiyetinden yararlandırılmazlar. Ancak girişte sınır kapılarındaki mağazalardan 1 karton sigara, max 1 litrelik 1 alkollü içki, max 120 ml'lik 1 parfüm, 1 kozmetik ürün ve max 1 kg çikolata veya şekerden mamul yiyecek alabilirler (kara hudut kapısından çıkış yapanlar dönüşte ayda en fazla 10 defa).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">4. Yolcu beraberi eşya nedir?</div>
+        <div class="faq-a">Yolcunun beraberinde getirdiği, ticari miktar ve mahiyet arz etmeyen eşyadır. Her bir yolcu, beraberinde getirdiği Ek-9 liste kapsamı kişisel eşyayı ve 430 Avro'luk eşyayı muafen getirebilmektedir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">5. Yolcu beraberi kişisel eşya muafiyeti nedir?</div>
+        <div class="faq-a">2009/15481 sayılı Kararın 58 inci maddesi ile Ek-9 liste kapsamı eşyaya tanınan muafiyettir. Ek-9 (A) bölümündeki eşya sadece yolcu beraberinde; (B) bölümündeki eşya ise yolcu beraberinde ya da gelişten 1 ay önce veya 3 ay sonra getirilebilir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">6. Ek-9 (A) Tüketim Maddeleri muafiyeti nasıl uygulanır?</div>
+        <div class="faq-a">Yolcu beraberinde olmak kaydıyla her ürün için yazılı miktarı aşmadan ayrı ayrı kullanılır; 18 yaş altı yolcular tütün ve alkolden yararlanamaz. Limitler: 600 sigara, 100 sigarillo (max 3 gr), 50 puro, 250 gr kıyılmış tütün (200 kağıt ile), 250 gr pipo tütünü; %22 üstü 1 lt ve %22 altı 2 lt alkol; 600 ml kolonya/parfüm/losyon + 5 cilt bakım/makyaj ürünü; 1 kg çay, 1 kg hazır kahve, 1 kg kahve, 1 kg çikolata, 1 kg şekerleme (çikolata/şekerleme hakkının tamamı 2 kg olarak tek birisi için kullanılabilir).</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">7. Yolcunun kullandığı ilaçlarını beraberinde getirmesi mümkün müdür?</div>
+        <div class="faq-a">Evet. Beraberlerinde ya da gelişten 1 ay önce veya 3 ay sonra Ek-9 kapsamı şahsi tedavi ilaçları; sağlık kuruluşu raporu, doktor raporu veya reçete ibrazı koşuluyla ülkede kalınacak süre göz önünde bulundurularak makul miktarda yurda sokulabilir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">8. Yolcu beraberinde hangi evcil hayvanlar getirilebilmektedir?</div>
+        <div class="faq-a">Yolcu beraberinde olmak şartıyla kedi, köpek ve kuş ile sınırlı toplam 2 adet veya 10 adet akvaryum balığı; veteriner sağlık raporu, orijin ve aşı belgesi, varsa kimlik ve eşgal belgesi ibrazı ve veteriner kontrolü kaydıyla getirilebilir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">9. Yolcu beraberinde getirilen cep telefonları vergiden muaf mıdır?</div>
+        <div class="faq-a">Evet, 3 takvim yılında 1 adet vergiden muaftır. Ancak 6322 sayılı Kanunla 492 sayılı Harçlar Kanunu kapsamında 2026 yılı itibarıyla 54.258 TL tutarında "Yolcu beraberinde getirilen telefon kullanım izin harcı" ödenmesi gerekmektedir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">10. Cep telefonlarından alınan harçlar nereye ödenir?</div>
+        <div class="faq-a">Harç, BTK veya mobil iletişim sunan işletmecilerce (GSM şirketleri) telefonun elektronik kimlik bilgisinin kayıt altına alınmasından önce vergi dairesine veya yetki verilmiş bankalara ödenmelidir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">11. Yolcu beraberi hediyelik eşya muafiyeti nedir?</div>
+        <div class="faq-a">Transit yolcular hariç, gayri ticari nitelikte kişisel/ailevi kullanım veya hediye edilmek üzere getirilen eşyada her yolcu için toplam gerçek kıymeti 430 Avro'yu (15 yaşından küçük yolcular için 150 Avro'yu) geçmeyen eşyaya tanınan muafiyettir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">12. 430 Avro hediyelik limiti dahilinde veya posta ile cep telefonu getirilebilir mi?</div>
+        <div class="faq-a">Hayır. Cep telefonu yalnızca Ek-9 kişisel eşya olarak yolcu beraberinde getirilebilir. Hediyelik eşya statüsünde muafen, vergileri ödenerek veya posta yoluyla getirilemez; getirilse dahi hiçbir surette sahibine teslim edilmez.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">13. Yolcu beraberi hediyelik eşya statüsünde gıda ürünleri getirilebilir mi?</div>
+        <div class="faq-a">Taze ve kuru meyve-sebzelerin 3 kg'ına, diğer bitkisel ürünlerin 1 kg'ına kadar muafiyet tanınır; aşımı ticari sayılır. 2012/11 sayılı Tebliğ gereğince et ve süt ürünlerinin kişisel sevkiyat olarak getirilmesi veya gönderilmesi yasaktır.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">14. Yolcu beraberinde getirilen elektronik cihazlar için ödeme gerekir mi?</div>
+        <div class="faq-a">Evet. Ticari ithalat maksadı dışında getirilen elektronik cihazlardan bir defaya mahsus olmak üzere cihaz türü ve televizyon için ekran boyutuna göre değişen miktarlarda TRT Bandrol ücreti gümrük idarelerince tahsil edilir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">15. Turistlerin inançları gereği yemeleri gereken özel gıda maddeleri getirilebilir mi?</div>
+        <div class="faq-a">Beraberlerinde veya kargo ile gelmesi halinde, hangi yolculara ait olduğunun ilgili turizm kuruluşunca belgelendirilmesi ve bunlar tarafından tüketileceğinin taahhüt edilmesi kaydıyla Tarım ve Orman Bakanlığı kontrolü aranmadan girişine izin verilir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">16. 1 ay önce veya 3 ay sonra sürelerinin aşılması halinde uzatım mümkün müdür?</div>
+        <div class="faq-a">Süre aşımına neden olan durumun mücbir sebep ve beklenmeyen halden kaynaklandığının Gümrük ve Dış Ticaret Bölge Müdürlüğünce tespit edilmesi halinde bir defayla sınırlı olmak üzere en fazla 6 aya kadar süre uzatımı yapılabilir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">17. 1 ay önce veya 3 ay sonra gönderilen kişisel eşyanın gümrük işlemleri nasıldır?</div>
+        <div class="faq-a">Kargo veya posta ile gönderilen kişisel eşyada 30 kg ağırlık veya kıymet limiti bulunmaz ve vergi tahsil edilmez. Kişinin Türkiye'ye giriş tarihini ispatlamak amacıyla pasaportu ile eşyanın bulunduğu gümrük idaresine başvurması gerekir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">18. Vergileri ödenmek suretiyle serbest dolaşıma sokulacak eşya şartları nelerdir?</div>
+        <div class="faq-a">Kıymeti 1.500 Avro'yu geçmeyen eşyada muafiyet (150 veya 430 Avro) düşüldükten sonra kalan kısma AB ülkelerinden doğrudan gelirse %30, diğer ülkelerden gelirse %60, ÖTV (IV) sayılı listede ise ilave %20 vergi uygulanır. Ticari olmamalı, yolcu beraberinde veya posta/hızlı kargoyla gelmeli ve posta/hızlı kargoda (diplomatik/yolcu eşyası hariç) brüt 30 kg'ı geçmemelidir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">19. Tek başına kıymeti 1.500 Avro'yu aşan eşyada ne işlem yapılır?</div>
+        <div class="faq-a">Söz konusu eşyaya tek ve maktu vergi yerine yürürlükte olan ithalat vergilerine ilişkin oranlar uygulanır.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">20. Yolcu beraberinde getirilen eşyanın kıymeti nasıl belirlenir?</div>
+        <div class="faq-a">İbraz edilen faturaya, satış fişine veya eşya bedelinin ödendiğine ilişkin belgeye göre belirlenir. Belge ibraz edilememesi veya kıymetin düşük bulunması halinde gümrük idaresince belirlenir.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">21. Gelinen ülkede geçirilen süreye ilişkin bir sınır var mıdır?</div>
+        <div class="faq-a">Hayır, buna ilişkin bir süre sınırı yoktur; ancak kara hudut kapısından giriş yapan yolculara muafiyet hakkı ayda en fazla 10 defa kullandırılır.</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+  window.addEventListener('message', event => {
+    if (event.data?.type !== 'gumruk-panel-theme') return;
+    document.documentElement.dataset.theme = event.data.theme === 'light' ? 'light' : 'dark';
+  });
+</script>
+</body>
+</html>

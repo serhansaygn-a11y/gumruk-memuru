@@ -1,0 +1,233 @@
+<!-- ============================================================
+   transit  sayfasi
+   Bu dosya yalnizca icerigi icerir; index.html penceresine yukler.
+   Direkt acarsan stil uygulanmayabilir - index.html ile kullanin.
+   ============================================================ -->
+
+          <h2>Transit</h2>
+          <div class="sub-menu">
+            <button class="sub-tab-button active" data-tab="platform">Platform</button>
+            <button class="sub-tab-button" data-tab="kodlar">Statü Kodları</button>
+            <button class="sub-tab-button" data-tab="hareket">Hareket İdaresi</button>
+            <button class="sub-tab-button" data-tab="transit_idaresi">Transit İdaresi</button>
+            <button class="sub-tab-button" data-tab="varis">Varış İdaresi</button>
+            <button class="sub-tab-button" data-tab="uyusmazlik">Uyuşmazlık</button>
+            <button class="sub-tab-button" data-tab="arastirma">Araştırma</button>
+            <button class="sub-tab-button" data-tab="tahsilat">Tahsilat</button>
+            <button class="sub-tab-button" data-tab="sorgulama">Sorgulama</button>
+          </div>
+
+          <div class="sub-menu-content">
+            <div class="sub-tab-content active" id="platform">
+              <h3>NCTS Platform</h3>
+              <a href="https://giris.ticaret.gov.tr" target="_blank" class="link-card">
+                <div>
+                  <h3>NCTS Giriş</h3>
+                  <p>Transit İşlem Platformu</p>
+                </div>
+              </a>
+            </div>
+
+            <div class="sub-tab-content" id="kodlar">
+              <h3>NCTS Statü Kodları</h3>
+              <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Kod veya açıklama ara...">
+              </div>
+            <ul id="transitList" class="status-list">
+                <li><span class="code">IE002 - AAR_REQ</span> <span class="description">Beklenen Varış Bildirimi Talebi</span></li>
+                <li><span class="code">IE003 - AAR_RSP</span> <span class="description">Beklenen Varış Bildirimi Cevabı</span></li>
+                <li><span class="code">IE001 - AAR_SND</span> <span class="description">Beklenen Varış Bildirimi Gönderimi</span></li>
+                <li><span class="code">IE026 - ACC_COD</span> <span class="description">Teminat Erişim Kodu</span></li>
+                <li><span class="code">IE004 - AMD_ACC</span> <span class="description">Beyanname Değişikliği Kabul Edildi</span></li>
+                <li><span class="code">IE022 - AMD_NOT</span> <span class="description">Beyanname Değişikliği Bildirimi</span></li>
+                <li><span class="code">IE006 - ARR_ADV</span> <span class="description">Varış Bildirimi Haber Verildi (ARR_NOT geçerli ise)</span></li>
+                <li><span class="code">IE007 - ARR_NOT</span> <span class="description">Varış Bildirimi (YGM tarafından)</span></li>
+                <li><span class="code">IE114 - ATR_REQ</span> <span class="description">Beklenen Transit (Sınır Geçişi) Bildirimi Talebi</span></li>
+                <li><span class="code">IE115 - ATR_RSP</span> <span class="description">Beklenen Transit (Sınır Geçişi) Bildirimi Cevabı</span></li>
+                <li><span class="code">IE050 - ATR_SND</span> <span class="description">Beklenen Transit (Sınır Geçişi) Bildiriminin Gönderilmesi</span></li>
+                <li><span class="code">IE059 - CAN_ENQ</span> <span class="description">Araştırma İptal Bildirimi</span></li>
+                <li><span class="code">IE060 - CTR_DEC</span> <span class="description">İdarenin Kabul Ettiği Beyannamede Kontrol Kararı Verildi</span></li>
+                <li><span class="code">IE013 - DEC_AMD</span> <span class="description">Beyanname Değiştirildi</span></li>
+                <li><span class="code">IE015 - DEC_DAT</span> <span class="description">Beyanname Tescil İçin İdareye Gönderildi</span></li>
+                <li><span class="code">IE014 - DEC_INV</span> <span class="description">Beyanname İptal Talebi</span></li>
+                <li><span class="code">IE017 - DEP_CON</span> <span class="description">Hareket İdaresi Kontrol Sonuçları</span></li>
+                <li><span class="code">IE056 - DEP_REJ</span> <span class="description">Beyannamenin Reddi (Hareket Gümrük İdaresinde)</span></li>
+                <li><span class="code">IE018 - DES_CON</span> <span class="description">Varış Kontrolü Olumlu</span></li>
+                <li><span class="code">IE057 - DES_REJ</span> <span class="description">Beyannamenin Reddi (Varış Gümrük İdaresinde)</span></li>
+                <li><span class="code">IE120 - DES_PAP</span> <span class="description">Varış İdaresinde Kağıt Usulü İle Kontrol Edildi</span></li>
+                <li><span class="code">IE049 - DIS_NOT</span> <span class="description">Varış Gümrük İdaresince Boşaltma Açıklamalarının Reddi</span></li>
+                <li><span class="code">IE019 - DIS_SND</span> <span class="description">Uyumsuzluk Çözüm İsteği Gönderildi</span></li>
+                <li><span class="code">IE020 - DIS_SOL</span> <span class="description">Uyumsuzluk Çözüldü Bildirimi</span></li>
+                <li><span class="code">IE059 - ENQ_CAN</span> <span class="description">Araştırma İptal Edildi</span></li>
+                <li><span class="code">IE143 - ENQ_DUP</span> <span class="description">Tahsilat Aşamasında Mükerrer MRN Tespiti</span></li>
+                <li><span class="code">IE144 - ENQ_INF</span> <span class="description">Araştırma Bilgisi</span></li>
+                <li><span class="code">IE143 - ENQ_NEG</span> <span class="description">Varışta Bilinmiyor / Varışta Tahsil Talebi</span></li>
+                <li><span class="code">IE143 - ENQ_POZ</span> <span class="description">Beyanname İşlem Gördü, Teyit Nüshası Gönderildi</span></li>
+                <li><span class="code">IE144 - ENQ_REC</span> <span class="description">Araştırma Önerilmesi</span></li>
+                <li><span class="code">IE105 - ENQ_REM</span> <span class="description">Araştırma Hatırlatması</span></li>
+                <li><span class="code">IE142 - ENQ_REQ</span> <span class="description">Araştırma Başlatılması İstenen Beyanname</span></li>
+                <li><span class="code">IE024 - FWD_ARR</span> <span class="description">Varış Sapması Bildirimi (Başka Gümrük İdaresinde İşlem Gördü)</span></li>
+                <li><span class="code">IE025 - GDS_REL</span> <span class="description">Eşyanın Serbest Bırakılması Bildirimi</span></li>
+                <li><span class="code">IE204 - GUA_CAN</span> <span class="description">Teminat Kullanım İptali</span></li>
+                <li><span class="code">IE200 - GUA_CHE</span> <span class="description">Teminat Kontrolü</span></li>
+                <li><span class="code">IE055 - GUA_INV</span> <span class="description">Geçersiz Teminat</span></li>
+                <li><span class="code">IE023 - GUA_NOT</span> <span class="description">Kefil Bildirimi</span></li>
+                <li><span class="code">IE034 - GUA_QUE</span> <span class="description">Teminat Sırası</span></li>
+                <li><span class="code">IE036 - GUA_REQ</span> <span class="description">Teminat (Güncellemesi) Talebi</span></li>
+                <li><span class="code">IE201 - GUA_RES</span> <span class="description">Teminat Kontrol Sonucu</span></li>
+                <li><span class="code">IE037 - GUA_RSP</span> <span class="description">Teminatın Güncellendiğine Dair Bildirim</span></li>
+                <li><span class="code">IE203 - GUA_USE</span> <span class="description">Teminat Kullanımı (Tescil Edildi)</span></li>
+                <li><span class="code">IE205 - GUA_USR</span> <span class="description">Teminat Kullanım Sonucu</span></li>
+                <li><span class="code">IE225 - GUA_WUP</span> <span class="description">Teminat Güncelleme Bildirimi</span></li>
+                <li><span class="code">IE181 - INC_FWD</span> <span class="description">Olay Bildirimi Sisteme İletildi</span></li>
+                <li><span class="code">IE180 - INC_NOT</span> <span class="description">Olay Bildirimi</span></li>
+                <li><span class="code">IE182 - INC_NOT</span> <span class="description">Olay Bildirimi Taraflara İletildi</span></li>
+                <li><span class="code">IE145 - INF_REQ</span> <span class="description">Araştırma Bilgisi Talebi</span></li>
+                <li><span class="code">IE009 - INV_DEC</span> <span class="description">Beyanname İptal Talebi Kabul Edildi</span></li>
+                <li><span class="code">IE010 - INV_NOT</span> <span class="description">Transit İptali Bildirimi</span></li>
+                <li><span class="code">IE141 - MOV_RSP</span> <span class="description">Yerine Ulaşmamış Taşıma İle İlgili Cevap</span></li>
+                <li><span class="code">IE027 - MVT_QUE</span> <span class="description">Taşıma Sorgusu</span></li>
+                <li><span class="code">IE038 - MVT_RSP</span> <span class="description">Taşıma Sorgusu Cevabı</span></li>
+                <li><span class="code">IE028 - MRN_ALL</span> <span class="description">Beyanname Tescil Edildi</span></li>
+                <li><span class="code">IE118 - NCF_NOT</span> <span class="description">Transit İdaresinde Sınır Geçişi Bildirimi</span></li>
+                <li><span class="code">IE928 - POS_ACK</span> <span class="description">Beyanın Kabulüne İlişkin Olumlu Bilgilendirme</span></li>
+                <li><span class="code">IE170 - PRE_NOT</span> <span class="description">Beyannamesi Önceden Verilmiş Eşyanın Gümrük İdaresine Sunulmasına İlişkin Bildirim</span></li>
+                <li><span class="code">IE151 - REC_ACC</span> <span class="description">Tahsilat Onayı Bilgisi</span></li>
+                <li><span class="code">IE151 - REC_ACC_POZ</span> <span class="description">Tahsilat Erişimi Diğer Gümrük İdaresine Verildi</span></li>
+                <li><span class="code">IE063 - REC_COM</span> <span class="description">Tahsilat Usulüne Geçildi</span></li>
+                <li><span class="code">IE063 - REC_COM_DEP</span> <span class="description">Hareket İdaresinde Tahsilat Onaylandı</span></li>
+                <li><span class="code">IE063 - REC_COM_DES</span> <span class="description">Varış İdaresinde Tahsilat Onaylandı</span></li>
+                <li><span class="code">IE152 - REC_DIS</span> <span class="description">Tahsilat Dağıtıldı</span></li>
+                <li><span class="code">IE035 - REC_NOT</span> <span class="description">Tahsilat Tebliğ Edildi</span></li>
+                <li><span class="code">IE150 - REC_REQ</span> <span class="description">Tahsilat İsteği</span></li>
+                <li class="red-line"><span class="code">RED_LINE</span> <span class="description">Kırmızı Hat</span></li>
+                <li><span class="code">IE051 - REL_NOT</span> <span class="description">Transit Tescil Memuru Tarafından Serbest Bırakılmadı</span></li>
+                <li><span class="code">IE029 - REL_TRA</span> <span class="description">Transit Serbest Bırakıldı</span></li>
+                <li><span class="code">IE040 - REQ_MOV</span> <span class="description">Yerine Ulaşmamış Taşıma İle İlgili Bilgi Talebi</span></li>
+                <li><span class="code">IE045 - WRT_NOT</span> <span class="description">Transit Kapandı</span></li>
+                <li class="yellow-line"><span class="code">YEL_LINE</span> <span class="description">Sarı Hat</span></li>
+                <li><span class="code">YGM_NOT</span> <span class="description">YGM Tarafından Aracın Antrepoya Varışı Bildirimi</span></li>
+                <li><span class="code">IE058 - E_TRA_REJ</span> <span class="description">Transit İdaresinden Ret</span></li>
+                <li><span class="code">IE117 - E_TRA_PRE_NOT · C_PRE_NOT_ENS</span> <span class="description">Transit İdaresinde Sunum Bildirimi</span></li>
+                <li><span class="code">IE119 - C_NCF_REJ</span> <span class="description">Sınır Geçiş Reddi</span></li>
+                <li><span class="code">IE927 - C_POS_VAL_ENS</span> <span class="description">ENS Olumlu Doğrulama</span></li>
+                <li><span class="code">IEA13 - E_DEC_AMD · C_DEC_AMD_ENS</span> <span class="description">Birleşik Beyan Değişikliği</span></li>
+                <li><span class="code">IEA15 - E_DEC_DAT · C_DEC_DAT_ENS</span> <span class="description">Birleşik Beyan Verisi</span></li>
+                <li><span class="code">IEA28 - E_MRN_ALL_ENS</span> <span class="description">ENS MRN Tahsisi</span></li>
+                <li><span class="code">IEA29 - E_REL_TRA</span> <span class="description">Birleşik Beyan için Transit Serbest Bırakma</span></li>
+                <li><span class="code">IEA52 - C_OFE_NOT_ENS</span> <span class="description">Giriş İdaresi Bildirimi (ENS)</span></li>
+                <li><span class="code">IEA64 - C_CTR_TRA_ENS · E_CTR_AEO_TRA</span> <span class="description">Transit İdaresine ENS Kontrol Kararı</span></li>
+                <li><span class="code">IEA70 - C_REF_REQ_ENS · E_REF_REQ</span> <span class="description">ENS Yönlendirme Talebi</span></li>
+                <li><span class="code">IEA71 - E_REF_RSP · C_REF_RSP_ENS</span> <span class="description">Yönlendirme Yanıtı</span></li>
+                <li><span class="code">IEA91 - E_ENS_PIN_NOT</span> <span class="description">ENS Bekleyen Bilgi Bildirimi</span></li>
+                <li><span class="code">IEA93 - C_ASS_NOT_ENS</span> <span class="description">ENS Değerlendirme Tamamlandı Bildirimi</span></li>
+              </ul>
+            </div>
+
+            <div class="sub-tab-content" id="hareket">
+              <h3>Hareket Gümrük İdaresi NCTS İş Akışı</h3>
+              <div class="flow-gallery">
+                <div class="flow-card" onclick="showModal('https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/HAreket%20G%C3%BCmr%C3%BCk%20%C4%B0daresi%20%C4%B0%C5%9F%20NCTS%20Ak%C4%B1%C5%9F%C4%B1%20.png')">
+                  <img src="https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/HAreket%20G%C3%BCmr%C3%BCk%20%C4%B0daresi%20%C4%B0%C5%9F%20NCTS%20Ak%C4%B1%C5%9F%C4%B1%20.png" alt="Hareket">
+                  <p class="flow-title">Hareket İdaresi</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-tab-content" id="transit_idaresi">
+              <h3>Transit Gümrük İdaresi NCTS İş Akışı</h3>
+              <div class="flow-gallery">
+                <div class="flow-card" onclick="showModal('https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Transit%20G%C3%BCmr%C3%BCk%20%C4%B0daresi%20%C4%B0%C5%9F%20NCTS%20Ak%C4%B1%C5%9F%C4%B1%20.png')">
+                  <img src="https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Transit%20G%C3%BCmr%C3%BCk%20%C4%B0daresi%20%C4%B0%C5%9F%20NCTS%20Ak%C4%B1%C5%9F%C4%B1%20.png" alt="Transit">
+                  <p class="flow-title">Transit İdaresi</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-tab-content" id="varis">
+              <h3>Varış Gümrük İdaresi NCTS İş Akışı</h3>
+              <div class="flow-gallery">
+                <div class="flow-card" onclick="showModal('https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Var%C4%B1%C5%9F%20G%C3%BCmr%C3%BCk%20%C4%B0daresi%20%C4%B0%C5%9F%20NCTS%20Ak%C4%B1%C5%9F%C4%B1%20.png')">
+                  <img src="https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Var%C4%B1%C5%9F%20G%C3%BCmr%C3%BCk%20%C4%B0daresi%20%C4%B0%C5%9F%20NCTS%20Ak%C4%B1%C5%9F%C4%B1%20.png" alt="Varış">
+                  <p class="flow-title">Varış İdaresi</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-tab-content" id="uyusmazlik">
+              <h3>Uyuşmazlık İşlemleri</h3>
+              <div class="flow-gallery">
+                <div class="flow-card" onclick="showModal('https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Uyu%C5%9Fmazl%C4%B1k%20%C4%B0%C5%9Flemleri.png')">
+                  <img src="https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Uyu%C5%9Fmazl%C4%B1k%20%C4%B0%C5%9Flemleri.png" alt="Uyuşmazlık">
+                  <p class="flow-title">Uyuşmazlık</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-tab-content" id="arastirma">
+              <h3>Araştırma İşlemleri</h3>
+              <div class="flow-gallery">
+                <div class="flow-card" onclick="showModal('https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Ara%C5%9Ft%C4%B1rma%20%C4%B0%C5%9Flemleri%201.png')">
+                  <img src="https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Ara%C5%9Ft%C4%B1rma%20%C4%B0%C5%9Flemleri%201.png" alt="Araştırma 1">
+                  <p class="flow-title">Araştırma 1</p>
+                </div>
+                <div class="flow-card" onclick="showModal('https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Ara%C5%9Ft%C4%B1rma%20%C4%B0%C5%9Flemleri%202.png')">
+                  <img src="https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Ara%C5%9Ft%C4%B1rma%20%C4%B0%C5%9Flemleri%202.png" alt="Araştırma 2">
+                  <p class="flow-title">Araştırma 2</p>
+                </div>
+                <div class="flow-card" onclick="showModal('https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Ara%C5%9Ft%C4%B1rma%20%C4%B0%C5%9Flemleri%203.png')">
+                  <img src="https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Ara%C5%9Ft%C4%B1rma%20%C4%B0%C5%9Flemleri%203.png" alt="Araştırma 3">
+                  <p class="flow-title">Araştırma 3</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-tab-content" id="tahsilat">
+              <h3>Hareket/Varış Tahsilat İşlemleri</h3>
+              <div class="flow-gallery">
+                <div class="flow-card" onclick="showModal('https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Hareket%20g%C3%BCmr%C3%BCk%20idaresi%20taraf%C4%B1ndan%20yap%C4%B1lan%20tahsilat%20i%C5%9Flemi.png')">
+                  <img src="https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Hareket%20g%C3%BCmr%C3%BCk%20idaresi%20taraf%C4%B1ndan%20yap%C4%B1lan%20tahsilat%20i%C5%9Flemi.png" alt="Tahsilat 1">
+                  <p class="flow-title">Hareket Tahsilatı</p>
+                </div>
+                <div class="flow-card" onclick="showModal('https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Var%C4%B1%C5%9F%20g%C3%BCmr%C3%BCk%20idaresi%20taraf%C4%B1ndan%20yap%C4%B1lan%20tahsilat%20i%C5%9Flemi.png')">
+                  <img src="https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/refs/heads/main/Var%C4%B1%C5%9F%20g%C3%BCmr%C3%BCk%20idaresi%20taraf%C4%B1ndan%20yap%C4%B1lan%20tahsilat%20i%C5%9Flemi.png" alt="Tahsilat 2">
+                  <p class="flow-title">Varış Tahsilatı</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sub-tab-content" id="sorgulama">
+              <h3>Gümrük İdaresi Sorgulama</h3>
+              <div class="link-grid">
+                <a href="https://taxation-customs.ec.europa.eu/document/download/314c75bf-436d-4a6e-b702-7bab0879d3c3_en?filename=taxud-978-98.pdf" target="_blank" class="link-card">
+                  <h3>Transit Ağı Defteri (PDF)</h3>
+                  <p>AB Transit Ağı Rehberi</p>
+                </a>
+                <a href="https://ec.europa.eu/taxation_customs/dds2/eos/eori_validation.jsp?Lang=en" target="_blank" class="link-card">
+                  <h3>EORI Numarası Sorgulama</h3>
+                  <p>EORI number validation</p>
+                </a>
+                <a href="https://ec.europa.eu/taxation_customs/dds2/mrn/mrn_home.jsp" target="_blank" class="link-card">
+                  <h3>MRN Takibi (İhracat ve Transit)</h3>
+                  <p>AB MRN Sorgulama</p>
+                </a>
+                <a href="https://ec.europa.eu/taxation_customs/dds2/rd/rd_consultation_location.jsp?Lang=en" target="_blank" class="link-card">
+                  <h3>1. Ülke, Bölge, Şehir ve Duruma Göre</h3>
+                  <p>Gümrük İdaresi Arama</p>
+                </a>
+                <a href="https://ec.europa.eu/taxation_customs/dds2/rd/rd_consultation_name.jsp?Lang=en" target="_blank" class="link-card">
+                  <h3>2. Olağan Adı Üzerinden Arama</h3>
+                  <p>Gümrük İdaresi Arama</p>
+                </a>
+                <a class="link-card" href="https://ec.europa.eu/taxation_customs/dds2/rd/rd_consultation_reference.jsp?Lang=en" target="_blank">
+                  <h3>3. Referans Numarası ile Arama</h3>
+                  <p>Gümrük İdaresi Arama</p>
+                </a>
+                <a class="link-card" href="https://ec.europa.eu/taxation_customs/dds2/rd/publicholidays_consultation.jsp?Lang=en" target="_blank">
+                  <h3>4. Resmi Tatiller</h3>
+                  <p>Tatil Günleri Sorgulama</p>
+                </a>
+              </div>
+            </div>
+          </div>
+        <

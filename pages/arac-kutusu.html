@@ -1,0 +1,67 @@
+<!-- ============================================================
+   arac_kutusu  sayfasi
+   Bu dosya yalnizca icerigi icerir; index.html penceresine yukler.
+   Direkt acarsan stil uygulanmayabilir - index.html ile kullanin.
+   ============================================================ -->
+
+          <div class="toolkit-heading">
+            <div><span class="toolkit-kicker">GÜNLÜK İŞ AKIŞI</span><h2>🧰 Araç Kutusu</h2><p>Sık kullanılan küçük işlemler tek yerde. Hesaplamalar tarayıcınızda yapılır.</p></div>
+            <div class="toolkit-shortcuts"><button type="button" class="toolkit-button secondary" id="toolOpen241" onclick="openMaktu241()">⚖️ 241</button><button type="button" class="toolkit-button secondary" id="toolOpenNotes">📝 Hızlı Notlar</button><button type="button" class="toolkit-button secondary" id="toolOpenPdf">📄 PDF İşlem Merkezi</button></div>
+          </div>
+          <div class="toolkit-grid">
+            <article class="tool-card">
+              <div class="tool-card-head"><span>01</span><div><h3>Yüzde Hesabı</h3><p>Bir tutarın yüzdesini ve toplamını hesaplayın.</p></div></div>
+              <label class="tool-field">Tutar<input id="toolPercentBase" type="number" inputmode="decimal" step="any" placeholder="Örn. 12500"></label>
+              <label class="tool-field">Yüzde (%)<input id="toolPercentRate" type="number" inputmode="decimal" step="any" placeholder="Örn. 20"></label>
+              <div class="tool-result" id="toolPercentResult" aria-live="polite">Tutar ve yüzde girin.</div>
+            </article>
+
+            <article class="tool-card">
+              <div class="tool-card-head"><span>02</span><div><h3>Tarih Hesabı</h3><p>İki tarih arasını sayın veya tarihe gün ekleyin.</p></div></div>
+              <div class="tool-inline-fields"><label class="tool-field">Başlangıç<input id="toolDateStart" type="date"></label><label class="tool-field">Bitiş<input id="toolDateEnd" type="date"></label></div>
+              <div class="tool-result" id="toolDateResult" aria-live="polite">Tarih seçin.</div>
+              <div class="tool-inline-fields tool-date-add"><label class="tool-field">Tarihe gün ekle<input id="toolDateBase" type="date"></label><label class="tool-field">Gün sayısı<input id="toolDateDays" type="number" step="1" value="30"></label></div>
+              <div class="tool-result compact" id="toolDateAddResult" aria-live="polite">Takvim günü hesabıdır.</div>
+              <small class="tool-help">İş günü hesabı hafta sonlarını dışarıda bırakır; resmî tatilleri kapsamaz.</small>
+            </article>
+
+            <article class="tool-card">
+              <div class="tool-card-head"><span>03</span><div><h3>Birim Dönüştürücü</h3><p>Ağırlık, uzunluk ve hacim birimleri arasında dönüşüm.</p></div></div>
+              <label class="tool-field">Ölçü türü<select id="toolUnitType"><option value="mass">Ağırlık</option><option value="length">Uzunluk</option><option value="volume">Hacim</option></select></label>
+              <label class="tool-field">Değer<input id="toolUnitValue" type="number" inputmode="decimal" step="any" placeholder="Dönüştürülecek değer"></label>
+              <div class="tool-inline-fields"><label class="tool-field">Nereden<select id="toolUnitFrom"></select></label><label class="tool-field">Nereye<select id="toolUnitTo"></select></label></div>
+              <div class="tool-result" id="toolUnitResult" aria-live="polite">Değer girin.</div>
+            </article>
+
+            <article class="tool-card">
+              <div class="tool-card-head"><span>04</span><div><h3>Metin Yardımcıları</h3><p>Satırları temizleyin, düzenleyin ve kopyalayın.</p></div></div>
+              <label class="tool-field">Metin<textarea id="toolTextInput" rows="6" placeholder="Metni buraya yapıştırın..."></textarea></label>
+              <div class="tool-text-count" id="toolTextCount">0 karakter · 0 kelime · 0 satır</div>
+              <div class="tool-action-row"><button type="button" class="toolkit-button" data-text-action="trim">Boşlukları temizle</button><button type="button" class="toolkit-button" data-text-action="unique">Tekrarlı satırları kaldır</button><button type="button" class="toolkit-button" data-text-action="upper">BÜYÜK HARF</button><button type="button" class="toolkit-button secondary" data-text-action="copy">Kopyala</button></div>
+              <div class="tool-status" id="toolTextStatus" aria-live="polite"></div>
+            </article>
+
+            <article class="tool-card">
+              <div class="tool-card-head"><span>05</span><div><h3>JSON Biçimlendirici</h3><p>JSON metnini okunur hâle getirin veya sıkıştırın.</p></div></div>
+              <label class="tool-field">JSON<textarea id="toolJsonInput" rows="6" spellcheck="false" placeholder='{"örnek":"değer"}'></textarea></label>
+              <div class="tool-action-row"><button type="button" class="toolkit-button" id="toolJsonFormat">Biçimlendir</button><button type="button" class="toolkit-button secondary" id="toolJsonMinify">Sıkıştır</button><button type="button" class="toolkit-button secondary" id="toolJsonCopy">Kopyala</button></div>
+              <div class="tool-status" id="toolJsonStatus" aria-live="polite"></div>
+            </article>
+
+            <article class="tool-card">
+              <div class="tool-card-head"><span>06</span><div><h3>Kişisel Kontrol Listesi</h3><p>Bu tarayıcıda saklanan, size özel kısa iş listesi.</p></div></div>
+              <label class="tool-field tool-template-field">Kontrol listesi şablonu<select id="toolCheckTemplate"><option value="">Şablon seçin</option><option value="transit">Transit işlemi</option><option value="tasit">Taşıt-yolcu işlemi</option><option value="tir">TIR işlemi</option></select></label>
+              <button type="button" class="toolkit-button secondary tool-template-add" id="toolAddTemplate">Şablonu listeye ekle</button>
+              <small class="tool-help">Şablonlar genel hatırlatıcıdır; işlem türüne ve güncel talimatlara göre düzenleyin.</small>
+              <form class="tool-check-form" id="toolCheckForm"><label class="tool-field"><span class="sr-only">Yeni kontrol maddesi</span><input id="toolCheckInput" type="text" maxlength="180" placeholder="Yeni madde yazın ve ekleyin"></label><button type="submit" class="toolkit-button">Ekle</button></form>
+              <ul class="tool-check-list" id="toolCheckList" aria-live="polite"></ul>
+              <div class="tool-list-footer"><span id="toolCheckStatus">Liste yalnızca bu tarayıcıda saklanır.</span><button type="button" class="tool-link-button" id="toolClearChecks">Tamamlananları sil</button></div>
+            </article>
+            <article class="tool-card">
+              <div class="tool-card-head"><span>07</span><div><h3>Panel Yedeği</h3><p>Favoriler, notlar, vardiya düzeni, iş kayıtları ve kontrol listelerini taşı.</p></div></div>
+              <div class="tool-backup-actions"><button type="button" class="toolkit-button" id="toolBackupExport">Yedeği indir</button><button type="button" class="toolkit-button secondary" id="toolBackupChoose">Yedekten geri yükle</button><input type="file" id="toolBackupInput" accept="application/json,.json" hidden></div>
+              <small class="tool-help">Yedek dosyası not ve iş kayıtlarınızı içerebilir; güvenli yerde saklayın. Geri yükleme mevcut kayıtları değiştirir.</small>
+              <div class="tool-status" id="toolBackupStatus" aria-live="polite"></div>
+            </article>
+          </div>
+        <

@@ -1,0 +1,66 @@
+<!-- ============================================================
+   transit_bilgi  sayfasi
+   Bu dosya yalnizca icerigi icerir; index.html penceresine yukler.
+   Direkt acarsan stil uygulanmayabilir - index.html ile kullanin.
+   ============================================================ -->
+
+          <h2>Transit Bilgi Merkezi</h2>
+          <div class="sub-tabs" aria-label="Transit Bilgi Merkezi bölümleri">
+            <button class="sub-tab-button active" type="button" data-transit-center="transit-sunum">Sunumu Görüntüle</button>
+            <button class="sub-tab-button" type="button" data-transit-center="transit-akilli-rehber">Akıllı Rehber</button>
+            <button class="sub-tab-button" type="button" data-transit-center="transit-sorgulama-merkezi">Sorgulama</button>
+            <button class="sub-tab-button" type="button" data-transit-center="ulastirma">Ulaştırma</button>
+          </div>
+
+          <div class="transit-center-pane active" id="transit-sunum">
+            <div class="transit-viewer-shell" id="transitViewerShell">
+              <div class="transit-viewer-toolbar">
+                <select id="transitPdfToc" aria-label="Sunum içindekiler">
+                  <option value="1">İçindekiler</option>
+                  <option value="2">Transit Rejimi</option>
+                  <option value="7">NCTS</option>
+                  <option value="26">NCTS İş Akışları</option>
+                  <option value="35">Araştırma İşlemleri</option>
+                  <option value="48">Tahsilat İşlemleri</option>
+                  <option value="54">Eksiklik / Fazlalık</option>
+                  <option value="63">İhracat Refakat Belgesi</option>
+                  <option value="71">TIR Sistemi</option>
+                  <option value="91">Transit Cezaları</option>
+                </select>
+                <button type="button" id="transitPdfPrev" title="Önceki sayfa">← Önceki</button>
+                <span class="transit-page-indicator">Sayfa</span>
+                <input id="transitPdfPage" type="number" min="1" value="1" aria-label="Sayfa numarası">
+                <span class="transit-page-indicator">/ <span id="transitPdfTotal">93</span></span>
+                <button type="button" id="transitPdfNext" title="Sonraki sayfa">Sonraki →</button>
+                <button type="button" id="transitPdfZoomOut" title="Uzaklaştır">−</button>
+                <span class="transit-zoom-indicator" id="transitPdfZoomLabel">100%</span>
+                <button type="button" id="transitPdfZoomIn" title="Yakınlaştır">+</button>
+                <button type="button" id="transitPdfFullscreen" title="Tam ekran">⛶ Tam Ekran</button>
+                <a class="sub-tab-button" href="https://raw.githubusercontent.com/serhansaygn-a11y/gumruk-memuru/main/Transit%20Rejimi.pdf" target="_blank" rel="noopener">PDF’yi Aç</a>
+              </div>
+              <div class="transit-pdf-stage" id="transitPdfStage">
+                <canvas id="transitPdfCanvas" aria-label="Transit Rejimi sunum sayfası"></canvas>
+              </div>
+              <div class="transit-pdf-status" id="transitPdfStatus">Sunumu açmak için bu bölüme geçin.</div>
+            </div>
+          </div>
+
+          <div class="transit-center-pane" id="transit-akilli-rehber">
+            <div class="search-box">
+              <input type="search" id="transitGuideSearch" placeholder="Rehberde ara: statü, teminat, araştırma, TIR, İRB..." autocomplete="off">
+            </div>
+            <div class="transit-guide-tabs" aria-label="Akıllı rehber konuları">
+              <button class="transit-guide-tab active" type="button" data-transit-guide="transit-rejimi">Transit Rejimi</button>
+              
+              <button class="transit-guide-tab" type="button" data-transit-guide="ncts">NCTS</button>
+              <button class="transit-guide-tab" type="button" data-transit-guide="tir">TIR</button>
+              <button class="transit-guide-tab" type="button" data-transit-guide="irb">İRB</button>
+            </div>
+            <h3 class="transit-guide-heading" id="transitGuideHeading">Transit Rejimi</h3>
+            <div class="transit-guide-grid" id="transitGuideContent"></div>
+            <div class="ncts-status-section" id="nctsStatusSection" hidden></div>
+            <div class="guide-note">Hızlı rehber eğitim ve işlem desteği amacı taşır. İşlem tarihinde yürürlükte bulunan mevzuat, talimatlar ve sistem kayıtları esas alınmalıdır.</div>
+          </div>
+
+          <div class="transit-center-pane" id="transit-sorgulama-merkezi"></div>
+        <

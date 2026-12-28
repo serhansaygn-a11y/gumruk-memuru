@@ -1,0 +1,286 @@
+<!-- ============================================================
+   mense_kontrol  sayfasi
+   Bu dosya yalnizca icerigi icerir; index.html penceresine yukler.
+   Direkt acarsan stil uygulanmayabilir - index.html ile kullanin.
+   ============================================================ -->
+
+          <h2>Menşe Kontrol</h2>
+          <div style="margin-bottom: 20px; display: flex; gap: 10px; align-items: center;">
+            <input type="text" id="menseSearchInput" placeholder="Ülke Ara..." onkeyup="performSearch()" style="flex: 1; padding: 10px; border-radius: 8px; border: 1px solid var(--muted); background: rgba(255,255,255,0.05); color: white;">
+          </div>
+          <div class="link-grid">
+            <a class="link-card" href="https://certificates.iccwbo.org/Certificate-of-Origin/Verify-the-non-preferential-Certificate-of-Origin" target="_blank">
+              <div class="mense-logo">UTO</div>
+              <div>
+                <h3>Uluslararası Ticaret Odası</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://certificateoforigin.com" target="_blank">
+              <div class="mense-logo">ESSC</div>
+              <div>
+                <h3>ESS Cert</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://www.tax.service.gov.uk/check-eori-number" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/gb.svg" alt="Birleşik Krallık Bayrağı">
+              <div>
+                <h3>Birleşik Krallık</h3>
+                <p>EORI Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://cert.ihk.de/#/home" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/de.svg" alt="Almanya Bayrağı">
+              <div>
+                <h3>Almanya</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://certificates.iccwbo.org/Certificate-of-Origin/Verify-the-non-preferential-Certificate-of-Origin" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/fr.svg" alt="Fransa Bayrağı">
+              <div>
+                <h3>Fransa</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://co.camcom.infocamere.it/gbdnfe/#!/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/it.svg" alt="İtalya Bayrağı">
+              <div>
+                <h3>İtalya</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://www.docuexport.com/verify/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/es.svg" alt="İspanya Bayrağı">
+              <div>
+                <h3>İspanya</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://etramites-pre.camaras.es/verify/search" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/es.svg" alt="İspanya Bayrağı">
+              <div>
+                <h3>İspanya (Ek Bağlantı)</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://www.digichambers.be/verify/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/be.svg" alt="Belçika Bayrağı">
+              <div>
+                <h3>Belçika</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://www.digichambers.be/en/Verify" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/lu.svg" alt="Lüksemburg Bayrağı">
+              <div>
+                <h3>Lüksemburg</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://ecert.sgs.com/community/certificate-validation" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/mt.svg" alt="Malta Bayrağı">
+              <div>
+                <h3>Malta</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://eur1.toll.no/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/no.svg" alt="Norveç Bayrağı">
+              <div>
+                <h3>Norveç</h3>
+                <p>EUR.1 Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://digitalnakomora.hr/e-javne-ovlasti/dokumenti-potvrde/potvrda-o-podrijetlu-robe/provjera-potvrde-o-podrijetlu-robe" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/hr.svg" alt="Hırvatistan Bayrağı">
+              <div>
+                <h3>Hırvatistan</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="http://isco.bg/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/bg.svg" alt="Bulgaristan Bayrağı">
+              <div>
+                <h3>Bulgaristan</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://essdocs.com/esscert-certificate-of-origin-verification" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/lt.svg" alt="Litvanya Bayrağı">
+              <div>
+                <h3>Litvanya</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://verification.tpprf.ru/search/generalForm?langData=en" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/ru.svg" alt="Rusya Bayrağı">
+              <div>
+                <h3>Rusya</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://verify.ucci.org.ua/en" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/ua.svg" alt="Ukrayna Bayrağı">
+              <div>
+                <h3>Ukrayna</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://certs.cci.by/verify/check.do?lang=eng&ncert=&nblanka=&datecert" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/by.svg" alt="Belarus Bayrağı">
+              <div>
+                <h3>Belarus</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="http://verification.expertiza.uz/expertiza/#/verification" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/uz.svg" alt="Özbekistan Bayrağı">
+              <div>
+                <h3>Özbekistan</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://cscs.chambertrust.ir/jsp/cooCheckEN.jsp" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/ir.svg" alt="İran Bayrağı">
+              <div>
+                <h3>İran</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://veco.moci.gov.kw/ECO/WebPages/ECO CERT DATA.aspx" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/kw.svg" alt="Kuveyt Bayrağı">
+              <div>
+                <h3>Kuveyt</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://eservices.chamberoman.om/coo-verify" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/om.svg" alt="Umman Bayrağı">
+              <div>
+                <h3>Umman</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://coo.bombaychamber.online/verifycertificate.aspx" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/in.svg" alt="Hindistan Bayrağı">
+              <div>
+                <h3>Hindistan</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="http://www.coobd.org/index.php/coos/exproterview1" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/bd.svg" alt="Bangladeş Bayrağı">
+              <div>
+                <h3>Bangladeş</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="http://origin.customs.gov.cn/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/cn.svg" alt="Çin Bayrağı">
+              <div>
+                <h3>Çin</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="http://check.ccpiteco.net/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/cn.svg" alt="Çin Bayrağı">
+              <div>
+                <h3>Çin (Ek Bağlantı)</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://www.verifyco.tid.gov.hk/enquiry" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/hk.svg" alt="Hong Kong Bayrağı">
+              <div>
+                <h3>Hong Kong</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://cocp.trade.gov.tw/tbmc/public/coe0160.jsp" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/tw.svg" alt="Tayvan Bayrağı">
+              <div>
+                <h3>Tayvan</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://ref.jcci.or.jp/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/jp.svg" alt="Japonya Bayrağı">
+              <div>
+                <h3>Japonya</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://cert.korcham.net/search/index.htm" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/kr.svg" alt="Güney Kore Bayrağı">
+              <div>
+                <h3>Güney Kore</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://ska.kemendag.go.id/verification-coo" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/id.svg" alt="Endonezya Bayrağı">
+              <div>
+                <h3>Endonezya</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://smarteco.vcargocloud.com/SmartECO/verify/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/sg.svg" alt="Singapur Bayrağı">
+              <div>
+                <h3>Singapur</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://newepco.dagangnet.com/home/ecolookup" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/my.svg" alt="Malezya Bayrağı">
+              <div>
+                <h3>Malezya</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://smartco.dft.gov.th/authorization/login?callbackUrl=%2F" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/th.svg" alt="Tayland Bayrağı">
+              <div>
+                <h3>Tayland</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="http://www2.douane.gov.ma/certificat/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/ma.svg" alt="Fas Bayrağı">
+              <div>
+                <h3>Fas</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://portal.ccmoz.org.mz/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/mz.svg" alt="Mozambik Bayrağı">
+              <div>
+                <h3>Mozambik</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://cmis.kenyachamber.or.ke/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/ke.svg" alt="Kenya Bayrağı">
+              <div>
+                <h3>Kenya</h3>
+                <p>Menşe Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://web.ticaret.gov.tr/rex" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/tr.svg" alt="Türk Bayrağı">
+              <div>
+                <h3>REX-Beyanı Kayıtlı İhracatçı Sistemi</h3>
+                <p>REX No Sorgulama</p>
+              </div>
+            </a>
+            <a class="link-card" href="https://medos.tobb.org.tr/" target="_blank">
+              <img src="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.5.0/flags/1x1/tr.svg" alt="Türk Bayrağı">
+              <div>
+                <h3>Elektronik ortamda düzenlenecek A.TR Dolaşım Belgeleri</h3>
+                <p>TOBB MEDOS sayfasına yönlendirir.</p>
+              </div>
+            </a>
+          </div>
+        <

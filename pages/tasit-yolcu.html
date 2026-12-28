@@ -1,0 +1,219 @@
+<!-- ============================================================
+   tasit_yolcu  sayfasi
+   Bu dosya yalnizca icerigi icerir; index.html penceresine yukler.
+   Direkt acarsan stil uygulanmayabilir - index.html ile kullanin.
+   ============================================================ -->
+
+          <h2>Taşıt-Yolcu</h2>
+          <div class="sub-tabs" aria-label="Taşıt Yolcu alt menüsü">
+            <button class="sub-tab-button active" type="button" data-tasit-tab="tasit-sistemler">Sistemler</button>
+            <button class="sub-tab-button" type="button" data-tasit-tab="tasit-rehber">Taşıt (Yolcu) Rehberi</button>
+            <button class="sub-tab-button" type="button" data-tasit-tab="tasit-muafiyetleri">Yolcu Muafiyetleri</button>
+          </div>
+          <div class="tasit-pane active" id="tasit-sistemler">
+          <div class="search-box">
+            <input type="text" id="tasitSearch" placeholder="Sorgulama, taşıt, yolcu, yat, liman ara...">
+          </div>
+          <div class="link-grid-vertical">
+            <a href="https://online.gtb.gov.tr/EGMYolcuSorgulama/Default.aspx?ReturnUrl=%2fEGMYolcuBilgileriSorgula.aspx" target="_blank" class="link-card-vertical">
+              <h3>EGM Yolcu Sorgulama</h3>
+              <p>Emniyet Genel Müdürlüğü yolcu sorgulama sistemi</p>
+              <div class="url">https://online.gtb.gov.tr/EGMYolcuSorgulama/...</div>
+            </a>
+            <a href="https://uygulama.gtb.gov.tr/TasitSorgu/Account/Login_2?ReturnUrl=%2fTasitSorgu%2f" target="_blank" class="link-card-vertical">
+              <h3>Taşıt Tescil Sorgulama - Kara Taşıtları</h3>
+              <p>Kara taşıtları tescil ve sorgulama</p>
+              <div class="url">https://uygulama.gtb.gov.tr/TasitSorgu/...</div>
+            </a>
+            <a href="http://pts.gtb.gov.tr/" target="_blank" class="link-card-vertical">
+              <h3>Plaka Tanıma Sistemi - Kara Kapıları</h3>
+              <p>Kara kapılarında plaka tanıma sistemi</p>
+              <div class="url">http://pts.gtb.gov.tr/</div>
+            </a>
+            <a href="https://online.gtb.gov.tr/MobilUygulamalar" target="_blank" class="link-card-vertical">
+              <h3>Mobil Uygulamalar</h3>
+              <p>Gümrük mobil uygulamaları</p>
+              <div class="url">https://online.gtb.gov.tr/MobilUygulamalar</div>
+            </a>
+            <a href="https://uygulama.gtb.gov.tr/LimanTekPencere/Account/Login?ReturnUrl=%2fLimanTekPencere%2fGumruk%2fGumrukAnaSayfa" target="_blank" class="link-card-vertical">
+              <h3>Liman Tek Pencere - Gemi</h3>
+              <p>Limanlarda tek pencere sistemi</p>
+              <div class="url">https://uygulama.gtb.gov.tr/LimanTekPencere/...</div>
+            </a>
+            <a href="https://voy.ticaret.gov.tr/auth/login" target="_blank" class="link-card-vertical">
+              <h3>Varış Öncesi Yolcu İzleme - Uçak</h3>
+              <p>Uçak yolcuları ön izleme sistemi</p>
+              <div class="url">https://voy.ticaret.gov.tr/auth/login</div>
+            </a>
+            <a href="https://online.gtb.gov.tr/YatTakip/Giris" target="_blank" class="link-card-vertical">
+              <h3>Yat Takip - Yat</h3>
+              <p>Yat giriş-çıkış takip sistemi</p>
+              <div class="url">https://online.gtb.gov.tr/YatTakip/Giris</div>
+            </a>
+            <a href="https://e-denizcilik.uab.gov.tr/login" target="_blank" class="link-card-vertical">
+              <h3>Seyir İzin Belgesi (Transitlog) - Yat</h3>
+              <p>Yatlar için seyir izin belgesi</p>
+              <div class="url">https://e-denizcilik.uab.gov.tr/login</div>
+            </a>
+            <a href="https://uygulama.gtb.gov.tr/GumrukAGC/" target="_blank" class="link-card-vertical">
+              <h3>Serbest Bölgeler Bilgi Sistemi</h3>
+              <p>Serbest bölgeler bilgi ve işlem sistemi</p>
+              <div class="url">https://uygulama.gtb.gov.tr/GumrukAGC/</div>
+            </a>
+            <a href="https://online.gtb.gov.tr/WebTax/Login.aspx?ReturnUrl=%2fWebTax" target="_blank" class="link-card-vertical">
+              <h3>Vergi Transfer Programı</h3>
+              <p>Vergi transfer işlemleri</p>
+              <div class="url">https://online.gtb.gov.tr/WebTax/...</div>
+            </a>
+            <a href="https://online.gtb.gov.tr/MuhafazaEntegrasyon/" target="_blank" class="link-card-vertical">
+              <h3>IMI Kayıt - Noter / PTS / EGM</h3>
+              <p>Entegre muhafaza bilgi sistemi</p>
+              <div class="url">https://online.gtb.gov.tr/MuhafazaEntegrasyon/</div>
+            </a>
+            <a href="https://uygulama.gtb.gov.tr/NakitBeyan" target="_blank" class="link-card-vertical">
+              <h3>Nakit Beyan</h3>
+              <p>Giriş-çıkışte nakit beyan sistemi</p>
+              <div class="url">https://uygulama.gtb.gov.tr/NakitBeyan</div>
+            </a>
+            <a href="https://uygulama.gtb.gov.tr/MuafiyetLimitKontrol/" target="_blank" class="link-card-vertical">
+              <h3>Muafiyet Limit Kontrol - Free Shop</h3>
+              <p>Free shop muafiyet limit kontrolü</p>
+              <div class="url">https://uygulama.gtb.gov.tr/MuafiyetLimitKontrol/</div>
+            </a>
+            <a href="https://uygulama.gtb.gov.tr/NakitBeyan" target="_blank" class="link-card-vertical">
+              <h3>Yolcu Beraberi Numune, Sergi ve Fuar Eşyası</h3>
+              <p>Yolcu beraberinde numune ve fuar eşyası beyanı</p>
+              <div class="url">https://uygulama.gtb.gov.tr/NakitBeyan</div>
+            </a>
+          </div>
+          </div>
+
+          <div class="tasit-pane" id="tasit-rehber">
+            <div class="search-box">
+              <input type="search" id="guideSearch" placeholder="Rehberde ara: 185 gün, vekâlet, belge, süre, ceza..." autocomplete="off">
+            </div>
+            <div class="guide-toolbar" aria-label="Rehber konu filtreleri">
+              <button class="guide-filter active" type="button" data-guide-filter="all">Tümü</button>
+              <button class="guide-filter" type="button" data-guide-filter="yerlesiklik">Yerleşiklik</button>
+              <button class="guide-filter" type="button" data-guide-filter="sure">Süreler</button>
+              <button class="guide-filter" type="button" data-guide-filter="belge">Belgeler</button>
+              <button class="guide-filter" type="button" data-guide-filter="kullanim">Kullanım</button>
+              <button class="guide-filter" type="button" data-guide-filter="ceza">Ceza</button>
+            </div>
+            <div class="guide-list" id="guideList">
+              <details class="guide-item" data-category="yerlesiklik">
+                <summary>Kimler yabancı plakalı taşıtla Türkiye’ye giriş yapabilir?</summary>
+                <div class="guide-answer">Olağan durumda yurtdışında ikamet eden ve giriş tarihinden geriye doğru son bir yılda <strong>en az 185 gün fiilen yurtdışında bulunan</strong> kişiler, ikamet yerlerinde adlarına kayıtlı bir taşıtı geçici olarak getirebilir. AB/EFTA ülkelerinde ikamet edenler, bu ülkelerden birinde adlarına kayıtlı taşıtı da getirebilir.</div>
+              </details>
+              <details class="guide-item" data-category="yerlesiklik">
+                <summary>185 günlük yurtdışı yerleşiklik süresi nasıl hesaplanır?</summary>
+                <div class="guide-answer">Giriş tarihinden geriye doğru 365 günlük dönem esas alınır. Kesintili veya kesintisiz toplam yurtdışı kalış süresi hesaplanır; <strong>185 gün veya daha fazla</strong> yurtdışında bulunulması gerekir. Farklı pasaport veya kimlik kullanıldıysa gümrük idaresine bilgi verilmelidir.</div>
+              </details>
+              <details class="guide-item" data-category="yerlesiklik sure">
+                <summary>185 gün şartı her girişte yeniden aranır mı?</summary>
+                <div class="guide-answer"><strong>Evet.</strong> Taşıtın önceki girişten kalan süresi bulunsa bile her yeni girişte son bir yıllık yurtdışı yerleşiklik şartı kontrol edilir. Taşıtsız olarak Türkiye’de geçirilen süre, taşıta verilen 730 günlük süreden düşmez; ancak yerleşiklik hesabını etkiler.</div>
+              </details>
+              <details class="guide-item" data-category="yerlesiklik sure">
+                <summary>Yurtdışından emeklilerde 185 gün şartı ne zaman aranmaz?</summary>
+                <div class="guide-answer">Yurtdışından emekli olanların emeklilik tarihinden sonra adlarına kayıtlı taşıtı Türkiye’ye <strong>ilk defa getirmelerinde</strong> 185 gün şartı aranmaz. Taşıtın 730 günlük süresi dolmadan çıkıp kalan süreden yararlanmak üzere süresi içinde tekrar girişte de 185 gün şartı aranmaz.</div>
+              </details>
+              <details class="guide-item" data-category="belge">
+                <summary>Türkiye’ye girişte hangi belgeler aranır?</summary>
+                <div class="guide-answer"><ul><li>Taşıt ruhsatı veya mülkiyet belgesi</li><li>Sürücü belgesi</li><li>Pasaport/kimlik ve gerektiğinde yurtdışı ikamet belgesi</li><li>Türkiye’de geçerli trafik sigortası</li><li>Emekliler için onaylı Türkçe tercümeli emeklilik belgesi</li><li>Duruma göre vekâletname, kira sözleşmesi veya şirket çalışanı/ortağı belgesi</li></ul>Gümrük kayıt işlemleri ücretli değildir.</div>
+              </details>
+              <details class="guide-item" data-category="sure">
+                <summary>Taşıta ne kadar süre verilir?</summary>
+                <div class="guide-answer">Yurtdışında yerleşik vatandaşlar ve Türkiye’de oturma izni bulunan yabancılar için en fazla <strong>730 gün</strong>; oturma izni bulunmayan yabancılar için 180 günde toplam <strong>90 gün</strong>; tüzel kişiliğe ait vekâletli taşıtlarda en fazla <strong>90 gün</strong> verilir. Kiralık taşıtta süre, sözleşme süresini ve 730 günü aşamaz.</div>
+              </details>
+              <details class="guide-item" data-category="sure yerlesiklik">
+                <summary>Bir aylık giriş süresinden kimler yararlanabilir?</summary>
+                <div class="guide-answer">730 günlük hakkını tüketen veya 185 gün şartını sağlayamayan <strong>AB, EFTA, Büyük Britanya ve Kuzey İrlanda Birleşik Krallığı</strong> ülkelerinde yerleşik kişilerin, bu ülkelerde adlarına kayıtlı taşıtlarına girişte bir ay süre verilebilir. Bu hak, Türkiye’ye giriş tarihinden geriye doğru 365 gün içerisinde yalnız bir kez kullanılabilir. <strong>Dayanak: Tebliğ md. 6/3.</strong></div>
+              </details>
+              <details class="guide-item" data-category="sure">
+                <summary>Daha önce kullanılan süreden sonra kalan süre nasıl hesaplanır?</summary>
+                <div class="guide-answer">Son 185 gün içinde getirilen taşıt için kullanılan günler 730 günlük haktan düşülür. Oturma izni ve mavi kartı bulunmayan yabancılarda ise son 180 gün içindeki kullanım 90 günlük haktan düşülerek kalan süre verilir.</div>
+              </details>
+              <details class="guide-item" data-category="belge kullanim">
+                <summary>Başkasına ait taşıt vekâlet veya kiralama ile getirilebilir mi?</summary>
+                <div class="guide-answer">Getiren kişi ile taşıt sahibinin yurtdışında yerleşik olması ve taşıtın kural olarak getiren kişinin ikamet ülkesinde kayıtlı bulunması gerekir. Kiralık taşıtta kira sözleşmesi; vekâletli taşıtta geçerli vekâletname sunulmalıdır. AB/EFTA ikametlileri için kayıt ülkesi konusunda özel istisna bulunur.</div>
+              </details>
+              <details class="guide-item" data-category="belge">
+                <summary>Vekâletli taşıtta hangi belgeler kabul edilir?</summary>
+                <div class="guide-answer">Elçilik, konsolosluk veya noter onaylı vekâletname; tarafların giriş gümrüğünde birlikte düzenlediği gümrük onaylı vekâletname ya da ilgili ülkenin resmi makamınca onaylanmış belge kabul edilebilir. Tüzel kişiliklerde ayrıca firma onaylı vekâletname ve ortaklık/çalışanlık belgesi aranır. Gerekli belgelerin onaylı Türkçe tercümesi sunulmalıdır.</div>
+              </details>
+              <details class="guide-item" data-category="kullanim">
+                <summary>Yabancı plakalı taşıtı Türkiye’de kimler kullanabilir?</summary>
+                <div class="guide-answer">İzin hak sahibi ile yurtdışında yerleşik <strong>eşi, anne-babası ve çocukları</strong> kullanabilir. Akrabalık ve yurtdışı ikamet belgeleri araçta bulunmalıdır. Bunların dışındaki kişiler, vekâletnameleri olsa dahi aracı kullanamaz.</div>
+              </details>
+              <details class="guide-item" data-category="kullanim belge">
+                <summary>Taşıtı Türkiye’de bırakıp taşıtsız yurtdışına çıkılabilir mi?</summary>
+                <div class="guide-answer">Evet. Taşıt en yakın gümrük idaresine teslim edilmeli veya aracın kullanılmayacağına dair taahhütname gümrükten ya da e-Devlet hizmetinden verilmelidir. <strong>Gümrüğe teslimde süre durur; taahhütname ile çıkışta süre işlemeye devam eder.</strong> Taahhüt süresince araç hiç kimse tarafından kullanılamaz.</div>
+              </details>
+              <details class="guide-item" data-category="kullanim belge">
+                <summary>Taşıt vekâletnameyle yurtdışı edilebilir mi?</summary>
+                <div class="guide-answer">Geçerli vekâletname bulunması, taşıtı çıkaracak kişinin yurtdışında yerleşik olması ve kural olarak tarafların gümrüğe birlikte başvurması gerekir. Elçilik, konsolosluk veya noter onaylı vekâletnamede yalnız vekâlet alanın başvurması yeterlidir.</div>
+              </details>
+              <details class="guide-item" data-category="kullanim">
+                <summary>Yabancı plakalı taşıt Türkiye’de devredilebilir mi?</summary>
+                <div class="guide-answer">Genel kural olarak <strong>devredilemez.</strong> Yalnızca geçici giriş belgesi veya karnesi kapsamında taşıt ithal etme hakkı bulunan aynı aile ünitesindeki bir kişiye, özel şartlarla mülkiyet devrine izin verilebilir.</div>
+              </details>
+              <details class="guide-item" data-category="ceza">
+                <summary>Hangi durumlarda ceza uygulanır?</summary>
+                <div class="guide-answer">Taşıtın amacı dışında kullanılması, kiralanması/ödünç verilmesi/satılması, hak sahibi olmayan kişiye kullandırılması, parçalarının izinsiz değiştirilmesi, süresi sonunda çıkarılmaması veya farklı kimliklerle yerleşiklik şartı sağlanmış gibi işlem yaptırılması ceza ve taşıtın gümrükçe teslim alınması sonucunu doğurabilir. <strong>Parasal tutarlar her yıl değiştiğinden güncel mevzuat kontrol edilmelidir.</strong></div>
+              </details>
+              <details class="guide-item" data-category="kullanim">
+                <summary>Kaza yapan yabancı plakalı taşıt nasıl tamir edilir?</summary>
+                <div class="guide-answer">Taşıt sahibi veya yetkilendirilmiş kişi talepte bulunur. Tamir, gümrükçe uygun görülen yerde ve gümrüğün gözetimi altında yapılır.</div>
+              </details>
+              <details class="guide-item" data-category="belge">
+                <summary>Taşıt Ön Beyanı ne zaman ve nereden yapılır?</summary>
+                <div class="guide-answer">Yola çıkmadan en fazla <strong>15 gün önce</strong> Ticaret Bakanlığı E-İşlemler menüsü veya e-Devlet’teki Taşıt Ön Beyan hizmeti üzerinden kişi ve taşıt bilgileri girilebilir. Bu işlem sınır kapısındaki kayıt süresini kısaltır.</div>
+              </details>
+              <details class="guide-item" data-category="belge">
+                <summary>Hangi durumlarda taşıtın Türkiye’ye girişine izin verilmez?</summary>
+                <div class="guide-answer">Geçerli mülkiyet belgesi veya vekâletname ibraz edilmemesi; sigortanın süresinin bitmiş olması, Türkiye’nin tamamını kapsamaması ya da yeşil kartta “TR” ibaresinin çizilmiş olması halinde girişe izin verilmez. Süresi geçmiş, Türkiye’de geçerli olmayan veya usulüne uygun düzeltilmemiş kazıntı ve silinti bulunan belgeler kabul edilmez. <strong>Dayanak: Tebliğ md. 24.</strong></div>
+              </details>
+              <details class="guide-item" data-category="sure yerlesiklik">
+                <summary>Kişinin ve taşıtın süreleri birlikte nasıl hesaplanır?</summary>
+                <div class="guide-answer">Kişi ve taşıt için süreler ayrı ayrı hesaplanır ve <strong>kısa olan süre</strong> taşıta verilir. Hakkın tamamı kullanıldıktan sonra yeniden taşıt getirilebilmesi için hem kişinin hem taşıtın çıkıştan itibaren en az 185 gün fiilen yurtdışında bulunması gerekir. Mülkiyet değişikliği yapılmış taşıtın önceki Türkiye süreleri yeni hesapta dikkate alınmaz. <strong>Dayanak: Tebliğ md. 6/4, 6/6 ve 6/7.</strong></div>
+              </details>
+              <details class="guide-item" data-category="belge">
+                <summary>Taşıtla birlikte getirilen römork veya karavan ayrıca kaydedilir mi?</summary>
+                <div class="guide-answer"><strong>Evet.</strong> Kişisel kullanıma mahsus taşıt tarafından çekilerek birlikte getirilen römork ve karavan için 1 No.lu Taşıt Takip Programında ayrı kayıt oluşturulur. <strong>Dayanak: Tebliğ md. 5/1.</strong></div>
+              </details>
+              <details class="guide-item" data-category="sure belge">
+                <summary>Taşıtın yurtta kalma süresi hangi durumlarda uzatılabilir?</summary>
+                <div class="guide-answer">Kaza, yangın, hastalık, tutukluluk, beklenmeyen hâl veya olağan dışı durumun süre içinde meydana geldiği resmî belgelerle kanıtlanırsa süre uzatımı istenebilir. Başvurunun taşıtın mevcut süresi dolmadan yapılması esastır. Sağlık raporunda istirahat süresi bulunmalı; özel sağlık kuruluşu raporları ilgili sağlık makamınca onaylanmış olmalıdır. <strong>Dayanak: Tebliğ md. 17.</strong></div>
+              </details>
+              <details class="guide-item" data-category="belge kullanim">
+                <summary>Yabancı plakalı taşıt Türkiye’de çalınırsa ne yapılır?</summary>
+                <div class="guide-answer">Emniyet veya jandarma tarafından düzenlenen belge ile mahkeme kararı ya da Cumhuriyet savcılığından alınan belgeyle gümrük idaresine başvurulur. Çalındığı ispatlanan taşıtın vergileri aranmaz ve kaydı çalıntı tarihi itibarıyla kapatılır. Taşıt daha sonra bulunursa gümrük gözetimine alınır; sahibinin başvurusunda kalan süre üzerinden yeniden giriş kaydı yapılabilir. <strong>Dayanak: Tebliğ md. 30.</strong></div>
+              </details>
+              <details class="guide-item" data-category="belge kullanim">
+                <summary>Kullanılamaz hâle gelen kazalı taşıt için hangi işlem yapılır?</summary>
+                <div class="guide-answer">Kullanılamayacak derecede hasarlı taşıtın vergileri aranmaz; taşıtın yurtdışı edilmesi veya gümrüğe terk edilmesi gerekir. Kaza; olayın niteliğine göre mahkeme/savcılık yazısı, emniyet-jandarma tutanağı veya yetkili sigorta eksperi raporuyla belgelenir. Tamir gerekiyorsa gümrüğün uygun gördüğü yerde ve gözetimi altında yapılır. <strong>Dayanak: Tebliğ md. 31.</strong></div>
+              </details>
+              <details class="guide-item" data-category="sure kullanim">
+                <summary>Taşıt geçici olarak gümrük idaresine bırakılabilir mi?</summary>
+                <div class="guide-answer"><strong>Evet.</strong> Gümrükçe teslim alınan taşıt üç ay gümrük gözetiminde kalabilir; talep edilirse mücbir sebep belgesi aranmadan üç aya kadar ek süre verilebilir. Bu sürede taşıt için gümrükçe onaylanmış bir işlem veya kullanım belirlenmezse tasfiye hükümleri uygulanabilir. <strong>Dayanak: Tebliğ md. 32.</strong></div>
+              </details>
+              <details class="guide-item" data-category="belge kullanim">
+                <summary>Taşıt sahibinin ölümü hâlinde nasıl işlem yapılır?</summary>
+                <div class="guide-answer">Ölüm belgelendirildiğinde taşıt üçüncü kişiler tarafından ceza uygulanmadan gümrüğe teslim edilebilir. Taşıtın yurtdışı edilmesi için mahkeme kararıyla belirlenen tüm mirasçıların vekâletlerinin sunulması gerekir. Taşıt teslim veya yurtdışı edilmezse vergiler, mirası reddetmeyen mirasçılardan tahsil edilir; ayrıca para cezası uygulanmaz. <strong>Dayanak: Tebliğ md. 19/4, 20/4 ve 29/4.</strong></div>
+              </details>
+              <details class="guide-item" data-category="ceza">
+                <summary>Vergi ve cezaların ödenmesi taşıtı serbest dolaşıma sokar mı?</summary>
+                <div class="guide-answer"><strong>Hayır.</strong> Şart ihlali nedeniyle vergi ve cezaların tahsil edilmiş olması, taşıtın serbest dolaşıma girdiği anlamına gelmez. Vergi ve cezalar ödenmiş olsa bile taşıtın yurtdışı edilmesi gerekir. <strong>Dayanak: Tebliğ md. 20/7.</strong></div>
+              </details>
+              <details class="guide-item" data-category="belge">
+                <summary>Taşıt yurtdışı edilmiş fakat sistem kaydı kapanmamışsa ne yapılır?</summary>
+                <div class="guide-answer">Taşıtın yurtdışında olduğu yabancı ülkenin resmî belgeleriyle kanıtlanarak herhangi bir gümrük idaresinden kayıt kapatma talep edilebilir. Taşıt çıkmış fakat pasaporta çıkış kaşesi uygulanmamışsa, çıkışın doğrulanması üzerine kayıt kapatılır ve gerekli pasaport işlemi yapılır. <strong>Dayanak: Tebliğ md. 21.</strong></div>
+              </details>
+            </div>
+            <div class="guide-note">Bu modül, Ticaret Bakanlığı “Yabancı Plakalı Kara Taşıtları İçin Yolcu Rehberi” ile Geçici İthal Edilen Kara Taşıtlarına İlişkin Gümrük Genel Tebliği esas alınarak hazırlanmış hızlı erişim özetidir. İşlem tarihinde yürürlükte bulunan güncel mevzuat, talimatlar ve sistem kayıtları esas alınmalıdır.</div>
+          </div>
+          <div class="tasit-pane" id="tasit-muafiyetleri">
+            <div class="tasit-muafiyet-head"><div><strong>Yolcu Muafiyetleri</strong><br>Yolcu işlemleri, eşya muafiyetleri, limitler ve sık sorulan sorular</div><span>Ayrı rehber HTML sayfası</span></div>
+            <iframe class="tasit-muafiyet-frame" id="tasitMuafiyetFrame" src="yolcu-muafiyetleri.html" title="Yolcu İşlemleri ve Gümrük Muafiyetleri Rehberi" loading="lazy"></iframe>
+          </div>
+        <

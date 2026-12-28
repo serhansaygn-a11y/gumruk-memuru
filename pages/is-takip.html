@@ -1,0 +1,26 @@
+<!-- ============================================================
+   is_takip  sayfasi
+   Bu dosya yalnizca icerigi icerir; index.html penceresine yukler.
+   Direkt acarsan stil uygulanmayabilir - index.html ile kullanin.
+   ============================================================ -->
+
+          <div class="toolkit-heading">
+            <div><span class="toolkit-kicker">KİŞİSEL ÇALIŞMA ALANI</span><h2>📋 İş Takip Merkezi</h2><p>Kısa referanslarla işlerini ve tarihlerini tek listede takip et.</p></div>
+            <span class="tracker-local-badge">● Bu tarayıcıda saklanır</span>
+          </div>
+          <div class="tracker-layout">
+            <form class="tool-card tracker-form" id="workTrackerForm">
+              <div class="tool-card-head"><span>＋</span><div><h3>Yeni iş ekle</h3><p>Hassas belge veya kişi bilgisi yerine kısa bir referans kullan.</p></div></div>
+              <label class="tool-field">Kısa referans<input id="workTrackerRef" type="text" maxlength="60" placeholder="Örn. dosya kodu veya kendi kısa notun" required></label>
+              <label class="tool-field">Yapılacak iş<input id="workTrackerTitle" type="text" maxlength="160" placeholder="Örn. belge kontrolünü tamamla" required></label>
+              <div class="tool-inline-fields"><label class="tool-field">Son tarih<input id="workTrackerDue" type="date"></label><label class="tool-field">Durum<select id="workTrackerStatus"><option>Bekliyor</option><option>Devam ediyor</option><option>Tamamlandı</option></select></label></div>
+              <button type="submit" class="toolkit-button tracker-add">İş ekle</button>
+            </form>
+            <section class="tool-card tracker-list-panel" aria-labelledby="workTrackerListTitle">
+              <div class="tracker-list-head"><div><h3 id="workTrackerListTitle">İşlerim <span id="workTrackerCount">0</span></h3><p>Durumu değiştirebilir veya CSV olarak dışa aktarabilirsin.</p></div><button class="toolkit-button secondary" type="button" id="workTrackerCsv">CSV indir</button></div>
+              <div class="tracker-filter-row"><input id="workTrackerSearch" type="search" placeholder="Referans veya iş ara" aria-label="İş listesinde ara"><select id="workTrackerFilter" aria-label="İş durumuna göre filtrele"><option value="all">Tüm işler</option><option value="open">Açık işler</option><option value="done">Tamamlananlar</option></select></div>
+              <div id="workTrackerList" class="work-tracker-list" aria-live="polite"></div>
+              <div class="tool-status" id="workTrackerMessage" aria-live="polite">İş kayıtları yalnızca bu tarayıcıda saklanır.</div>
+            </section>
+          </div>
+        <

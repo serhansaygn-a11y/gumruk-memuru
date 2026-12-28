@@ -1,0 +1,1064 @@
+  <!doctype html>
+  <html lang="tr">
+  <head>
+      <script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+      <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#00f6d2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Gümrük Paneli" />
+  <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="css/style.css?v=15" />
+  <script>
+    /* Kaydedilen renk temasını CSS'ten önce uygula (görsel flaşı olmaz) */
+    try {
+      var savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    } catch (e) {}
+  </script>
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <title>Gümrük – Hızlı Erişim Paneli</title>
+  
+  
+  
+
+
+
+
+
+</head>
+  <body data-theme="dark">
+  <button id="themeToggleBtn" onclick="toggleTheme()" title="Renk temaları" aria-label="Renk temalarını aç" aria-haspopup="dialog" aria-expanded="false">🌓</button>
+    <button id="installAppBtn" type="button" title="Uygulamayı kur" aria-label="Uygulamayı kur">⬇</button>
+
+    <div id="themePicker" class="theme-picker" role="dialog" aria-label="Renk temaları" hidden>
+      <div class="theme-picker-head">
+        <strong>Renk Teması</strong>
+        <button type="button" class="theme-picker-close" id="themePickerClose" aria-label="Tema panelini kapat">×</button>
+      </div>
+      <div class="theme-picker-grid" id="themePickerGrid"></div>
+      <div class="theme-picker-foot">Seçilen tema bu tarayıcıda saklanır ve bir sonraki açılışta otomatik uygulanır.</div>
+    </div>
+    <div class="app">
+      <header>
+        <div class="header-left">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/b/b4/Flag_of_Turkey.svg" alt="Türk Bayrağı">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Flag_of_the_Customs_Administration_of_Turkey.svg" alt="Gümrük Bayrağı">
+        </div>
+
+        <div class="header-center">
+          <h1>Gümrük – Hızlı Erişim Paneli</h1>
+          <p>Gümrük işlemleri için modern kaynak</p>
+          <div style="max-width: 560px; margin: 10px auto; padding: 0 20px;">
+    <input type="text" id="superSearch" placeholder="Sistem, link veya içerik ara..." 
+          style="width: 100%; padding: 10px 20px; border-radius: 30px; border: 1px solid var(--border); background: var(--card); color: var(--text); outline: none; box-shadow: var(--accent-glow);">
+  </div>
+        </div>
+        
+
+        <div class="header-right">
+          <div class="right-images">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/61/G%C3%9CMR%C3%9CK_%C4%B0LK_LOGOlogo.png" alt="Gümrük Logo">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b1/T.C._G%C3%9CMR%C3%9CKLER%C4%B0_TURKISH_CUSTOMS..png" alt="T.C. Gümrükleri">
+            <img src="https://i.pinimg.com/1200x/b7/3f/34/b73f34bfd2705436fb27183f5ad3d665.jpg" alt="Mustafa Kemal Atatürk">
+          </div>
+          <div class="datetime" id="datetime"></div>
+        </div>
+      </header>
+
+
+  <div class="currency-bar" style="display: flex; justify-content: flex-start; gap: 10px; margin-top: 8px; margin-bottom: 16px; padding-left: 0; flex-wrap: wrap; width: 100%;">
+      
+      <div id="usd-box" style="background: var(--card); padding: 4px 12px; border-radius: 8px; border: 1px solid var(--border); min-width: 92px;">
+          <span style="color: var(--muted); font-size: 11px; display: block; text-align: left;">USD/TRY</span>
+          <strong id="usd-rate" style="color: var(--accent); font-size: 15px; display: block; text-align: left;">--.--</strong>
+      </div>
+      <div id="eur-box" style="background: var(--card); padding: 4px 12px; border-radius: 8px; border: 1px solid var(--border); min-width: 92px;">
+          <span style="color: var(--muted); font-size: 11px; display: block; text-align: left;">EUR/TRY</span>
+          <strong id="eur-rate" style="color: var(--accent); font-size: 15px; display: block; text-align: left;">--.--</strong>
+      </div>
+      <div id="gbp-box" style="background: var(--card); padding: 4px 12px; border-radius: 8px; border: 1px solid var(--border); min-width: 92px;">
+          <span style="color: var(--muted); font-size: 11px; display: block; text-align: left;">GBP/TRY</span>
+          <strong id="gbp-rate" style="color: var(--accent); font-size: 15px; display: block; text-align: left;">--.--</strong>
+          
+      </div>
+      <a href="https://www.tcmb.gov.tr/kurlar/kurlar_tr.html" target="_blank" 
+    style="display: flex; align-items: center; justify-content: center; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0 15px; text-decoration: none; transition: 0.3s; height: 36px; margin-left: 8px; border-left: 3px solid var(--accent);">
+      <span style="color: var(--accent); font-size: 11px; font-weight: bold; letter-spacing: 1px;">TCMB ARŞİV</span>
+  </a>
+  <button type="button" id="bist100Toggle" class="bist100-toggle" onclick="openBist100()" aria-haspopup="dialog">📈 BIST 100</button>
+  <button type="button" id="maktu241Toggle" class="bist100-toggle maktu241-toggle" onclick="openMaktu241()" aria-haspopup="dialog" title="241. madde maktu ceza hesaplayıcısını aç">⚖️ 241</button>
+  <button type="button" id="radioToggle" class="bist100-toggle radio-toggle" title="Radyoyu aç/kapa" aria-pressed="false" aria-label="Radyoyu aç veya durdur">📻</button>
+  <button type="button" id="musicCenterToggle" class="bist100-toggle music-center-toggle" onclick="openMusicCenter()" aria-haspopup="dialog" aria-label="Audius Müzik" title="Audius Müzik">🎵</button>
+  <a class="bist100-toggle apple-music-toggle" href="https://music.apple.com/tr/new" target="_blank" rel="noopener" aria-label="Apple Music" title="Apple Music Türkiye'yi aç"></a>
+  <div style="background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 0 15px; height: 42px; display: flex; align-items: center; white-space: nowrap;">
+      <span id="canli-zaman" style="color: var(--accent); font-size: 13px; font-weight: bold;">Yükleniyor...</span>
+  </div>
+  </div>
+
+
+      <audio id="turkishRadioPlayer" preload="none"></audio>
+
+      <div class="main-container">
+        <nav class="tabs">
+          <button class="tab-button active" data-tab="anasayfa">Ana Sayfa</button>
+          <button class="tab-button" data-tab="sehitlerimiz">Şehitlerimiz</button>
+          <button class="tab-button" data-tab="favoriler">⭐ Favorilerim</button>
+          <button class="tab-button" data-tab="mevzuat">Mevzuat-Tarife</button>
+          <button class="tab-button" data-tab="Gümrük Uygulamaları">Gümrük Uygulamaları</button>
+          <button class="tab-button" data-tab="personel">Personel</button>
+          <button class="tab-button" data-tab="transit_bilgi">Transit Bilgi Merkezi</button>
+          <button class="tab-button" data-tab="tasit_yolcu">Taşıt Yolcu</button>
+          <button class="tab-button" data-tab="mense_kontrol">Menşe Kontrol</button>
+          <button class="tab-button" data-tab="referanslar">Referans Mesajları</button>
+          <button class="tab-button" data-tab="istatistikler">İstatistikler ve Veri Tabanları</button>
+          <button class="tab-button" data-tab="arac_kutusu">🧰 Araç Kutusu</button>
+          <button class="tab-button tool241-nav-button" type="button" onclick="openMaktu241()" aria-label="241 Maktu Ceza Hesabı" title="241 Maktu Ceza Hesabı">⚖️ 241</button>
+          <button class="tab-button" data-tab="is_takip">📋 İş Takip</button>
+          </nav>
+
+      <section class="tab-content" id="favoriler">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+        <section class="tab-content" id="is_takip">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+                <section class="tab-content" id="arac_kutusu">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content active" id="anasayfa">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content" id="sehitlerimiz">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content" id="mevzuat">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content" id="tarife">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content" id="Gümrük Uygulamaları">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content" id="personel">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content" id="transit_bilgi">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content" id="transit">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content" id="tasit_yolcu">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content" id="ulastirma">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content" id="mense_kontrol">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+        
+        <section class="tab-content" id="referanslar">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content" id="istatistikler">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+        <section class="tab-content" id="tir">
+            <p class="page-loading">İçerik yükleniyor…</p>
+        </section>
+
+
+      </div>
+
+      <footer>
+        <div class="sig">
+          <a href="https://www.linkedin.com/in/serhansaygin/" target="_blank">
+            <span class="sig-signature">Serhan SAYGIN</span>
+            <span class="sig-underline" aria-hidden="true"></span>
+            <span class="sig-title">Gümrük Memuru</span>
+          </a>
+        </div>
+      </footer>
+    </div>
+
+    <div id="imageModal" class="modal">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div class="modal-content" id="modalInnerContent">
+          </div>
+    </div>
+
+    <div id="musicCenterModal" class="music-center-overlay" role="dialog" aria-modal="true" aria-labelledby="musicCenterTitle">
+      <div class="music-center-windowbar"><div><strong id="musicCenterTitle">🎵 Audius Müzik</strong><span>Audius açık müzik kataloğu</span></div><button type="button" class="music-center-close" onclick="closeMusicCenter()" aria-label="Audius Müzik penceresini kapat">×</button></div>
+      <iframe id="musicCenterFrame" class="music-center-frame" title="Audius Müzik" loading="lazy"></iframe>
+    </div>
+
+    <div id="maktu241Modal" class="maktu241-overlay" role="dialog" aria-modal="true" aria-label="241 Maktu Ceza Hesabı" tabindex="-1">
+      <iframe id="maktu241Frame" class="maktu241-frame" title="241 Maktu Ceza Hesabı" loading="lazy"></iframe>
+    </div>
+
+    <div id="bist100Modal" class="bist100-overlay" role="dialog" aria-modal="true" aria-labelledby="bist100Title">
+      <div class="bist100-panel">
+        <div class="bist100-head">
+          <div>
+            <span class="bist100-kicker">BORSA İSTANBUL • PİYASA HAREKETLERİ</span>
+            <h2 id="bist100Title">📈 BIST 100 <small>Canlı Piyasa</small></h2>
+            <p>Fiyat, günlük değişim ve işlem verilerini panelden ayrılmadan inceleyin.</p>
+          </div>
+          <button type="button" class="bist100-close" onclick="closeBist100()" aria-label="BIST 100 penceresini kapat">×</button>
+        </div>
+        <div class="bist100-tools">
+          <form id="bistSymbolForm" class="bist-symbol-search" onsubmit="searchBistSymbol(event)">
+            <span>⌕</span>
+            <input id="bistSymbolInput" type="search" placeholder="Hisse kodu ara: THYAO, ASELS, TUPRS…" aria-label="BIST hisse kodu" autocomplete="off">
+            <button type="submit">Hisse Ara</button>
+          </form>
+          <button type="button" id="bistFavoriteBtn" class="bist-favorite-btn" onclick="toggleBistFavorite()" disabled>☆ Favoriye Ekle</button>
+          <button type="button" class="bist-ranking-btn" onclick="showBistRanking()">☷ Canlı Sıralama</button>
+        </div>
+        <div id="bistFavoritesLine" class="bist-favorites-line empty">
+          <strong>★ Favorilerim</strong>
+          <div id="bistFavorites" class="bist-favorites"><small>Henüz favori hisse eklenmedi.</small></div>
+        </div>
+        <div id="bistViewLabel" class="bist-view-label">BIST hisseleri • Günlük performans sıralaması</div>
+        <div id="bist100Widget" class="bist100-widget">
+          <div class="bist100-loading"><span></span> Piyasa verileri hazırlanıyor…</div>
+        </div>
+        <div class="bist100-note"><span>● Piyasa verisi</span><small>BIST ücretsiz verileri yaklaşık 15 dakika gecikmeli olabilir. Yatırım tavsiyesi değildir.</small></div>
+      </div>
+    </div>
+
+  
+  
+  <div id="notesSidebar" class="notes-sidebar">
+      <div class="notes-header">
+          <h3>📝 Hızlı Notlar</h3>
+          <button onclick="toggleNotes()" class="close-notes">×</button>
+      </div>
+      <textarea id="noteInput" placeholder="Notlarınızı buraya yazın..."></textarea>
+      <div class="notes-footer">
+          <small id="saveStatus">Otomatik kaydediliyor...</small>
+      </div>
+  </div>
+
+  <button id="notesToggleBtn" onclick="toggleNotes()" title="Not Defterini Aç">📝</button>
+
+  <button id="installPwaBtn" onclick="if(window.deferredPrompt){window.deferredPrompt.prompt();window.deferredPrompt.userChoice.then(()=>{window.deferredPrompt=null;});}" class="masaustu-ekle-btn" title="Uygulamayı Yükle" style="display:none; bottom: 132px; background: var(--accent); color: #000;">
+      📱
+  </button>
+
+  <button onclick="masaustuneKısayolOlustur()" class="masaustu-ekle-btn" title="Masaüstüne Kısayol Ekle" style="bottom: 190px;">
+      📥
+  </button>
+
+  
+
+  
+  <button onclick="togglePdfPanel()" class="pdf-duzenle-btn" title="PDF Düzenle">📂</button>
+
+  <div id="pdfPanel" class="pdf-ana-panel">
+      <div class="pdf-header">
+          <span>🛠️ PDF İşlem Merkezi</span>
+          <button onclick="togglePdfPanel()" style="background:none; border:none; color:white; cursor:pointer;">✖</button>
+      </div>
+      
+      <div class="pdf-body">
+          <input type="file" id="pdfInput" multiple accept=".pdf" style="display:none" onchange="dosyaSecildi()">
+          <button class="pdf-sec-btn" onclick="document.getElementById('pdfInput').click()">Dosyaları Seç</button>
+          <div id="fileList" class="file-list">Henüz dosya seçilmedi...</div>
+
+          <div class="pdf-modlar">
+              <button onclick="pdfIsle('birleştir')" class="mod-btn">🔗 Birleştir</button>
+              <button onclick="pdfIsle('ayır')" class="mod-btn">✂️ Sayfalara Ayır</button>
+              <button onclick="pdfIsle('küçült')" class="mod-btn">⚙️ Yapısal Küçültme</button>
+              <button onclick="pdfIsle('word')" class="mod-btn">📝 PDF → Word</button>
+              <button onclick="pdfIsle('excel')" class="mod-btn">📊 PDF → Excel</button>
+              <div class="pdf-compress-row">
+                  <select id="pdfCompressionQuality" aria-label="PDF sıkıştırma kalitesi">
+                      <option value="small">Yüksek Sıkıştırma</option>
+                      <option value="balanced" selected>Dengeli</option>
+                      <option value="quality">Yüksek Kalite</option>
+                  </select>
+                  <button onclick="pdfIsle('sıkıştır')" class="mod-btn pdf-compress-btn">🗜️ Boyut Küçült</button>
+              </div>
+          </div>
+          <div id="pdfProgress" class="pdf-progress" aria-live="polite"></div>
+          <small style="color:var(--muted); font-size:10px;">*İşlemler cihazınızda güvenle yapılır. Çoklu indirmede tarayıcı izni sorusu gelirse “İzin ver” de.</small>
+          <small class="pdf-convert-note">*Word/Excel dönüşümü metin tabanlı PDF'ler içindir; taranmış belgelerde OCR gerekir.</small>
+          <small class="pdf-compress-note">*Boyut küçültme sayfaları görsele dönüştürür; seçilebilir metin ve bağlantılar kaybolabilir.</small>
+      </div>
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+
+  
+
+
+
+
+  <div id="fileNotice" class="only-file" hidden></div>
+
+  <script src="js/loader.js"></script>
+  <style>
+  /* GM SIDEBAR uyarlamasi: mevcut ust sekme basligini sol kenar sidebara cevirir */
+  .main-container{display:flex;flex-direction:row;align-items:flex-start;gap:16px}
+  .tabs{flex:0 0 264px;width:264px;min-width:0;flex-direction:column;align-items:stretch;
+        gap:10px;max-height:calc(100vh - 32px);overflow-y:auto;padding:0 4px}
+  .tabs .tab-button{width:100%}
+  .tab-content{flex:1 1 auto;min-width:0}
+  #installAppBtn{position:fixed;right:20px;bottom:260px;width:50px;height:50px;border-radius:50%;
+    background:rgba(255,255,255,.08)!important;color:var(--text)!important;
+    border:1px solid rgba(255,255,255,.14)!important;font-size:20px;line-height:1;cursor:pointer;
+    box-shadow:0 12px 30px rgba(0,0,0,.32);z-index:30000;display:grid;place-items:center;padding:0}
+  #installAppBtn:hover{background:rgba(255,255,255,.18)!important}
+  .install-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:40000;
+    background:rgba(3,20,40,.94);color:#fff;padding:12px 16px;border-radius:12px;font-size:14px;line-height:1.4;
+    max-width:min(92vw,520px);box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;visibility:hidden;
+    transition:.25s;text-align:center;white-space:pre-line}
+  .install-toast.show{opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+  @media(max-width:600px){#installAppBtn{bottom:210px}}
+</style>
+<!-- GM SIDEBAR 17 BASLANGIC -->
+<style>
+  .gm17-sidebar{
+    box-sizing:border-box!important;border-radius:28px!important;
+    background:linear-gradient(180deg,var(--c1,#0a3570),var(--c2,#0b6e8c) 58%,var(--c3,#0d9488))!important;
+    color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;
+    box-shadow:0 24px 60px rgba(2,32,71,.35),inset 0 1px 0 rgba(255,255,255,.18)!important;
+    backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);
+    overflow-y:auto!important;overflow-x:hidden!important;
+    scrollbar-width:none;padding:18px 0 14px!important;
+  }
+  .gm17-sidebar::-webkit-scrollbar{display:none}
+  .gm17-sidebar.is-toggling{transition:width .32s ease}
+  .gm17-sidebar ul,.gm17-sidebar nav,.gm17-navwrap{
+    padding-left:0!important;padding-right:0!important;
+    margin-left:0!important;margin-right:0!important;list-style:none!important;
+  }
+  .gm17-sidebar h1,.gm17-sidebar h2,.gm17-sidebar h3{
+    padding-left:20px;padding-right:20px;color:#fff!important;
+  }
+  .gm17-fade{transition:opacity .25s ease,visibility .25s}
+  .gm17-sidebar.gm17-collapsed .gm17-fade{opacity:0;visibility:hidden}
+  .gm17-fade *:not(input):not(select):not(textarea){color:#fff!important}
+  .gm17-fade button{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.2)!important}
+  .gm17-sidebar input{
+    background:rgba(255,255,255,.14)!important;color:#fff!important;
+    border:1px solid rgba(255,255,255,.2)!important;
+  }
+  .gm17-sidebar input::placeholder{color:rgba(255,255,255,.55)}
+
+  .gm17-item{
+    box-sizing:border-box!important;position:relative!important;
+    display:flex!important;align-items:center!important;gap:12px!important;
+    width:calc(100% - 20px)!important;min-height:44px!important;height:auto!important;
+    margin:2px 10px!important;padding:9px 14px!important;
+    border:0!important;border-radius:14px!important;
+    background:transparent!important;box-shadow:none!important;
+    color:rgba(255,255,255,.82)!important;
+    font-size:13.5px!important;font-weight:550!important;line-height:1.2!important;
+    text-align:left!important;white-space:nowrap!important;overflow:hidden!important;
+    cursor:pointer;transition:background .25s,color .25s;
+  }
+  .gm17-item:hover{background:rgba(126,168,255,.18)!important;color:#fff!important}
+  .gm17-item.active,.gm17-item.selected,.gm17-item.current,
+  .gm17-item[aria-current="page"],.gm17-item[aria-current="true"],
+  .gm17-sidebar li.active>.gm17-item,.gm17-sidebar li.selected>.gm17-item{
+    background:rgba(255,255,255,.16)!important;color:#fff!important;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important;
+  }
+  .gm17-icon{flex:0 0 22px;width:22px;text-align:center;font-size:18px;line-height:1}
+  .gm17-item>svg,.gm17-item>i,.gm17-item>img{
+    flex:0 0 20px;width:20px;height:20px;font-size:18px;text-align:center;
+  }
+
+  .gm17-sidebar.gm17-collapsed .gm17-item{
+    width:calc(100% - 16px)!important;margin:2px 8px!important;padding:9px 0!important;
+    justify-content:center!important;font-size:0!important;gap:0!important;
+  }
+  .gm17-sidebar.gm17-collapsed .gm17-icon{font-size:19px}
+  .gm17-sidebar.gm17-collapsed .gm17-item>*:not(.gm17-icon):not(svg):not(i):not(img){
+    display:none!important;
+  }
+
+  body.gm17-resizing{user-select:none;cursor:ew-resize}
+  body.gm17-resizing .gm17-item{pointer-events:none}
+  .gm17-handle{
+    position:fixed;z-index:70;width:12px;margin-left:-6px;
+    cursor:ew-resize;border-radius:99px;touch-action:none;
+  }
+  .gm17-handle::after{
+    content:"";position:absolute;top:32px;bottom:32px;left:5px;width:3px;
+    border-radius:99px;background:transparent;transition:.25s;
+  }
+  .gm17-handle:hover::after,body.gm17-resizing .gm17-handle::after{
+    background:rgba(255,255,255,.55);
+  }
+  .gm17-toggle{
+    position:fixed;z-index:71;width:26px;height:26px;margin:-13px 0 0 -13px;
+    border-radius:50%;border:1px solid rgba(255,255,255,.35);
+    background:rgba(8,47,92,.92);color:#fff;cursor:pointer;
+    display:grid;place-items:center;font-size:16px;line-height:1;
+    box-shadow:0 6px 18px rgba(0,0,0,.28);
+  }
+  .gm17-tooltip{
+    position:fixed;z-index:9999;pointer-events:none;padding:6px 10px;border-radius:8px;
+    background:rgba(3,20,40,.82);backdrop-filter:blur(12px);color:#fff;font-size:13px;
+    opacity:0;transform:translateX(-4px);transition:.2s;white-space:nowrap;
+  }
+  .gm17-tooltip.show{opacity:1;transform:none}
+  @media(max-width:760px){
+    .gm17-toggle{width:30px;height:30px;margin:-15px 0 0 -15px}
+  }
+</style>
+
+<script>
+(function(){
+  if(window.__gm17) return;
+  window.__gm17 = true;
+
+  var MIN = 68, MAX = 300;
+  var container = null, items = [], handle = null, toggle = null, tooltip = null;
+  var width = 264, lastWidth = 264, resizing = false;
+  var fixedMode = false, mainEl = null, mainMargin = null, gridParent = null, gridCols = 0;
+
+  function isVisible(el){
+    var r = el.getBoundingClientRect(), s = getComputedStyle(el);
+    return r.width > 0 && r.height > 0 && s.display !== 'none' && s.visibility !== 'hidden';
+  }
+
+  function iconFor(label){
+    var t = label.toLocaleLowerCase('tr-TR');
+    if(t === 'tır' || t.indexOf('tır ') === 0) return '📦';
+    var rules = [
+      ['şehit','🇹🇷'], ['ana sayfa','🏠'], ['sık kullanılan','⭐'], ['favori','⭐'],
+      ['iş takip','📋'], ['araç kutusu','🧰'], ['mevzuat','📚'],
+      ['gümrük uygulama','🛃'], ['personel','👥'], ['transit bilgi','🗂️'],
+      ['taşıt','🚗'], ['yolcu','🧳'], ['ulaştırma','🚚'], ['menşe','🌍'],
+      ['edi','💻'], ['xml','💻'], ['istatistik','📊'], ['transit','🚛'],
+      ['tarife','🏷️'], ['vardiya','🗓️'], ['ayar','⚙️'], ['tema','🎨'],
+      ['çıkış','🚪'], ['not','📝']
+    ];
+    for(var i = 0; i < rules.length; i++){
+      if(t.indexOf(rules[i][0]) !== -1) return rules[i][1];
+    }
+    return '📌';
+  }
+
+  function getItems(box){
+    var found = Array.prototype.slice.call(
+      box.querySelectorAll('button,a,[role="button"],li,[onclick],[class*="nav-item"],[class*="menu-item"]')
+    );
+    found = found.filter(function(el){
+      if(!isVisible(el)) return false;
+      var r = el.getBoundingClientRect(), cr = box.getBoundingClientRect();
+      var text = (el.innerText || '').trim().replace(/\s+/g,' ');
+      return r.width > cr.width * 0.52 && r.height >= 28 && r.height <= 72 &&
+             text.length >= 2 && text.length <= 48;
+    });
+    return found.filter(function(el){
+      return !found.some(function(other){ return other !== el && el.contains(other); });
+    });
+  }
+
+  function findSidebar(){
+    var candidates = Array.prototype.slice.call(
+      document.querySelectorAll('aside,nav,[class*="sidebar" i],[class*="side-menu" i],[class*="left-menu" i],[class*="menu" i]')
+    );
+    var best = null;
+    candidates.forEach(function(box){
+      if(!isVisible(box)) return;
+      var r = box.getBoundingClientRect();
+      if(r.left < -60 || r.left > Math.min(380, window.innerWidth * 0.42)) return;
+      if(r.width < 140 || r.width > 520 || r.height < 220) return;
+      var boxItems = getItems(box);
+      if(boxItems.length < 4) return;
+      var name = (String(box.className || '') + ' ' + (box.id || '')).toLowerCase();
+      var bonus = (box.tagName === 'ASIDE' ? 40 : 0) +
+                  (/sidebar|side-menu|left-menu/.test(name) ? 30 : 0);
+      var score = boxItems.length * 100 + bonus + Math.min(r.height, 900) / 20 - r.width / 20;
+      if(!best || score > best.score) best = {box: box, items: boxItems, score: score};
+    });
+    return best;
+  }
+
+  function placeControls(){
+    if(!container || !handle) return;
+    var r = container.getBoundingClientRect();
+    var visible = r.width > 0 && r.right > 0 && r.left < window.innerWidth &&
+                  r.bottom > 0 && r.top < window.innerHeight;
+    handle.style.display = visible ? '' : 'none';
+    toggle.style.display = visible ? '' : 'none';
+    handle.style.left = r.right + 'px';
+    handle.style.top = r.top + 'px';
+    handle.style.height = r.height + 'px';
+    toggle.style.left = r.right + 'px';
+    toggle.style.top = (r.top + 54) + 'px';
+  }
+
+  function setWidth(w, animate){
+    width = Math.max(MIN, Math.min(MAX, Math.round(w)));
+    if(width >= 200) lastWidth = width;
+    container.classList.toggle('gm17-collapsed', width <= 110);
+    if(animate){
+      container.classList.add('is-toggling');
+      setTimeout(function(){ container.classList.remove('is-toggling'); }, 340);
+    }
+    container.style.setProperty('width', width + 'px', 'important');
+    container.style.setProperty('flex', '0 0 ' + width + 'px', 'important');
+    if(gridParent){
+      var extra = '';
+      for(var i = 2; i < gridCols; i++) extra += ' auto';
+      gridParent.style.gridTemplateColumns = (width + 16) + 'px minmax(0,1fr)' + extra;
+    }
+    if(fixedMode && mainEl && mainMargin !== null){
+      mainEl.style.marginLeft = (16 + width + 16) + 'px';
+      if(animate) mainEl.style.transition = 'margin-left .32s ease';
+    }
+    if(toggle) toggle.textContent = width <= 110 ? '›' : '‹';
+    placeControls();
+    if(animate){
+      var start = performance.now();
+      (function step(t){
+        placeControls();
+        if(t - start < 360) requestAnimationFrame(step);
+      })(start);
+    }
+  }
+
+  function toggleWidth(){
+    if(width <= 110) setWidth(Math.max(lastWidth, 248), true);
+    else setWidth(MIN, true);
+  }
+
+  function showTip(el){
+    if(!container.classList.contains('gm17-collapsed')) return;
+    var r = el.getBoundingClientRect();
+    tooltip.textContent = el.dataset.gm17Label || '';
+    tooltip.style.left = (r.right + 12) + 'px';
+    tooltip.style.top = (r.top + r.height / 2 - 14) + 'px';
+    tooltip.classList.add('show');
+  }
+  function hideTip(){ if(tooltip) tooltip.classList.remove('show'); }
+
+  function prepareItem(el){
+    var raw = (el.innerText || '').trim().replace(/\s+/g,' ');
+    var label = raw.replace(/^[^A-Za-zÇĞİÖŞÜçğıöşü0-9]+/, '').trim() || raw;
+    el.dataset.gm17Label = label;
+    el.classList.add('gm17-item');
+
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    var node;
+    while((node = walker.nextNode())){
+      if(node.nodeValue.trim()){
+        node.nodeValue = node.nodeValue.replace(/^\s*[^A-Za-zÇĞİÖŞÜçğıöşü0-9]+/, '');
+        break;
+      }
+    }
+
+    var first = el.firstElementChild;
+    var firstText = first ? (first.innerText || '').trim() : '';
+    if(first && /^(SVG|I|IMG)$/.test(first.tagName)){
+      /* mevcut ikon kalıyor */
+    } else if(first && firstText.length <= 2 && !/[A-Za-zÇĞİÖŞÜçğıöşü0-9]/.test(firstText)){
+      first.classList.add('gm17-icon');
+    } else {
+      var s = document.createElement('span');
+      s.className = 'gm17-icon';
+      s.textContent = iconFor(label);
+      el.prepend(s);
+    }
+
+    el.addEventListener('mouseenter', function(){ showTip(el); });
+    el.addEventListener('mouseleave', hideTip);
+    el.addEventListener('click', hideTip);
+  }
+
+  function init(){
+    if(container) return true;
+    var found = findSidebar();
+    if(!found) return false;
+
+    container = found.box;
+    items = found.items;
+
+    var cs = getComputedStyle(container);
+    fixedMode = cs.position === 'fixed';
+    var originalWidth = container.getBoundingClientRect().width;
+    lastWidth = Math.max(248, Math.min(280, originalWidth || 264));
+    width = window.innerWidth < 760 ? MIN : lastWidth;
+
+    container.classList.add('gm17-sidebar');
+
+    if(fixedMode){
+      container.style.setProperty('top', '16px', 'important');
+      container.style.setProperty('left', '16px', 'important');
+      container.style.setProperty('bottom', '16px', 'important');
+      container.style.setProperty('height', 'auto', 'important');
+      var mains = Array.prototype.slice.call(
+        document.querySelectorAll('main,[class*="main" i],[class*="content" i]')
+      ).filter(function(m){
+        return isVisible(m) && !m.contains(container) && !container.contains(m);
+      });
+      if(mains.length){
+        mainEl = mains[0];
+        var ml = parseFloat(getComputedStyle(mainEl).marginLeft) || 0;
+        if(ml > originalWidth * 0.6) mainMargin = ml;
+      }
+    } else {
+      container.style.setProperty('position', 'sticky', 'important');
+      container.style.setProperty('top', '16px', 'important');
+      container.style.setProperty('align-self', 'flex-start', 'important');
+      container.style.setProperty('height', 'calc(100vh - 32px)', 'important');
+      container.style.setProperty('margin', '16px 0 16px 16px', 'important');
+      var parent = container.parentElement;
+      if(parent && getComputedStyle(parent).display === 'grid' &&
+         container === parent.firstElementChild){
+        gridParent = parent;
+        gridCols = getComputedStyle(parent).gridTemplateColumns.split(' ').length;
+      }
+    }
+
+    items.forEach(prepareItem);
+    items.forEach(function(i){
+      if(i.parentElement && i.parentElement !== container){
+        i.parentElement.classList.add('gm17-navwrap');
+      }
+    });
+
+    Array.prototype.slice.call(container.children).forEach(function(child){
+      var holdsItem = items.some(function(i){ return child === i || child.contains(i); });
+      if(!holdsItem) child.classList.add('gm17-fade');
+    });
+
+    handle = document.createElement('div');
+    handle.className = 'gm17-handle';
+    handle.title = 'Sürükle: genişlet / daralt · Çift tıkla: ikon modu';
+
+    toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'gm17-toggle';
+    toggle.title = 'Menüyü daralt / genişlet';
+
+    tooltip = document.createElement('div');
+    tooltip.className = 'gm17-tooltip';
+
+    document.body.appendChild(handle);
+    document.body.appendChild(toggle);
+    document.body.appendChild(tooltip);
+
+    handle.addEventListener('pointerdown', function(e){
+      resizing = true;
+      document.body.classList.add('gm17-resizing');
+      handle.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    handle.addEventListener('pointermove', function(e){
+      if(!resizing) return;
+      setWidth(e.clientX - container.getBoundingClientRect().left, false);
+    });
+    function endDrag(){
+      if(!resizing) return;
+      resizing = false;
+      document.body.classList.remove('gm17-resizing');
+      if(width < 96) setWidth(MIN, true);
+    }
+    handle.addEventListener('pointerup', endDrag);
+    handle.addEventListener('pointercancel', endDrag);
+    handle.addEventListener('dblclick', toggleWidth);
+    toggle.addEventListener('click', toggleWidth);
+
+    setWidth(width, false);
+    window.addEventListener('resize', placeControls);
+    window.addEventListener('scroll', placeControls, true);
+    if(window.ResizeObserver) new ResizeObserver(placeControls).observe(container);
+    new MutationObserver(function(){
+      placeControls();
+      setTimeout(placeControls, 350);
+    }).observe(container, {attributes: true, attributeFilter: ['class','style']});
+    return true;
+  }
+
+  if(!init()){
+    var tries = 0;
+    var timer = setInterval(function(){
+      if(init() || ++tries > 40) clearInterval(timer);
+    }, 500);
+    document.addEventListener('click', function(){
+      if(!container) setTimeout(init, 300);
+    }, true);
+  }
+})();
+</script>
+<!-- GM SIDEBAR 17 BITIS -->
+
+<style>
+  body.transitceza-open{overflow:hidden}
+</style>
+<div id="transitCezaModal" class="maktu241-overlay" role="dialog" aria-modal="true" aria-label="Transit Ceza Rehberi" tabindex="-1">
+  <iframe id="transitCezaFrame" class="maktu241-frame" title="Transit Ceza Rehberi" loading="lazy"></iframe>
+</div>
+<script>
+(function () {
+  var modal = document.getElementById('transitCezaModal');
+  var frame = document.getElementById('transitCezaFrame');
+  if (!modal || !frame) return;
+  var source = window.EMBEDDED_TRANSIT
+    ? 'data:text/html;charset=utf-8,' + encodeURIComponent(window.EMBEDDED_TRANSIT)
+    : 'pages/Transit Ceza Rehberi.html?v=19';
+
+  window.closeTransitCeza = function () {
+    modal.classList.remove('active');
+    document.body.classList.remove('transitceza-open');
+    document.getElementById('transitCezaToggle')?.focus();
+  };
+  modal.addEventListener('click', function (e) { if (e.target === modal) closeTransitCeza(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('active')) closeTransitCeza();
+  });
+  function syncTheme() {
+    try {
+      frame.contentWindow.postMessage({type:'gumruk-panel-theme-sync', theme:(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')}, '*');
+    } catch (err) {}
+  }
+  frame.addEventListener('load', function () {
+    try {
+      frame.contentWindow.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && modal.classList.contains('active')) closeTransitCeza();
+      });
+    } catch (err) {}
+    syncTheme();
+  });
+  if (window.MutationObserver) {
+    new MutationObserver(syncTheme).observe(document.body, {attributes:true, attributeFilter:['data-theme']});
+  }
+  window.addEventListener('message', function (e) {
+    if (!e.data) return;
+    if (e.data.type === 'gumruk-transit-close') { closeTransitCeza(); return; }
+    if (e.data.type !== 'gumruk-panel-theme-change') return;
+    var t = e.data.theme === 'light' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', t);
+    document.body.setAttribute('data-theme', t);
+    try { localStorage.setItem('theme', t); } catch (err) {}
+    document.querySelectorAll('[data-theme-set]').forEach(function (btn) {
+      var on = btn.getAttribute('data-theme-set') === t;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+  window.openTransitCeza = function () {
+    if (!frame.getAttribute('src')) frame.src = source;
+    modal.classList.add('active');
+    document.body.classList.add('transitceza-open');
+    setTimeout(syncTheme, 0);
+    setTimeout(function () { modal.focus(); }, 40);
+  };
+})();
+</script>
+
+
+<script>
+(function () {
+  var btn = document.getElementById('installAppBtn');
+  if (!btn) return;
+  var promptEvent = null;
+  function toast(msg) {
+    var t = document.getElementById('installToast');
+    if (!t) {
+      t = document.createElement('div');
+      t.id = 'installToast';
+      t.className = 'install-toast';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(function () { t.classList.remove('show'); }, 9000);
+  }
+  btn.style.display = 'grid';
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    promptEvent = e;
+    btn.textContent = '⬇';
+  });
+  btn.addEventListener('click', function () {
+    if (promptEvent) {
+      btn.style.display = 'none';
+      try {
+        promptEvent.prompt();
+        promptEvent.userChoice.then(function (c) {
+          if (c && c.outcome === 'accepted') btn.textContent = '✓';
+        }).catch(function () {});
+      } catch (err) {}
+    } else {
+      toast('Kurulum için tarayıcı menüsünden "Uygulamayı kur" / "Install app" değilini kullan.\nNot: tek dosya surumunde (file://) kurulum desteklenmez; baslat.bat ile localhost uzerinde acmalisin.');
+    }
+  });
+  window.addEventListener('appinstalled', function () {
+    btn.style.display = 'none';
+    toast('Uygulama kuruldu. Masadaki/start menusunden acabilirsin.');
+  });
+})();
+</script>
+
+
+<style>
+  .gm17-nav-indicator{position:absolute;left:8px;right:8px;height:40px;border-radius:14px;z-index:0;
+    pointer-events:none;opacity:0;
+    background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 38%,transparent),color-mix(in srgb,var(--accent) 16%,transparent));
+    border:1px solid color-mix(in srgb,var(--accent) 42%,transparent);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 24px rgba(0,0,0,.22);
+    transition:transform .38s cubic-bezier(.22,1.25,.36,1),height .3s ease,opacity .2s}
+  .gm17-sidebar .gm17-item{z-index:1}
+  .gm17-sidebar.gm17-collapsed .gm17-nav-indicator{opacity:0!important}
+  .gm17-nav-label{padding:14px 14px 6px;font-size:10px;font-weight:700;letter-spacing:.14em;color:rgba(255,255,255,.45)}
+  .gm17-user-card{margin-top:auto;padding:12px;border-radius:14px;background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.08);font-size:12px;color:#fff}
+  .gm17-user-card small{color:rgba(255,255,255,.5)}
+  .gm17-sidebar.gm17-collapsed .gm17-nav-label,
+  .gm17-sidebar.gm17-collapsed .gm17-user-card{display:none}
+  #menuSettingsBtn{float:right;margin-top:8px;width:30px;height:30px;border-radius:10px;
+    border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;font-size:15px;line-height:1}
+  #menuSettingsBtn:hover{background:rgba(255,255,255,.2)}
+  .menu-settings{position:fixed;inset:0;z-index:35000;display:none;align-items:center;justify-content:center;
+    background:rgba(3,12,20,.62);backdrop-filter:blur(4px)}
+  .menu-settings.active{display:flex}
+  .menu-settings-card{width:min(92vw,440px);max-height:80vh;overflow:auto;border-radius:20px;padding:18px;
+    background:#0e1622;border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.5);color:#e6edf7}
+  .ms-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .ms-head strong{font-size:16px}
+  .ms-close{background:rgba(255,255,255,.1);border:0;color:#fff;width:32px;height:32px;border-radius:10px;cursor:pointer;font-size:18px}
+  .ms-list{display:flex;flex-direction:column;gap:6px;margin:12px 0}
+  .ms-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.05);font-size:14px;cursor:pointer}
+  .ms-item input{accent-color:var(--accent);width:18px;height:18px}
+  .ms-foot{display:flex;gap:10px;justify-content:flex-end}
+  .ms-foot button{padding:9px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.16);
+    background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:14px}
+  .ms-foot #msReset{background:transparent}
+</style>
+<script>
+(function () {
+  var nav = document.querySelector('nav.tabs.gm17-sidebar') || document.querySelector('nav.tabs');
+  if (!nav) return;
+  function items() { return Array.prototype.slice.call(nav.querySelectorAll('.gm17-item')); }
+  function keyOf(el) { return el.getAttribute('data-tab') || el.textContent.trim().toLowerCase(); }
+
+  // V7 uyarlamasi: bolum basliklari + kullanicim kartinda ayar
+  function ensureChrome() {
+    // baslik yok: menunun tamami tek listede
+    var groups = [];
+    groups.forEach(function (g) {
+      if (document.getElementById(g.id)) return;
+      var target = nav.querySelector('.gm17-item[data-tab="' + g.before + '"]');
+      if (!target) return;
+      var d = document.createElement('div');
+      d.className = 'gm17-nav-label'; d.id = g.id; d.textContent = g.text;
+      nav.insertBefore(d, target);
+    });
+    if (!document.getElementById('gm17UserCard')) {
+      var u = document.createElement('div');
+      u.className = 'gm17-user-card'; u.id = 'gm17UserCard';
+      u.innerHTML = '<b>Gümrük Paneli</b><br><small>Hızlı erişim</small>';
+      nav.appendChild(u);
+    }
+    if (!document.getElementById('gm17Indicator')) {
+      var ind = document.createElement('div');
+      ind.className = 'gm17-nav-indicator'; ind.id = 'gm17Indicator';
+      nav.insertBefore(ind, nav.firstChild);
+    }
+    if (!document.getElementById('menuSettingsBtn')) {
+      var gear = document.createElement('button');
+      gear.id = 'menuSettingsBtn'; gear.type = 'button';
+      gear.textContent = '⚙'; gear.title = 'Menüyü kişiselleştir';
+      gear.addEventListener('click', function () { renderList(); modal.classList.add('active'); });
+      document.getElementById('gm17UserCard').appendChild(gear);
+    }
+  }
+
+  // kişiselleştirme
+  var KEY = 'gumrukMenu';
+  function loadMenu() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } }
+  function saveMenu(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  function applyMenu() {
+    var m = loadMenu();
+    items().forEach(function (el) {
+      el.style.display = (m[keyOf(el)] === false) ? 'none' : '';
+    });
+    moveIndicator();
+  }
+
+  function moveIndicator() {
+    var ind = document.getElementById('gm17Indicator');
+    if (!ind) return;
+    if (nav.classList.contains('gm17-collapsed') || !nav.querySelector('.gm17-item.active')) { ind.style.opacity = '0'; return; }
+    ind.style.opacity = '1';
+    var nr = nav.getBoundingClientRect();
+    var r = nav.querySelector('.gm17-item.active').getBoundingClientRect();
+    ind.style.height = r.height + 'px';
+    ind.style.transform = 'translateY(' + (r.top - nr.top + nav.scrollTop) + 'px)';
+  }
+
+  var modal = null;
+  function renderList() {
+    if (!modal) return;
+    var list = document.getElementById('msList');
+    list.innerHTML = '';
+    items().forEach(function (el) {
+      var row = document.createElement('label');
+      row.className = 'ms-item';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox';
+      var span = document.createElement('span');
+      span.textContent = el.textContent.trim().replace(/\s+/g, ' ');
+      row.appendChild(cb); row.appendChild(span);
+      cb.checked = loadMenu()[keyOf(el)] !== false;
+      cb.addEventListener('change', function () {
+        var m = loadMenu(); m[keyOf(el)] = cb.checked ? true : false; saveMenu(m); applyMenu();
+      });
+      list.appendChild(row);
+    });
+  }
+
+  ensureChrome();
+  if (!document.getElementById('menuSettingsModal')) {
+    modal = document.createElement('div');
+    modal.id = 'menuSettingsModal'; modal.className = 'menu-settings';
+    modal.innerHTML = '<div class="menu-settings-card">'
+      + '<div class="ms-head"><strong>Menüyü kişiselleştir</strong><button class="ms-close" id="msClose" aria-label="Kapat">×</button></div>'
+      + '<div class="ms-list" id="msList"></div>'
+      + '<div class="ms-foot"><button id="msReset">Sıfırla</button><button id="msDone">Bitir</button></div>'
+      + '</div>';
+    document.body.appendChild(modal);
+  }
+  modal = document.getElementById('menuSettingsModal');
+  document.getElementById('msClose').addEventListener('click', function () { modal.classList.remove('active'); });
+  document.getElementById('msDone').addEventListener('click', function () { modal.classList.remove('active'); });
+  document.getElementById('msReset').addEventListener('click', function () {
+    localStorage.removeItem(KEY); renderList(); applyMenu();
+  });
+  modal.addEventListener('click', function (e) { if (e.target === modal) modal.classList.remove('active'); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('active')) modal.classList.remove('active');
+  });
+
+  applyMenu();
+  window.addEventListener('resize', moveIndicator);
+  if (window.ResizeObserver) new ResizeObserver(moveIndicator).observe(nav);
+  new MutationObserver(function () { requestAnimationFrame(moveIndicator); })
+    .observe(nav, {attributes: true, attributeFilter: ['class', 'style'], childList: true, subtree: true});
+  document.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('.gm17-item')) requestAnimationFrame(moveIndicator);
+  }, true);
+  var ind = document.getElementById('gm17Indicator');
+  if (ind) ind.remove();
+  setInterval(moveIndicator, 500);
+  moveIndicator();
+})();
+</script>
+
+
+<script>
+/* Baslangicta ikili helper panel kapali gitsin (not defteri + tema secici) */
+(function(){
+  try {
+    document.querySelectorAll('.notes-sidebar').forEach(function(el){ el.classList.remove('active'); });
+    var tp = document.querySelector('.theme-picker');
+    if (tp) tp.hidden = true;
+  } catch (e) {}
+})();
+</script>
+
+
+<script>
+/* Yolcu Muafiyetleri: panel icinde tam ekran + ESC kapat */
+(function () {
+  var overlay = null;
+  var frame = null;
+  var lastFocus = null;
+
+  function syncTheme() {
+    if (!frame || !frame.contentWindow) return;
+    var theme = document.body.dataset.theme || 'dark';
+    try { frame.contentWindow.postMessage({type: 'gumruk-panel-theme', theme: theme}, '*'); } catch (e) {}
+  }
+
+  function buildOverlay() {
+    overlay = document.createElement('div');
+    overlay.className = 'muafiyet-overlay';
+    overlay.setAttribute('role', 'dialog');
+    overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-label', 'Yolcu Muafiyetleri');
+    overlay.innerHTML =
+      '<div class="muafiyet-shell">' +
+        '<div class="muafiyet-bar">' +
+          '<div class="muafiyet-title"><strong>Yolcu Muafiyetleri</strong><span>Taşıt-Yolcu rehberi</span></div>' +
+          '<button type="button" class="muafiyet-close" aria-label="Kapat">✕ Kapat</button>' +
+        '</div>' +
+        '<iframe class="muafiyet-frame" title="Yolcu Muafiyetleri" src="yolcu-muafiyetleri.html"></iframe>' +
+      '</div>';
+    document.body.appendChild(overlay);
+    frame = overlay.querySelector('.muafiyet-frame');
+    frame.addEventListener('load', syncTheme);
+    var closeBtn = overlay.querySelector('.muafiyet-close');
+    if (closeBtn) closeBtn.addEventListener('click', closeMuafiyet);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) closeMuafiyet(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && overlay && overlay.classList.contains('open')) closeMuafiyet();
+    });
+    if (window.MutationObserver) {
+      new MutationObserver(syncTheme).observe(document.body, {attributes: true, attributeFilter: ['data-theme']});
+    }
+  }
+
+  function openMuafiyet() {
+    if (!overlay) buildOverlay();
+    lastFocus = document.activeElement;
+    overlay.classList.add('open');
+    document.body.classList.add('muafiyet-open');
+    var close = overlay.querySelector('.muafiyet-close');
+    if (close) setTimeout(function () { close.focus(); }, 30);
+  }
+
+  function closeMuafiyet() {
+    if (!overlay) return;
+    overlay.classList.remove('open');
+    document.body.classList.remove('muafiyet-open');
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus(); } catch (e) {} }
+  }
+
+  document.addEventListener('click', function (e) {
+    if (!(e.target instanceof Element)) return;
+    var btn = e.target.closest('[data-tasit-tab="tasit-muafiyetleri"]');
+    if (!btn) return;
+    setTimeout(openMuafiyet, 0);
+  }, true);
+})();
+</script>
+
+</body>
+</html> 
